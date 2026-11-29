@@ -661,7 +661,7 @@ export const HomePage: React.FC = () => {
       </p>
 
       {/* 10. FAQ ACCORDION (Viền ấm var(--line)) */}
-      <section className="max-w-[960px] mx-auto px-4 sm:px-6 space-y-6">
+      <section className="lb-container space-y-6">
         <div className="text-center space-y-1">
           <span className="text-label font-bold uppercase tracking-wider text-muted">
             Giải đáp thắc mắc

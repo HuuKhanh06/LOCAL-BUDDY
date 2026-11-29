@@ -81,7 +81,7 @@ export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role:
         </form>
 
         {/* Điều hướng chính */}
-        <nav className="hidden xl:flex items-center gap-1 text-nav font-semibold">
+        <nav className="hidden xl:flex shrink-0 items-center gap-1 whitespace-nowrap text-nav font-semibold">
           <Link
             to="/"
             className={clsx(
@@ -129,7 +129,7 @@ export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role:
         </nav>
 
         {/* Actions: Đổi ngôn ngữ + Vai trò + Thông báo + Tài khoản */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 xl:shrink-0 xl:whitespace-nowrap">
           {/* Nút chuyển ngôn ngữ VI / EN */}
           <button
             type="button"

@@ -33,7 +33,7 @@ LocalBuddy dùng Inter với subset Latin và tiếng Việt, weight 400/500/600
 | Thành phần | Kích thước và hình dạng ước lượng |
 | --- | --- |
 | Header | Sticky, toàn chiều ngang, tối thiểu 5.5rem; padding ngang theo container |
-| Container | max-width 1440px, padding clamp(16px, 5vw, 80px) |
+| Container | Rộng bằng màn hình, lề ngang từ 16 đến 32px |
 | Form tìm kiếm hero | Trắng, bo pill desktop / 24px mobile, padding 8px; bóng nhẹ theo token search |
 | Nút | Cao ít nhất 48px; CTA hero 56px; bo pill |
 | Input / select | Chữ 16px, cao ít nhất 52px |

@@ -43,8 +43,8 @@
   --shadow-search: 0 12px 20px -8px rgb(21 61 42 / 0.24);
   --elevation-modal: 0 24px 64px rgb(21 61 42 / 0.18);
   --hero-gradient: linear-gradient(180deg, transparent 32%, rgb(21 61 42 / 0.86));
-  --container-max: 1440px;
-  --container-padding: clamp(1rem, 5vw, 5rem);
+  --container-max: 100%;
+  --container-padding: clamp(1rem, 2vw, 2rem);
   --header-height: 5.5rem;
   --section-gap: clamp(3rem, 6vw, 6rem);
   --font-size-label: 0.8125rem;

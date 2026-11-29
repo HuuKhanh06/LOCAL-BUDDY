@@ -185,9 +185,6 @@
   :root { --header-height: 5rem; }
   .dashboard-shell { padding-bottom: env(safe-area-inset-bottom); }
   .home-hero { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding-block: 2rem 1rem; }
-  .hero-copy { max-width: 48rem; }
-  .hero-title { max-width: 46rem; }
-  .hero-destinations { width: 100%; max-width: 40rem; margin-inline: auto; }
   .hero-mosaic { grid-template-rows: 19rem 12rem; }
 }
 @media (max-width: 639px) {
