@@ -1,0 +1,2 @@
+User-agent: *
+Sitemap: https://huukhanh06.github.io/LOCAL-BUDDY/sitemap.xml
