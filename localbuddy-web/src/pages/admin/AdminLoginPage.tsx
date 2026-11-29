@@ -9,6 +9,7 @@ import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
 import { useToast } from '../../components/ui/Toast';
 import { Logo } from '../../components/common/Logo';
+import { LanguagePicker } from '../../components/layout/LanguagePicker';
 
 export const AdminLoginPage: React.FC = () => {
   const { login } = useBookingContext();
@@ -46,9 +47,7 @@ export const AdminLoginPage: React.FC = () => {
             <Link to="/" className="inline-flex items-center">
               <Logo size="sm" />
             </Link>
-            <span className="px-2.5 py-1 rounded-full bg-[var(--lb-surface)] border border-[var(--lb-border)] text-[var(--lb-accent-text)] text-label font-bold uppercase tracking-wider">
-              Admin Portal
-            </span>
+            <LanguagePicker />
           </div>
           <h1 className=" font-bold text-[var(--lb-text)] text-page">
             Cổng Quản trị & Vận hành Nền tảng

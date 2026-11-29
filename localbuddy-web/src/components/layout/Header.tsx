@@ -4,12 +4,13 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { clsx } from 'clsx';
-import { Bell, Search, Menu, X, Globe, House, ClipboardList, UserRound, LogOut } from 'lucide-react';
+import { Bell, Search, Menu, X, House, ClipboardList, UserRound, LogOut } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { UserRole } from '../../types';
 import { useBookingContext } from '../../context/BookingContext';
 import { useToast } from '../ui/Toast';
 import { Logo } from '../common/Logo';
+import { LanguagePicker } from './LanguagePicker';
 
 export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role: propRole }) => {
   const location = useLocation();
@@ -130,19 +131,7 @@ export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role:
 
         {/* Actions: Đổi ngôn ngữ + Vai trò + Thông báo + Tài khoản */}
         <div className="flex shrink-0 items-center gap-2 whitespace-nowrap xl:justify-self-end">
-          {/* Nút chuyển ngôn ngữ VI / EN */}
-          <button
-            type="button"
-            aria-label="Tiếng Việt"
-            title="Tiếng Việt"
-            className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface border border-line text-caption font-bold text-ink hover:border-primary cursor-pointer shadow-xs"
-          >
-            <Globe className="w-5 h-5 text-primary-dark" aria-hidden="true" />
-            <span>VI</span>
-          </button>
-
-
-
+          <LanguagePicker />
           <Link
             to={
               activeRole === 'guide'

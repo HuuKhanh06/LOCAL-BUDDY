@@ -13,6 +13,7 @@ import {
 import { useBookingContext } from '../context/BookingContext';
 import { formatMoney } from '../utils/money';
 import { Logo } from '../components/common/Logo';
+import { LanguagePicker } from '../components/layout/LanguagePicker';
 
 const CommercialFooter: React.FC = () => {
   return (
@@ -164,6 +165,7 @@ const DashboardShell: React.FC<{
           </div>
 
           <div className="flex items-center gap-2.5 shrink-0">
+            <LanguagePicker />
             <form
               onSubmit={handleSearch}
               className="hidden sm:flex items-center bg-[var(--lb-surface-2)] border border-[var(--lb-border)] rounded-full px-3.5 h-9 w-48 md:w-60"

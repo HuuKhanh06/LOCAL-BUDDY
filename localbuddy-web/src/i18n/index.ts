@@ -4,6 +4,11 @@
 
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
+import { applyLanguage, languages, preferredLanguage } from './languages';
+import englishUi from './messages/en.json';
+import chineseUi from './messages/zh-CN.json';
+import koreanUi from './messages/ko.json';
+import japaneseUi from './messages/ja.json';
 
 export const resources = {
   vi: {
@@ -184,11 +189,30 @@ export const resources = {
   },
 };
 
+const localizeKeys = (catalog: Record<string, string>, fallback = resources.vi.translation) =>
+  Object.fromEntries(Object.entries(resources.vi.translation).map(([key, text]) => [key, catalog[text] || fallback[key as keyof typeof fallback]]));
+
+const initialLanguage = preferredLanguage();
+applyLanguage(initialLanguage);
+i18n.on('languageChanged', applyLanguage);
+i18n.on('languageChanged', (language) => {
+  if (typeof document === 'undefined') return;
+  document.title = i18n.t('app_name', { lng: language });
+});
+
 void i18n
   .use(initReactI18next)
   .init({
-    resources,
-    lng: 'vi',
+    resources: {
+      vi: resources.vi,
+      en: { ui: englishUi, translation: localizeKeys(englishUi, resources.en.translation) },
+      'zh-CN': { ui: chineseUi, translation: localizeKeys(chineseUi) },
+      ko: { ui: koreanUi, translation: localizeKeys(koreanUi) },
+      ja: { ui: japaneseUi, translation: localizeKeys(japaneseUi) },
+    },
+    lng: initialLanguage,
+    supportedLngs: languages.map(({ code }) => code),
+    defaultNS: 'translation',
     fallbackLng: 'vi',
     interpolation: {
       escapeValue: false,
