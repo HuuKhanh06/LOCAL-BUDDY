@@ -33,7 +33,7 @@ Hệ thống đã được thiết lập quy trình tự động hóa CI/CD thô
    - Tại mục **Build and deployment > Source**, chọn **GitHub Actions**.
 3. **Đường dẫn ứng dụng trực tuyến**:
    - Khi workflow build hoàn tất, người dùng truy cập trực tiếp tại:
-     👉 `https://huukhanh06.github.io/LOCAL-BUDDY/`
+      `https://huukhanh06.github.io/LOCAL-BUDDY/`
    - Hoàn toàn không cần tải mã nguồn về máy, hoạt động ổn định trên cả máy tính và điện thoại.
 
 ---
@@ -53,6 +53,6 @@ Hệ thống đã được thiết lập quy trình tự động hóa CI/CD thô
 - **Hồ sơ thiết kế & quyết định nghiệp vụ**:
   - `docs/QUYET_DINH_NGACH.md`: Quy tắc bất biến mục [2][3] và 17 quyết định ngách (QĐ-01 đến QĐ-17).
   - `docs/VAN_DE_TON_DONG.md`: Ghi nhận rào cản bên ngoài (SMS trả phí, sandbox payment).
-  - `docs/UC_TRACE.md`: Ma trận truy vết đầy đủ 29/29 Use Case (đạt 100% ✅).
+  - `docs/UC_TRACE.md`: Ma trận truy vết đầy đủ 29/29 Use Case (đạt 100% ).
   - `docs/CREDITS.md`: Bản quyền media Mixkit / Wikimedia / Unsplash.
 

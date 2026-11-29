@@ -1,6 +1,6 @@
 // ============================================================
 // CONTEXT & DATA ACCESS LAYER – LOCALBUDDY ĐÀ NẴNG
-// Lưu trữ bền vững trong localStorage + Thực thi chính xác 29 Use Cases & BR-01 → BR-13
+// Lưu trữ bền vững trong localStorage + Thực thi chính xác 29 Use Cases & BR-01 BR-13
 // ============================================================
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
@@ -894,7 +894,7 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
     const adminUser = state.users.find((u) => u.role === 'admin') || { id: 'u-admin-1' };
     const guideUser = state.users.find((u) => u.id === params.guideId);
-    const guideName = guideUser?.fullName || 'Thổ địa';
+    const guideName = guideUser?.fullName || 'Hướng dẫn viên';
 
     const newNotifs: Omit<Notification, 'id' | 'isRead' | 'createdAt'>[] = [
       // 1. Cho Hướng dẫn viên (HDV)
@@ -910,7 +910,7 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
       {
         userId: adminUser.id,
         title: `Đơn đặt lịch mới ${newId} cần giám sát`,
-        content: `Du khách ${touristName} vừa gửi yêu cầu đặt Thổ địa ${guideName} (${params.date}, ${params.startTime}–${params.endTime}) • ${params.guestCount} khách. Chờ HDV phản hồi 24h.`,
+        content: `Du khách ${touristName} vừa gửi yêu cầu đặt Hướng dẫn viên ${guideName} (${params.date}, ${params.startTime}–${params.endTime}) • ${params.guestCount} khách. Chờ HDV phản hồi 24h.`,
         type: 'BOOKING',
         bookingId: newId,
         actionUrl: '/admin/giam-sat',
@@ -919,7 +919,7 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
       {
         userId: touristId,
         title: `Đã gửi yêu cầu đặt lịch ${newId}`,
-        content: `Yêu cầu đặt Thổ địa ${guideName} (${params.date}, ${params.startTime}–${params.endTime}) đã gửi thành công. Thổ địa có 24 giờ để phản hồi.`,
+        content: `Yêu cầu đặt Hướng dẫn viên ${guideName} (${params.date}, ${params.startTime}–${params.endTime}) đã gửi thành công. Hướng dẫn viên có 24 giờ để phản hồi.`,
         type: 'BOOKING',
         bookingId: newId,
         actionUrl: `/don/${newId}`,
@@ -1933,7 +1933,7 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
             title: `Đã chọn thanh toán Tiền mặt 70% cho đơn ${bookingId}`,
             content: `Vui lòng trao trực tiếp ${formatMoney(
               target.remainingAmount
-            )} cho Thổ địa khi kết thúc chuyến đi.`,
+            )} cho Hướng dẫn viên khi kết thúc chuyến đi.`,
             type: 'PAYMENT',
             bookingId,
             actionUrl: `/don/${bookingId}`,
@@ -2510,7 +2510,7 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
       const nextNotifs = pushNotification(prev.notifications, {
         userId: b.guideId,
-        title: `Bạn nhận được đánh giá ${safeStars} ★ từ đơn ${bookingId}`,
+        title: `Bạn nhận được đánh giá ${safeStars} sao từ đơn ${bookingId}`,
         content: `"${comment.trim().slice(0, 80)}"`,
         type: 'BOOKING',
         bookingId,
@@ -2584,7 +2584,7 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
       );
       const nextNotifs = pushNotification(prev.notifications, {
         userId: b.touristId,
-        title: `Hướng dẫn viên đã phản hồi đánh giá đơn ${bookingId} (${safeRating} ★)`,
+        title: `Hướng dẫn viên đã phản hồi đánh giá đơn ${bookingId} (${safeRating} sao)`,
         content: `"${replyComment.trim().slice(0, 90)}"`,
         type: 'BOOKING',
         bookingId,

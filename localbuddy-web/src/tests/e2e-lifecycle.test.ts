@@ -62,7 +62,7 @@ describe('LocalBuddy Đà Nẵng — Kiểm thử E2E Vòng Đời Trọn Vẹn 
     const guideId = guideInsert.rows[0].ma_tai_khoan;
     await db.query(
       `INSERT INTO public.local_guide (ma_tai_khoan, khau_hieu, gioi_thieu, gia_theo_gio, so_nam_kinh_nghiem, trang_thai_xac_minh)
-       VALUES ($1, 'Thổ địa Sơn Trà & Cầu Rồng', 'Chuyên dẫn tour nhiếp ảnh bình minh Sơn Trà.', 250000, 4, 'Pending');`,
+       VALUES ($1, 'Hướng dẫn viên Sơn Trà & Cầu Rồng', 'Chuyên dẫn tour nhiếp ảnh bình minh Sơn Trà.', 250000, 4, 'Pending');`,
       [guideId]
     );
     await db.query(

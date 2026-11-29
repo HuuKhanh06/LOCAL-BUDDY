@@ -1,3 +1,4 @@
+import { CreditCard, Check } from 'lucide-react';
 // pages/tourist/MyBookingsPage.tsx
 // Danh sách đơn đặt lịch của Du khách (Đủ 4 trạng thái: Đang tải, Rỗng, Lỗi, Thành công)
 
@@ -6,7 +7,7 @@ import { useNavigate } from 'react-router-dom';
 import { useBookingContext } from '../../context/BookingContext';
 import { BookingCard } from '../../components/common/BookingCard';
 import { Tabs } from '../../components/ui/Tabs';
-import { EmptyState, LoadingState, ErrorState } from '../../components/common/GuideCard';
+import { EmptyState } from '../../components/common/GuideCard';
 import { Button } from '../../components/ui/Button';
 
 export const MyBookingsPage: React.FC = () => {
@@ -83,15 +84,15 @@ export const MyBookingsPage: React.FC = () => {
 
   return (
     <div className="space-y-6 py-2">
-      <div className="bg-[#1C1C28] text-white rounded-[16px] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="warm-panel bg-surface text-surface rounded-[16px] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#1EC1CB]">
+          <span className="text-label font-bold uppercase tracking-wider text-primary-dark">
             Quản lý hành trình Đà Nẵng
           </span>
-          <h1 className="text-[26px] sm:text-[30px] font-extrabold text-white mt-1">
+          <h1 className="  font-extrabold text-surface mt-1 text-page">
             Đơn đặt lịch của tôi
           </h1>
-          <p className="text-[14px] text-[#F6E6EA]/85 mt-1">
+          <p className="text-body text-muted mt-1">
             Theo dõi thời hạn giữ chỗ 15 phút, thanh toán cọc 30%, xác nhận hoàn thành và tất toán 70%
           </p>
         </div>
@@ -103,7 +104,7 @@ export const MyBookingsPage: React.FC = () => {
         <EmptyState
           title="Chưa có đơn đặt lịch nào trong mục này"
           description="Hãy khám phá các Hướng dẫn viên bản địa tại Đà Nẵng và chọn một khung giờ phù hợp với lịch trình của bạn!"
-          actionText="Khám phá HDV Đà Nẵng ngay →"
+          actionText="Khám phá HDV Đà Nẵng ngay"
           onAction={() => navigate('/guides')}
         />
       ) : (
@@ -119,7 +120,7 @@ export const MyBookingsPage: React.FC = () => {
                   size="sm"
                   onClick={() => navigate(`/don/${b.id}/dat-coc`)}
                 >
-                  💳 Đặt cọc 30% ngay
+                  <CreditCard size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Đặt cọc 30% ngay
                 </Button>
               );
             } else if (
@@ -132,7 +133,7 @@ export const MyBookingsPage: React.FC = () => {
                   size="sm"
                   onClick={() => navigate(`/don/${b.id}`)}
                 >
-                  ✓ Xác nhận hoàn thành / Khiếu nại
+                  <Check size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Xác nhận hoàn thành / Khiếu nại
                 </Button>
               );
             } else if (
@@ -145,7 +146,7 @@ export const MyBookingsPage: React.FC = () => {
                   size="sm"
                   onClick={() => navigate(`/don/${b.id}/thanh-toan-70`)}
                 >
-                  💳 Tất toán 70% còn lại
+                  <CreditCard size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Tất toán 70% còn lại
                 </Button>
               );
             } else {
@@ -155,7 +156,7 @@ export const MyBookingsPage: React.FC = () => {
                   size="sm"
                   onClick={() => navigate(`/don/${b.id}`)}
                 >
-                  Xem chi tiết →
+                  Xem chi tiết
                 </Button>
               );
             }

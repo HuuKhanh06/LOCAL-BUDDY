@@ -1,17 +1,8 @@
 // pages/admin/AccountsPage.tsx
-// Chuẩn thiết kế tokens: #EB5B38, #272A2D, #E6E4DC, #347CCB
+// Chuẩn thiết kế tokens: var(--primary), var(--ink), var(--line), var(--primary)
 
 import React, { useState, useEffect } from 'react';
-import {
-  Users,
-  Lock,
-  Unlock,
-  ShieldAlert,
-  ShieldCheck,
-  Search,
-  AlertTriangle,
-  CheckCircle2,
-} from 'lucide-react';
+import { Users, Lock, Unlock, ShieldAlert, ShieldCheck, Search, AlertTriangle, CheckCircle2 } from 'lucide-react';
 import { useBookingContext } from '../../context/BookingContext';
 import { formatDateVN } from '../../utils/time';
 import { Button } from '../../components/ui/Button';
@@ -66,8 +57,8 @@ export const AccountsPage: React.FC = () => {
   if (isLoading) {
     return (
       <div className="space-y-6 animate-pulse">
-        <div className="h-28 bg-white rounded-2xl border border-[#E7E5E4]" />
-        <div className="h-96 bg-white rounded-2xl border border-[#E7E5E4]" />
+        <div className="h-28 bg-surface rounded-2xl border border-line" />
+        <div className="h-96 bg-surface rounded-2xl border border-line" />
       </div>
     );
   }
@@ -77,26 +68,26 @@ export const AccountsPage: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#347CCB] bg-sky-50 border border-sky-200 px-3 py-1 rounded-full mb-2">
-            <Users className="w-3.5 h-3.5" /> Quản trị Người dùng & Kỷ luật 
+          <span className="inline-flex items-center gap-1.5 text-label font-bold uppercase tracking-wider text-primary-dark bg-surface-soft border border-line px-3 py-1 rounded-full mb-2">
+            <Users className="w-5 h-5" aria-hidden="true" /> Quản trị Người dùng & Kỷ luật
           </span>
-          <h1 className="text-2xl font-extrabold text-[#1C1917]">
+          <h1 className=" font-extrabold text-ink text-page">
             Quản lý Tài khoản & Theo dõi Vi phạm
           </h1>
-          <p className="text-sm text-[#78716C] mt-0.5">
+          <p className="text-body text-muted mt-0.5">
             Giám sát số lần vi phạm , khóa/mở khóa tài khoản và thu hồi huy hiệu xác minh HDV.
           </p>
         </div>
 
         {/* Search Box */}
         <div className="relative w-full sm:w-72">
-          <Search className="w-4 h-4 text-[#78716C] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-5 h-5 text-muted absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Tìm tên, email, SĐT, mã..."
-            className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-white border border-[#E7E5E4] text-sm text-[#1C1917] focus:outline-none focus:ring-2 focus:ring-[#347CCB]"
+            className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-surface border border-line text-caption text-ink focus:outline-none focus:ring-2 focus:ring-primary"
           />
         </div>
       </div>
@@ -124,10 +115,10 @@ export const AccountsPage: React.FC = () => {
             key={tab.key}
             type="button"
             onClick={() => setRoleFilter(tab.key)}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`px-4 py-2 rounded-xl text-label font-bold transition-all cursor-pointer ${
               roleFilter === tab.key
-                ? 'bg-[#EB5B38] text-white shadow-xs'
-                : 'bg-white text-[#78716C] hover:bg-[#F3F1EC] border border-[#E7E5E4]'
+                ? 'bg-primary text-surface shadow-xs'
+                : 'bg-surface text-muted hover:bg-surface-soft border border-line'
             }`}
           >
             {tab.label}
@@ -136,11 +127,11 @@ export const AccountsPage: React.FC = () => {
       </div>
 
       {/* Users Table */}
-      <div className="bg-white rounded-2xl border border-[#E7E5E4] shadow-xs overflow-hidden">
+      <div className="bg-surface rounded-2xl border border-line shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[#F3F1EC] border-b border-[#E7E5E4] text-[11px] font-bold uppercase tracking-wider text-[#78716C]">
+              <tr className="bg-surface-soft border-b border-line text-label font-bold uppercase tracking-wider text-muted">
                 <th className="py-3.5 px-4">Người dùng</th>
                 <th className="py-3.5 px-4">Vai trò</th>
                 <th className="py-3.5 px-4">Trạng thái KYC (Nếu là HDV)</th>
@@ -149,24 +140,24 @@ export const AccountsPage: React.FC = () => {
                 <th className="py-3.5 px-4 text-right">Thao tác quản trị</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E7E5E4] text-sm">
+            <tbody className="divide-y divide-[var(--line)] text-caption">
               {filteredUsers.map((user) => {
                 const guideData = user.role === 'guide' ? getGuideById(user.id) : undefined;
                 return (
-                  <tr key={user.id} className="hover:bg-[#F3F1EC]/50 transition-colors">
+                  <tr key={user.id} className="hover:bg-surface-soft/50 transition-colors">
                     <td className="py-4 px-4 align-top">
                       <div className="flex items-center gap-3">
                         <img
                           src={user.avatarUrl}
                           alt={user.fullName}
-                          className="w-10 h-10 rounded-full object-cover border border-[#E7E5E4]"
+                          className="w-10 h-10 rounded-full object-cover border border-line"
                         />
                         <div>
-                          <div className="font-extrabold text-[#1C1917]">{user.fullName}</div>
-                          <div className="text-xs text-[#78716C]">
+                          <div className="font-extrabold text-ink">{user.fullName}</div>
+                          <div className="text-label text-muted">
                             {user.email} • {user.phone}
                           </div>
-                          <div className="text-[11px] text-[#78716C] mt-0.5">
+                          <div className="text-label text-muted mt-0.5">
                             Mã: {user.id} • Tham gia: {formatDateVN(user.createdAt.slice(0, 10))}
                           </div>
                         </div>
@@ -174,17 +165,17 @@ export const AccountsPage: React.FC = () => {
                     </td>
                     <td className="py-4 px-4 align-top">
                       {user.role === 'tourist' && (
-                        <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-[#F3F1EC] text-[#1C1917] border border-[#E7E5E4]">
+                        <span className="px-2.5 py-1 rounded-full text-label font-bold bg-surface-soft text-ink border border-line">
                           Du khách ({user.nationality || 'Việt Nam'})
                         </span>
                       )}
                       {user.role === 'guide' && (
-                        <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-50 text-[#347CCB] border border-sky-200">
+                        <span className="px-2.5 py-1 rounded-full text-label font-bold bg-surface-soft text-primary-dark border border-line">
                           Hướng dẫn viên
                         </span>
                       )}
                       {user.role === 'admin' && (
-                        <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-[#FEEDDC] text-[#D12B79] border border-[#F1DEC9]">
+                        <span className="px-2.5 py-1 rounded-full text-label font-bold bg-bg text-primary-dark border border-line">
                           Quản trị viên
                         </span>
                       )}
@@ -193,11 +184,11 @@ export const AccountsPage: React.FC = () => {
                       {user.role === 'guide' && guideData ? (
                         <div className="space-y-1">
                           {guideData.profile.isVerified ? (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                              <ShieldCheck className="w-3.5 h-3.5" /> Đã xác minh KYC
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-label font-bold bg-success-bg text-success border border-success-line">
+                              <ShieldCheck className="w-5 h-5" aria-hidden="true" /> Đã xác minh KYC
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-label font-bold bg-warning-bg text-warning border border-warning-line">
                               KYC: {guideData.profile.kycStatus}
                             </span>
                           )}
@@ -212,7 +203,7 @@ export const AccountsPage: React.FC = () => {
                                     'info'
                                   );
                                 }}
-                                className="text-[11px] font-bold text-red-600 hover:underline cursor-pointer"
+                                className="text-label font-bold text-danger hover:underline cursor-pointer"
                               >
                                 Thu hồi xác minh KYC
                               </button>
@@ -226,7 +217,7 @@ export const AccountsPage: React.FC = () => {
                                     'success'
                                   );
                                 }}
-                                className="text-[11px] font-bold text-emerald-700 hover:underline cursor-pointer"
+                                className="text-label font-bold text-success hover:underline cursor-pointer"
                               >
                                 Cấp xác minh nhanh
                               </button>
@@ -234,28 +225,28 @@ export const AccountsPage: React.FC = () => {
                           </div>
                         </div>
                       ) : (
-                        <span className="text-xs text-[#78716C]">—</span>
+                        <span className="text-label text-muted">—</span>
                       )}
                     </td>
                     <td className="py-4 px-4 align-top">
                       {user.violationCount === 0 ? (
-                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700">
-                          <CheckCircle2 className="w-3.5 h-3.5" /> 0 vi phạm (Tốt)
+                        <span className="inline-flex items-center gap-1 text-label font-semibold text-success">
+                          <CheckCircle2 className="w-5 h-5" aria-hidden="true" /> 0 vi phạm (Tốt)
                         </span>
                       ) : (
                         <div className="space-y-1">
                           <span
-                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold border ${
+                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-label font-extrabold border ${
                               user.violationCount >= 2
-                                ? 'bg-red-50 text-red-700 border-red-200'
-                                : 'bg-amber-50 text-amber-700 border-amber-200'
+                                ? 'bg-danger-bg text-danger border-danger-line'
+                                : 'bg-warning-bg text-warning border-warning-line'
                             }`}
                           >
-                            <AlertTriangle className="w-3.5 h-3.5" /> {user.violationCount} lần vi phạm
+                            <AlertTriangle className="w-5 h-5" aria-hidden="true" /> {user.violationCount} lần vi phạm
                           </span>
                           {user.violationCount >= 2 && (
-                            <div className="text-[11px] font-bold text-red-600">
-                              Đề xuất khóa tài khoản 
+                            <div className="text-label font-bold text-danger">
+                              Đề xuất khóa tài khoản
                             </div>
                           )}
                         </div>
@@ -263,11 +254,11 @@ export const AccountsPage: React.FC = () => {
                     </td>
                     <td className="py-4 px-4 align-top">
                       {user.isLocked ? (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-red-50 text-red-700 border border-red-200">
-                          <Lock className="w-3.5 h-3.5" /> Đang bị khóa
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-label font-bold bg-danger-bg text-danger border border-danger-line">
+                          <Lock className="w-5 h-5" aria-hidden="true" /> Đang bị khóa
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-label font-bold bg-success-bg text-success border border-success-line">
                           Hoạt động
                         </span>
                       )}
@@ -280,16 +271,16 @@ export const AccountsPage: React.FC = () => {
                           onClick={() => setConfirmUser(user)}
                           icon={
                             user.isLocked ? (
-                              <Unlock className="w-3.5 h-3.5" />
+                              <Unlock className="w-5 h-5" aria-hidden="true" />
                             ) : (
-                              <Lock className="w-3.5 h-3.5" />
+                              <Lock className="w-5 h-5" aria-hidden="true" />
                             )
                           }
                         >
                           {user.isLocked ? 'Mở khóa TK' : 'Khóa tài khoản'}
                         </Button>
                       ) : (
-                        <span className="text-xs text-[#78716C]">Quản trị hệ thống</span>
+                        <span className="text-label text-muted">Quản trị hệ thống</span>
                       )}
                     </td>
                   </tr>
@@ -312,14 +303,14 @@ export const AccountsPage: React.FC = () => {
           }
         >
           <div className="space-y-4">
-            <div className="p-4 rounded-xl bg-[#F3F1EC] border border-[#E7E5E4] text-sm text-[#1C1917] space-y-2">
-              <div className="flex items-center gap-2 font-bold text-[#1C1917]">
-                <ShieldAlert className="w-5 h-5 text-[#EB5B38]" />
+            <div className="p-4 rounded-xl bg-surface-soft border border-line text-caption text-ink space-y-2">
+              <div className="flex items-center gap-2 font-bold text-ink">
+                <ShieldAlert className="w-5 h-5 text-primary-dark" aria-hidden="true" />
                 {confirmUser.isLocked
                   ? 'Khôi phục quyền đăng nhập và giao dịch cho người dùng này?'
                   : 'Tài khoản bị khóa sẽ lập tức mất quyền đăng nhập và ẩn khỏi kết quả tìm kiếm.'}
               </div>
-              <p className="text-xs text-[#78716C]">
+              <p className="text-label text-muted">
                 Người dùng: <strong>{confirmUser.fullName}</strong> ({confirmUser.email}) • Số lần vi
                 phạm ghi nhận: <strong>{confirmUser.violationCount} lần</strong>.
               </p>

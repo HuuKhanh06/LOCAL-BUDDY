@@ -1,10 +1,10 @@
 // components/layout/Header.tsx
-// Header chuẩn hệ thống thiết kế mới: #EB5B38, #272A2D, #E6E4DC, #347CCB
+// Header chuẩn hệ thống thiết kế mới: var(--primary), var(--ink), var(--line), var(--primary)
 
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { clsx } from 'clsx';
-import { Bell, Search, Menu, X, Globe } from 'lucide-react';
+import { Bell, Search, Menu, X, Globe, House, ClipboardList, UserRound, LogOut } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { UserRole } from '../../types';
 import { useBookingContext } from '../../context/BookingContext';
@@ -15,7 +15,7 @@ export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role:
   const location = useLocation();
   const navigate = useNavigate();
   const { showToast } = useToast();
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const {
     currentUser,
     notifications,
@@ -48,11 +48,6 @@ export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role:
     navigate('/dang-nhap');
   };
 
-  const toggleLanguage = () => {
-    const nextLang = i18n.language === 'vi' ? 'en' : 'vi';
-    void i18n.changeLanguage(nextLang);
-    localStorage.setItem('lb_language', nextLang);
-  };
 
   const handleQuickSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -62,8 +57,8 @@ export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role:
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FEEDDC]/95 backdrop-blur-md border-b border-[#EAD7C2] text-[#1C1917] transition-colors">
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-40 bg-bg/95 backdrop-blur-md border-b border-line text-ink transition-colors">
+      <div className="lb-container min-h-[var(--header-height)] py-3 flex items-center justify-between gap-3">
         {/* Logo Withlocals style */}
         <Link to="/" className="flex items-center shrink-0">
           <Logo size="md" />
@@ -72,28 +67,28 @@ export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role:
         {/* Ô tìm nhanh */}
         <form
           onSubmit={handleQuickSearchSubmit}
-          className="hidden md:flex items-center bg-white/90 border border-[#EAD7C2] focus-within:border-[#D12B79] rounded-full px-3.5 h-9 w-52 lg:w-64 transition-all shadow-xs"
+          className="hidden xl:flex items-center bg-surface/90 border border-line focus-within:border-primary rounded-full px-3.5 min-h-12 w-48 min-w-0 transition-all shadow-xs"
         >
-          <Search className="w-3.5 h-3.5 text-[#78716C] shrink-0 mr-2" />
+          <Search className="w-5 h-5 text-muted shrink-0 mr-2" aria-hidden="true" />
           <input
             type="text"
             value={quickQuery}
             onChange={(e) => setQuickQuery(e.target.value)}
             placeholder="Sơn Trà, Hội An..."
             aria-label="Tìm nhanh"
-            className="bg-transparent text-[13px] text-[#1C1917] placeholder:text-[#78716C] w-full focus:outline-none"
+            className="bg-transparent text-body-sm text-ink placeholder:text-muted w-full focus:outline-none"
           />
         </form>
 
         {/* Điều hướng chính */}
-        <nav className="hidden lg:flex items-center gap-1 text-[13px] font-medium">
+        <nav className="hidden xl:flex items-center gap-1 text-nav font-semibold">
           <Link
             to="/"
             className={clsx(
               'px-3.5 py-1.5 rounded-full transition-colors',
               location.pathname === '/'
-                ? 'bg-[#D12B79] text-white font-semibold shadow-xs'
-                : 'text-[#6E6259] hover:text-[#1C1917] hover:bg-[#F3DEC8]'
+                ? 'bg-primary text-surface font-semibold shadow-xs'
+                : 'text-muted hover:text-ink hover:bg-bg'
             )}
           >
             {t('nav_home')}
@@ -103,8 +98,8 @@ export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role:
             className={clsx(
               'px-3.5 py-1.5 rounded-full transition-colors',
               location.pathname.startsWith('/how-it-works')
-                ? 'bg-[#D12B79] text-white font-semibold shadow-xs'
-                : 'text-[#6E6259] hover:text-[#1C1917] hover:bg-[#F3DEC8]'
+                ? 'bg-primary text-surface font-semibold shadow-xs'
+                : 'text-muted hover:text-ink hover:bg-bg'
             )}
           >
             {t('nav_how_it_works')}
@@ -114,8 +109,8 @@ export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role:
             className={clsx(
               'px-3.5 py-1.5 rounded-full transition-colors',
               location.pathname.startsWith('/guides')
-                ? 'bg-[#D12B79] text-white font-semibold shadow-xs'
-                : 'text-[#6E6259] hover:text-[#1C1917] hover:bg-[#F3DEC8]'
+                ? 'bg-primary text-surface font-semibold shadow-xs'
+                : 'text-muted hover:text-ink hover:bg-bg'
             )}
           >
             {t('nav_guides')}
@@ -125,8 +120,8 @@ export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role:
             className={clsx(
               'px-3.5 py-1.5 rounded-full transition-colors',
               location.pathname.startsWith('/don')
-                ? 'bg-[#D12B79] text-white font-semibold shadow-xs'
-                : 'text-[#6E6259] hover:text-[#1C1917] hover:bg-[#F3DEC8]'
+                ? 'bg-primary text-surface font-semibold shadow-xs'
+                : 'text-muted hover:text-ink hover:bg-bg'
             )}
           >
             {t('nav_my_bookings')}
@@ -138,12 +133,12 @@ export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role:
           {/* Nút chuyển ngôn ngữ VI / EN */}
           <button
             type="button"
-            onClick={toggleLanguage}
-            title="Đổi ngôn ngữ"
-            className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-[#EAD7C2] text-[11px] font-bold text-[#1C1917] hover:border-[#D12B79] cursor-pointer shadow-xs"
+            aria-label="Tiếng Việt"
+            title="Tiếng Việt"
+            className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface border border-line text-caption font-bold text-ink hover:border-primary cursor-pointer shadow-xs"
           >
-            <Globe className="w-3.5 h-3.5 text-[#D12B79]" />
-            <span>{i18n.language.toUpperCase()}</span>
+            <Globe className="w-5 h-5 text-primary-dark" aria-hidden="true" />
+            <span>VI</span>
           </button>
 
 
@@ -157,11 +152,11 @@ export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role:
                   : '/thong-bao'
             }
             aria-label="Thông báo"
-            className="relative p-2 rounded-full bg-white border border-[#EAD7C2] hover:border-[#D12B79] text-[#1C1917] transition-colors shadow-xs"
+            className="relative p-2 rounded-full bg-surface border border-line hover:border-primary text-ink transition-colors shadow-xs"
           >
-            <Bell className="w-4 h-4" />
+            <Bell className="w-5 h-5" aria-hidden="true" />
             {unreadNotifsCount > 0 && (
-              <span className="absolute -top-1 -right-1 min-w-[16px] h-[16px] px-1 rounded-full bg-[#D12B79] text-white text-[10px] font-bold flex items-center justify-center">
+              <span className="absolute -top-1 -right-1 min-w-5 min-h-5 px-1 rounded-full bg-primary text-surface text-label font-bold flex items-center justify-center">
                 {unreadNotifsCount}
               </span>
             )}
@@ -177,7 +172,7 @@ export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role:
                       ? '/admin/kyc'
                       : '/ho-so-ca-nhan'
                 }
-                className="flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full bg-white border border-[#EAD7C2] hover:border-[#D12B79] transition-colors shadow-xs"
+                className="flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full bg-surface border border-line hover:border-primary transition-colors shadow-xs"
               >
                 <img
                   src={
@@ -187,29 +182,29 @@ export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role:
                   alt={displayUserName}
                   className="w-7 h-7 rounded-full object-cover"
                 />
-                <span className="hidden xl:block text-[12px] font-semibold text-[#1C1917] max-w-[96px] truncate">
+                <span className="hidden xl:block text-label font-semibold text-ink max-w-[96px] truncate">
                   {displayUserName.split(' ').slice(-2).join(' ')}
                 </span>
               </Link>
               <button
                 type="button"
                 onClick={handleLogout}
-                className="hidden sm:inline-block px-2 py-1 text-[12px] text-[#6E6259] hover:text-[#1C1917] cursor-pointer"
+                className="hidden sm:inline-block px-2 py-1 text-label text-muted hover:text-ink cursor-pointer"
               >
                 {t('common_logout')}
               </button>
             </div>
           ) : (
-            <div className="flex items-center gap-1.5">
+            <div className="hidden sm:flex items-center gap-1.5">
               <Link
                 to="/dang-nhap"
-                className="px-3.5 py-1.5 rounded-full text-[#D12B79] text-[13px] font-bold hover:bg-white/60 transition-colors"
+                className="px-3.5 py-1.5 rounded-full text-primary-dark text-caption font-bold hover:bg-surface/60 transition-colors"
               >
                 {t('common_login')}
               </Link>
               <Link
                 to="/dang-ky"
-                className="px-4 py-1.5 rounded-full bg-[#D12B79] text-white text-[13px] font-bold hover:bg-[#B51E63] shadow-xs transition-colors"
+                className="px-4 py-1.5 rounded-full bg-primary text-surface text-caption font-bold hover:bg-primary-dark shadow-xs transition-colors"
               >
                 {t('common_register')}
               </Link>
@@ -219,54 +214,54 @@ export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role:
           <button
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
-            className="lg:hidden p-2 rounded-full bg-white border border-[#EAD7C2] text-[#1C1917] cursor-pointer shadow-xs"
+            className="xl:hidden p-2 rounded-full bg-surface border border-line text-ink cursor-pointer shadow-xs"
             aria-label="Menu"
           >
-            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            {mobileMenuOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
           </button>
         </div>
       </div>
 
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#FEEDDC] border-t border-[#EAD7C2] px-4 py-3 space-y-2.5">
-          <div className="flex flex-col gap-1 pb-2 border-b border-[#EAD7C2] text-[13px]">
+        <div className="xl:hidden bg-bg border-t border-line px-4 py-3 space-y-2.5">
+          <div className="flex flex-col gap-1 pb-2 border-b border-line text-caption">
             <Link
               to="/how-it-works"
               onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2 rounded-lg font-bold text-[#1C1917] hover:bg-white/80 flex items-center justify-between"
+              className="px-3 py-2 rounded-lg font-bold text-ink hover:bg-surface/80 flex items-center justify-between"
             >
-              <span>🌟 Giới thiệu & Mô hình hoạt động</span>
-              <span className="text-xs text-[#D12B79]">Local Buddy →</span>
+              <span> Giới thiệu & Mô hình hoạt động</span>
+              <span className="text-label text-primary-dark">Local Buddy</span>
             </Link>
             <Link
               to="/guides"
               onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2 rounded-lg font-bold text-[#1C1917] hover:bg-white/80"
+              className="px-3 py-2 rounded-lg font-bold text-ink hover:bg-surface/80"
             >
-              🔍 Tìm Hướng dẫn viên
+              <Search size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Tìm Hướng dẫn viên
             </Link>
             <Link
               to="/don-cua-toi"
               onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2 rounded-lg font-bold text-[#1C1917] hover:bg-white/80"
+              className="px-3 py-2 rounded-lg font-bold text-ink hover:bg-surface/80"
             >
-              📋 Lịch đặt của tôi
+              <ClipboardList size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Lịch đặt của tôi
             </Link>
           </div>
 
           {!currentUser && (
-            <div className="flex items-center gap-2 pt-2 border-t border-[#EAD7C2]">
+            <div className="flex items-center gap-2 pt-2 border-t border-line">
               <Link
                 to="/dang-nhap"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex-1 py-2 text-center rounded-full bg-white border border-[#EAD7C2] text-[#1C1917] text-[13px] font-bold shadow-xs"
+                className="flex-1 py-2 text-center rounded-full bg-surface border border-line text-ink text-caption font-bold shadow-xs"
               >
                 {t('common_login')}
               </Link>
               <Link
                 to="/dang-ky"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex-1 py-2 text-center rounded-full bg-[#D12B79] text-white text-[13px] font-bold shadow-xs"
+                className="flex-1 py-2 text-center rounded-full bg-primary text-surface text-caption font-bold shadow-xs"
               >
                 {t('common_register')}
               </Link>
@@ -284,18 +279,18 @@ export const TouristBottomNav: React.FC = () => {
   const { currentUser } = useBookingContext();
 
   const links = [
-    { to: '/', label: 'Khám phá', icon: '🏠', match: (p: string) => p === '/' },
-    { to: '/guides', label: 'HDV', icon: '🔍', match: (p: string) => p.startsWith('/guides') },
+    { to: '/', label: 'Khám phá', icon: <House size={20} aria-hidden="true" className="inline-block align-middle shrink-0" />, match: (p: string) => p === '/' },
+    { to: '/guides', label: 'HDV', icon: <Search size={20} aria-hidden="true" className="inline-block align-middle shrink-0" />, match: (p: string) => p.startsWith('/guides') },
     {
       to: '/don-cua-toi',
       label: 'Lịch đặt',
-      icon: '📋',
+      icon: <ClipboardList size={20} aria-hidden="true" className="inline-block align-middle shrink-0" />,
       match: (p: string) => p.startsWith('/don'),
     },
     {
       to: currentUser ? '/ho-so-ca-nhan' : '/dang-nhap',
       label: 'Tài khoản',
-      icon: '👤',
+      icon: <UserRound size={20} aria-hidden="true" className="inline-block align-middle shrink-0" />,
       match: (p: string) => p === '/ho-so-ca-nhan' || p === '/dang-nhap',
     },
   ];
@@ -303,7 +298,7 @@ export const TouristBottomNav: React.FC = () => {
   return (
     <nav
       aria-label="Điều hướng di động"
-      className="lg:hidden fixed bottom-0 left-0 right-0 bg-[var(--lb-surface)]/95 backdrop-blur-md text-[var(--lb-text)] border-t border-[var(--lb-border)] z-40 flex items-center justify-around h-15"
+      className="lg:hidden fixed bottom-0 left-0 right-0 bg-[var(--lb-surface)]/95 backdrop-blur-md text-[var(--lb-text)] border-t border-[var(--lb-border)] z-40 flex items-center justify-around min-h-[calc(4.25rem+env(safe-area-inset-bottom))] safe-bottom"
     >
       {links.map((l) => {
         const isActive = l.match(location.pathname);
@@ -312,8 +307,8 @@ export const TouristBottomNav: React.FC = () => {
             key={l.to}
             to={l.to}
             className={clsx(
-              'relative flex flex-col items-center justify-center flex-1 h-full text-[10px] font-semibold gap-0.5 transition-colors',
-              isActive ? 'text-[var(--lb-accent)] font-bold' : 'text-[var(--lb-muted)]'
+              'relative flex flex-col items-center justify-center flex-1 h-full text-label font-semibold gap-0.5 transition-colors',
+              isActive ? 'text-[var(--lb-accent-text)] font-bold' : 'text-[var(--lb-muted)]'
             )}
           >
             <span className="text-base leading-none">{l.icon}</span>
@@ -329,7 +324,7 @@ export const TouristBottomNav: React.FC = () => {
 export interface DashboardNavLink {
   to: string;
   label: string;
-  icon: string;
+  icon: React.ReactNode;
   badge?: number;
   sub?: string;
   isActive?: (pathname: string, search: string) => boolean;
@@ -345,7 +340,7 @@ export const DashboardSidebarContent: React.FC<{
   const { logout } = useBookingContext();
 
   return (
-    <div className="w-[240px] bg-[var(--lb-surface)] text-[var(--lb-text)] h-full flex flex-col justify-between p-4 border-r border-[var(--lb-border)] select-none">
+    <div className="w-[252px] overflow-y-auto bg-[var(--lb-surface)] text-[var(--lb-text)] h-full flex flex-col justify-between p-4 border-r border-[var(--lb-border)] select-none">
       <div>
         <div className="flex items-center justify-between px-1 pb-4 border-b border-[var(--lb-border)] mb-4">
           <Link
@@ -360,13 +355,14 @@ export const DashboardSidebarContent: React.FC<{
               type="button"
               onClick={onCloseDrawer}
               aria-label="Đóng"
-              className="lg:hidden p-1.5 rounded-full bg-[var(--lb-surface-2)] text-[var(--lb-text)] cursor-pointer"
+              className="xl:hidden p-1.5 rounded-full bg-[var(--lb-surface-2)] text-[var(--lb-text)] cursor-pointer"
             >
-              <X className="w-4 h-4" />
+              <X className="w-5 h-5" aria-hidden="true" />
             </button>
           )}
         </div>
 
+        <p className="px-3 pb-3 text-label font-bold text-muted">{portalTitle}</p>
         <nav className="space-y-1">
           {links.map((link) => {
             const isActive = link.isActive
@@ -378,7 +374,7 @@ export const DashboardSidebarContent: React.FC<{
                 to={link.to}
                 onClick={onCloseDrawer}
                 className={clsx(
-                  'flex items-center justify-between px-3 py-2.5 rounded-[12px] text-[13px] transition-all',
+                  'flex items-center justify-between px-3 py-3 rounded-full text-nav transition-all',
                   isActive
                     ? 'bg-[var(--lb-accent)] text-[var(--lb-on-accent)] font-semibold'
                     : 'text-[var(--lb-muted)] hover:bg-[var(--lb-surface-2)] hover:text-[var(--lb-text)] font-medium'
@@ -391,9 +387,9 @@ export const DashboardSidebarContent: React.FC<{
                 {link.badge !== undefined && link.badge > 0 && (
                   <span
                     className={clsx(
-                      'px-1.5 py-0.5 rounded-full text-[10px] font-bold',
+                      'px-1.5 py-0.5 rounded-full text-label font-bold',
                       isActive
-                        ? 'bg-[var(--lb-on-accent)] text-[var(--lb-accent)]'
+                        ? 'bg-[var(--lb-on-accent)] text-[var(--lb-accent-text)]'
                         : 'bg-[var(--lb-accent)] text-[var(--lb-on-accent)]'
                     )}
                   >
@@ -406,7 +402,7 @@ export const DashboardSidebarContent: React.FC<{
         </nav>
       </div>
 
-      <div className="border-t border-[var(--lb-border)] pt-3 space-y-1 text-[12px]">
+      <div className="border-t border-[var(--lb-border)] pt-3 space-y-1 text-label">
         <button
           type="button"
           onClick={() => {
@@ -415,7 +411,7 @@ export const DashboardSidebarContent: React.FC<{
           }}
           className="w-full text-left px-3 py-2 rounded-[10px] text-[var(--lb-text)] hover:bg-[var(--lb-surface-2)] font-medium cursor-pointer"
         >
-          ← Về Trang chủ
+          Về Trang chủ
         </button>
         <button
           type="button"
@@ -426,7 +422,7 @@ export const DashboardSidebarContent: React.FC<{
           }}
           className="w-full text-left px-3 py-2 rounded-[10px] text-[var(--lb-error)] hover:bg-[var(--lb-surface-2)] font-medium cursor-pointer"
         >
-          🚪 Đăng xuất
+          <LogOut size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Đăng xuất
         </button>
       </div>
     </div>

@@ -96,7 +96,7 @@ export const initialUsers: User[] = [
 export const initialGuides: GuideProfile[] = [
   {
     userId: 'u-guide-1',
-    tagline: 'Thổ địa Đà Nẵng — Nhiếp ảnh Cầu Rồng, ẩm thực Chợ Cồn & bán đảo Sơn Trà',
+    tagline: 'Hướng dẫn viên Đà Nẵng — Nhiếp ảnh Cầu Rồng, ẩm thực Chợ Cồn & bán đảo Sơn Trà',
     bio: 'Xin chào! Mình là Dương Đăng Huân, sinh ra và lớn lên tại quận Sơn Trà, Đà Nẵng. Với hơn 5 năm đồng hành cùng du khách trong và ngoài nước, mình chuyên thiết kế các lịch trình linh hoạt theo giờ: từ săn bình minh trên đỉnh Bàn Cờ, khám phá các quán hải sản và bánh tráng cuốn thịt heo chính gốc người Đà Nẵng tại Chợ Cồn, đến chụp ảnh nghệ thuật dọc Cầu Rồng và Phố cổ Hội An.',
     hourlyRate: 250000,
     yearsExperience: 5,

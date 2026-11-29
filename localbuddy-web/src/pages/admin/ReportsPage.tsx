@@ -1,19 +1,9 @@
 // pages/admin/ReportsPage.tsx
-// Chuẩn thiết kế tokens: #EB5B38, #272A2D, #E6E4DC, #347CCB
+// Chuẩn thiết kế tokens: var(--primary), var(--ink), var(--line), var(--primary)
 
 import React, { useState, useEffect, useMemo } from 'react';
 import { useSearchParams, useLocation, useNavigate } from 'react-router-dom';
-import {
-  TrendingUp,
-  CheckCircle2,
-  XCircle,
-  AlertTriangle,
-  Star,
-  Award,
-  MapPin,
-  Download,
-  Search,
-} from 'lucide-react';
+import { TrendingUp, CheckCircle2, XCircle, AlertTriangle, Star, Award, MapPin, Download, Search, ChartNoAxesCombined, Scale, ClipboardList } from 'lucide-react';
 import { useBookingContext } from '../../context/BookingContext';
 import { formatMoney } from '../../utils/money';
 import { formatDate } from '../../utils/time';
@@ -254,8 +244,8 @@ export const ReportsPage: React.FC = () => {
   if (isLoading) {
     return (
       <div className="space-y-6 animate-pulse">
-        <div className="h-32 bg-white rounded-2xl border border-[#E7E5E4]" />
-        <div className="h-96 bg-white rounded-2xl border border-[#E7E5E4]" />
+        <div className="h-32 bg-surface rounded-2xl border border-line" />
+        <div className="h-96 bg-surface rounded-2xl border border-line" />
       </div>
     );
   }
@@ -263,39 +253,39 @@ export const ReportsPage: React.FC = () => {
   return (
     <div className="space-y-6 py-2">
       {/* Header & Tabs */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E7E5E4] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-line pb-5">
         <div>
 
-          <h1 className="text-[24px] sm:text-[28px] font-black text-[#1C1917] mt-2">
+          <h1 className="  font-extrabold text-ink mt-2 text-page">
             Báo cáo, Đối soát & Giám sát Nền tảng
           </h1>
         </div>
 
         {/* 3 Tabs Điều hướng */}
-        <div className="flex items-center gap-1.5 bg-[#F3F1EC] p-1.5 rounded-2xl border border-[#E7E5E4]">
+        <div className="flex items-center gap-1.5 bg-surface-soft p-1.5 rounded-2xl border border-line">
           <button
             type="button"
             onClick={() => setTab('overview')}
-            className={`px-4 py-2 rounded-xl text-[13px] font-bold transition-all cursor-pointer ${
+            className={`px-4 py-2 rounded-xl text-caption font-bold transition-all cursor-pointer ${
               currentTab === 'overview'
-                ? 'bg-white text-[#1C1917] shadow-xs'
-                : 'text-[#78716C] hover:text-[#1C1917]'
+                ? 'bg-surface text-ink shadow-xs'
+                : 'text-muted hover:text-ink'
             }`}
           >
-            📊 Doanh thu
+            <ChartNoAxesCombined size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Doanh thu
           </button>
           <button
             type="button"
             onClick={() => setTab('reconcile')}
-            className={`px-4 py-2 rounded-xl text-[13px] font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-4 py-2 rounded-xl text-caption font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
               currentTab === 'reconcile'
-                ? 'bg-white text-[#1C1917] shadow-xs'
-                : 'text-[#78716C] hover:text-[#1C1917]'
+                ? 'bg-surface text-ink shadow-xs'
+                : 'text-muted hover:text-ink'
             }`}
           >
-            <span>⚖️ Hàng đợi đối soát</span>
+            <span><Scale size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Hàng đợi đối soát</span>
             {pendingReconcileBookings.length > 0 && (
-              <span className="px-1.5 py-0.5 rounded-full bg-[#EB5B38] text-white text-[10px] font-extrabold">
+              <span className="px-1.5 py-0.5 rounded-full bg-primary text-surface text-label font-extrabold">
                 {pendingReconcileBookings.length}
               </span>
             )}
@@ -303,13 +293,13 @@ export const ReportsPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setTab('monitoring')}
-            className={`px-4 py-2 rounded-xl text-[13px] font-bold transition-all cursor-pointer ${
+            className={`px-4 py-2 rounded-xl text-caption font-bold transition-all cursor-pointer ${
               currentTab === 'monitoring'
-                ? 'bg-white text-[#1C1917] shadow-xs'
-                : 'text-[#78716C] hover:text-[#1C1917]'
+                ? 'bg-surface text-ink shadow-xs'
+                : 'text-muted hover:text-ink'
             }`}
           >
-            📋 Giám sát Booking ({bookings.length})
+            <ClipboardList size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Giám sát Booking ({bookings.length})
           </button>
         </div>
       </div>
@@ -318,18 +308,18 @@ export const ReportsPage: React.FC = () => {
       {currentTab === 'overview' && (
         <div className="space-y-6">
           {/* Lọc thời gian & Xuất CSV */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-[#E7E5E4] shadow-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-surface p-4 rounded-2xl border border-line shadow-xs">
             <div className="flex items-center gap-2">
-              <span className="text-[12px] font-bold text-[#78716C]">Thời gian báo cáo:</span>
+              <span className="text-label font-bold text-muted">Thời gian báo cáo:</span>
               {(['ALL', 'THIS_MONTH', 'LAST_7_DAYS'] as const).map((p) => (
                 <button
                   key={p}
                   type="button"
                   onClick={() => setPeriodFilter(p)}
-                  className={`px-3 py-1.5 rounded-xl text-[12px] font-bold transition-all cursor-pointer border ${
+                  className={`px-3 py-1.5 rounded-xl text-label font-bold transition-all cursor-pointer border ${
                     periodFilter === p
-                      ? 'bg-[#D12B79] text-white border-[#D12B79]'
-                      : 'bg-white text-[#1C1917] border-[#F1DEC9] hover:border-[#D12B79]'
+                      ? 'bg-primary text-surface border-primary'
+                      : 'bg-surface text-ink border-line hover:border-primary'
                   }`}
                 >
                   {p === 'ALL' ? 'Toàn bộ' : p === 'THIS_MONTH' ? '30 ngày qua' : '7 ngày qua'}
@@ -343,61 +333,61 @@ export const ReportsPage: React.FC = () => {
               onClick={handleExportCsv}
               className="inline-flex items-center gap-1.5 font-bold"
             >
-              <Download className="w-4 h-4" />
+              <Download className="w-5 h-5" aria-hidden="true" />
               <span>Xuất Báo Cáo CSV</span>
             </Button>
           </div>
 
           {/* 4 KPI Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-white text-[#1C1917] border border-[#F1DEC9] rounded-2xl p-5 shadow-xs">
-              <div className="flex items-center justify-between text-xs text-[#78716C] font-semibold uppercase">
+            <div className="bg-surface text-ink border border-line rounded-2xl p-5 shadow-xs">
+              <div className="flex items-center justify-between text-label text-muted font-semibold uppercase">
                 <span>Tổng GMV Đã tất toán</span>
-                <TrendingUp className="w-4 h-4 text-[#D12B79]" />
+                <TrendingUp className="w-5 h-5 text-primary-dark" aria-hidden="true" />
               </div>
-              <div className="text-2xl font-black text-[#1C1917] mt-2">
+              <div className="text-2xl font-extrabold text-ink mt-2">
                 {formatMoney(totalGmvCompleted)}
               </div>
-              <div className="text-xs text-[#6E6259] mt-1.5">
+              <div className="text-label text-muted mt-1.5">
                 Tổng GMV luồng booking: <strong>{formatMoney(totalGmvPipeline)}</strong>
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl border border-[#E7E5E4] p-5 shadow-xs">
-              <div className="flex items-center justify-between text-xs text-[#78716C] font-bold uppercase">
+            <div className="bg-surface rounded-2xl border border-line p-5 shadow-xs">
+              <div className="flex items-center justify-between text-label text-muted font-bold uppercase">
                 <span>Doanh thu Phí sàn</span>
-                <Award className="w-4 h-4 text-emerald-600" />
+                <Award className="w-5 h-5 text-success" aria-hidden="true" />
               </div>
-              <div className="text-2xl font-black text-emerald-700 mt-2">
+              <div className="text-2xl font-extrabold text-success mt-2">
                 {formatMoney(totalPlatformRevenue)}
               </div>
-              <div className="text-xs text-[#78716C] mt-1.5">
+              <div className="text-label text-muted mt-1.5">
                 Hoàn tất ({formatMoney(feeFromCompleted)}) + Phí phạt ({formatMoney(feeFromCancellations)})
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl border border-[#E7E5E4] p-5 shadow-xs">
-              <div className="flex items-center justify-between text-xs text-[#78716C] font-bold uppercase">
+            <div className="bg-surface rounded-2xl border border-line p-5 shadow-xs">
+              <div className="flex items-center justify-between text-label text-muted font-bold uppercase">
                 <span>Đơn Hoàn tất / Đang chạy</span>
-                <CheckCircle2 className="w-4 h-4 text-[#347CCB]" />
+                <CheckCircle2 className="w-5 h-5 text-primary-dark" aria-hidden="true" />
               </div>
-              <div className="text-2xl font-black text-[#1C1917] mt-2">
+              <div className="text-2xl font-extrabold text-ink mt-2">
                 {completedPaidBookings.length} hoàn tất • {activeConfirmedBookings.length} đang chạy
               </div>
-              <div className="text-xs text-[#78716C] mt-1.5">
+              <div className="text-label text-muted mt-1.5">
                 Tổng số đơn: <strong>{bookings.length} đơn</strong>
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl border border-[#E7E5E4] p-5 shadow-xs">
-              <div className="flex items-center justify-between text-xs text-[#78716C] font-bold uppercase">
+            <div className="bg-surface rounded-2xl border border-line p-5 shadow-xs">
+              <div className="flex items-center justify-between text-label text-muted font-bold uppercase">
                 <span>Đơn Hủy & Tranh chấp</span>
-                <AlertTriangle className="w-4 h-4 text-amber-600" />
+                <AlertTriangle className="w-5 h-5 text-warning" aria-hidden="true" />
               </div>
-              <div className="text-2xl font-black text-red-700 mt-2">
+              <div className="text-2xl font-extrabold text-danger mt-2">
                 {cancelledBookings.length} hủy • {disputedBookings.length} tranh chấp
               </div>
-              <div className="text-xs text-[#78716C] mt-1.5">
+              <div className="text-label text-muted mt-1.5">
                 Hồ sơ khiếu nại: <strong>{disputes.length} hồ sơ</strong>
               </div>
             </div>
@@ -405,51 +395,51 @@ export const ReportsPage: React.FC = () => {
 
           {/* Phân bổ trạng thái & Top Guides */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div className="bg-white rounded-2xl border border-[#E7E5E4] p-6 shadow-xs space-y-4">
-              <h2 className="text-base font-bold text-[#1C1917]">
+            <div className="bg-surface rounded-2xl border border-line p-6 shadow-xs space-y-4">
+              <h2 className=" font-bold text-ink text-section">
                 Phân bổ trạng thái ({bookings.length} đơn)
               </h2>
 
-              <div className="space-y-3 text-xs">
+              <div className="space-y-3 text-label">
                 {[
                   {
                     label: 'Hoàn thành & Tất toán ',
                     count: completedPaidBookings.length,
-                    color: 'bg-emerald-600',
+                    color: 'bg-success',
                   },
                   {
                     label: 'Đã xác nhận / Đang tour ',
                     count: bookings.filter((b) => b.bookingStatus === 'CONFIRMED').length,
-                    color: 'bg-[#347CCB]',
+                    color: 'bg-primary',
                   },
                   {
                     label: 'Chờ duyệt / Giữ cọc 15p',
                     count: bookings.filter(
                       (b) => b.bookingStatus === 'PENDING' || b.bookingStatus === 'WAITING_PAYMENT'
                     ).length,
-                    color: 'bg-amber-500',
+                    color: 'bg-warning',
                   },
                   {
                     label: 'Đang tranh chấp ',
                     count: disputedBookings.length,
-                    color: 'bg-red-600',
+                    color: 'bg-danger',
                   },
                   {
                     label: 'Đã hủy ',
                     count: cancelledBookings.length,
-                    color: 'bg-[#78716C]',
+                    color: 'bg-muted',
                   },
                 ].map((item, idx) => {
                   const pct = bookings.length > 0 ? Math.round((item.count / bookings.length) * 100) : 0;
                   return (
                     <div key={idx} className="space-y-1">
-                      <div className="flex justify-between font-bold text-[#1C1917]">
+                      <div className="flex justify-between font-bold text-ink">
                         <span>{item.label}</span>
                         <span>
                           {item.count} ({pct}%)
                         </span>
                       </div>
-                      <div className="w-full h-2.5 bg-[#F3F1EC] rounded-full overflow-hidden">
+                      <div className="w-full h-2.5 bg-surface-soft rounded-full overflow-hidden">
                         <div
                           className={`h-full ${item.color} rounded-full transition-all`}
                           style={{ width: `${Math.max(pct, item.count > 0 ? 8 : 0)}%` }}
@@ -462,12 +452,12 @@ export const ReportsPage: React.FC = () => {
             </div>
 
             {/* Top Guides */}
-            <div className="lg:col-span-2 bg-white rounded-2xl border border-[#E7E5E4] p-6 shadow-xs space-y-4">
+            <div className="lg:col-span-2 bg-surface rounded-2xl border border-line p-6 shadow-xs space-y-4">
               <div className="flex items-center justify-between">
-                <h2 className="text-base font-bold text-[#1C1917]">
-                  Thổ địa tiêu biểu Đà Nẵng
+                <h2 className=" font-bold text-ink text-section">
+                  Hướng dẫn viên tiêu biểu Đà Nẵng
                 </h2>
-                <span className="text-xs font-semibold text-[#78716C]">
+                <span className="text-label font-semibold text-muted">
                   {allGuides.length} HDV
                 </span>
               </div>
@@ -475,7 +465,7 @@ export const ReportsPage: React.FC = () => {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="bg-[#F3F1EC] border-b border-[#E7E5E4] text-[11px] font-bold uppercase tracking-wider text-[#78716C]">
+                    <tr className="bg-surface-soft border-b border-line text-label font-bold uppercase tracking-wider text-muted">
                       <th className="py-3 px-3">Hạng / Hướng dẫn viên</th>
                       <th className="py-3 px-3">Khu vực</th>
                       <th className="py-3 px-3 text-right">Đơn giá/giờ</th>
@@ -483,45 +473,45 @@ export const ReportsPage: React.FC = () => {
                       <th className="py-3 px-3 text-right">Hoàn tất</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E7E5E4] text-sm">
+                  <tbody className="divide-y divide-[var(--line)] text-caption">
                     {guideStats.map((item, idx) => (
-                      <tr key={item.user.id} className="hover:bg-[#F3F1EC]/60">
+                      <tr key={item.user.id} className="hover:bg-surface-soft/60">
                         <td className="py-3.5 px-3">
                           <div className="flex items-center gap-2.5">
-                            <span className="w-6 h-6 rounded-full bg-[#FEEDDC] text-[#D12B79] border border-[#F1DEC9] text-xs font-bold flex items-center justify-center">
+                            <span className="w-6 h-6 rounded-full bg-bg text-primary-dark border border-line text-label font-bold flex items-center justify-center">
                               #{idx + 1}
                             </span>
                             <img
                               src={item.profile.avatarUrl}
                               alt={item.user.fullName}
-                              className="w-9 h-9 rounded-full object-cover border border-[#E7E5E4]"
+                              className="w-9 h-9 rounded-full object-cover border border-line"
                             />
                             <div>
-                              <div className="font-bold text-[#1C1917]">{item.user.fullName}</div>
-                              <div className="text-[11px] text-[#78716C]">
+                              <div className="font-bold text-ink">{item.user.fullName}</div>
+                              <div className="text-label text-muted">
                                 KYC: {item.profile.kycStatus}
                               </div>
                             </div>
                           </div>
                         </td>
-                        <td className="py-3.5 px-3 text-xs text-[#78716C]">
+                        <td className="py-3.5 px-3 text-label text-muted">
                           <div className="flex items-center gap-1">
-                            <MapPin className="w-3.5 h-3.5 text-[#347CCB] shrink-0" />
+                            <MapPin className="w-5 h-5 text-primary-dark shrink-0" aria-hidden="true" />
                             <span className="truncate max-w-[160px]">
                               {item.profile.areas.slice(0, 2).join(', ')}
                             </span>
                           </div>
                         </td>
-                        <td className="py-3.5 px-3 text-right font-bold text-[#1C1917]">
+                        <td className="py-3.5 px-3 text-right font-bold text-ink">
                           {formatMoney(item.profile.hourlyRate)}
                         </td>
                         <td className="py-3.5 px-3 text-center">
-                          <span className="inline-flex items-center gap-1 font-bold text-[#1C1917] text-xs">
-                            <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+                          <span className="inline-flex items-center gap-1 font-bold text-ink text-label">
+                            <Star className="w-5 h-5 fill-accent-label text-accent-label" aria-hidden="true" />
                             {item.profile.avgRating > 0 ? item.profile.avgRating.toFixed(1) : 'Mới'}
                           </span>
                         </td>
-                        <td className="py-3.5 px-3 text-right font-bold text-emerald-700">
+                        <td className="py-3.5 px-3 text-right font-bold text-success">
                           {item.completedCount} chuyến
                         </td>
                       </tr>
@@ -533,21 +523,21 @@ export const ReportsPage: React.FC = () => {
           </div>
 
           {/* Cancellation Audit Log */}
-          <div className="bg-white rounded-2xl border border-[#E7E5E4] p-6 shadow-xs space-y-4">
+          <div className="bg-surface rounded-2xl border border-line p-6 shadow-xs space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-bold text-[#1C1917] flex items-center gap-2">
-                <XCircle className="w-5 h-5 text-red-600" /> Nhật ký đối soát Hủy đơn & Phạt cọc theo thời gian hủy 
+              <h2 className=" font-bold text-ink flex items-center gap-2 text-section">
+                <XCircle className="w-5 h-5 text-danger" aria-hidden="true" /> Nhật ký đối soát Hủy đơn & Phạt cọc theo thời gian hủy
               </h2>
-              <span className="text-xs font-bold text-[#78716C]">{effectiveCancellations.length} bản ghi</span>
+              <span className="text-label font-bold text-muted">{effectiveCancellations.length} bản ghi</span>
             </div>
 
             {effectiveCancellations.length === 0 ? (
-              <p className="text-[13px] text-[#78716C] py-2">Chưa có đơn nào bị hủy.</p>
+              <p className="text-body text-muted py-2">Chưa có đơn nào bị hủy.</p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="bg-[#F3F1EC] border-b border-[#E7E5E4] text-[11px] font-bold uppercase tracking-wider text-[#78716C]">
+                    <tr className="bg-surface-soft border-b border-line text-label font-bold uppercase tracking-wider text-muted">
                       <th className="py-3 px-3">Mã Hủy / Đơn</th>
                       <th className="py-3 px-3">Phân loại</th>
                       <th className="py-3 px-3">Thời gian hủy & Mức phạt</th>
@@ -556,26 +546,26 @@ export const ReportsPage: React.FC = () => {
                       <th className="py-3 px-3 text-right">Bồi thường HDV</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E7E5E4] text-xs">
+                  <tbody className="divide-y divide-[var(--line)] text-label">
                     {effectiveCancellations.map((c) => (
-                      <tr key={c.id} className="hover:bg-[#F3F1EC]/60">
-                        <td className="py-3 px-3 font-bold text-[#1C1917]">
+                      <tr key={c.id} className="hover:bg-surface-soft/60">
+                        <td className="py-3 px-3 font-bold text-ink">
                           {c.id} • Đơn {c.bookingId}
                         </td>
                         <td className="py-3 px-3">
-                          <div className="font-bold text-[#1C1917]">{c.cancellationType}</div>
-                          <div className="text-[#78716C] line-clamp-1">{c.reason}</div>
+                          <div className="font-bold text-ink">{c.cancellationType}</div>
+                          <div className="text-muted line-clamp-1">{c.reason}</div>
                         </td>
                         <td className="py-3 px-3 font-semibold">
                           Thời gian hủy = {c.deltaHours}h • Phạt {Math.round(c.penaltyRate * 100)}% cọc
                         </td>
-                        <td className="py-3 px-3 text-right font-bold text-[#347CCB]">
+                        <td className="py-3 px-3 text-right font-bold text-primary-dark">
                           {formatMoney(c.refundToTourist)}
                         </td>
-                        <td className="py-3 px-3 text-right font-bold text-[#1C1917]">
+                        <td className="py-3 px-3 text-right font-bold text-ink">
                           {formatMoney(c.platformFeeRetained)}
                         </td>
-                        <td className="py-3 px-3 text-right font-bold text-emerald-700">
+                        <td className="py-3 px-3 text-right font-bold text-success">
                           {formatMoney(c.paidToGuide)}
                         </td>
                       </tr>
@@ -591,33 +581,33 @@ export const ReportsPage: React.FC = () => {
       {/* TAB 2: HÀNG ĐỢI ĐỐI SOÁT & CHƯA TRẢ 70%  */}
       {currentTab === 'reconcile' && (
         <div className="space-y-6">
-          <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-[13px] text-amber-950 space-y-1">
+          <div className="p-4 rounded-2xl bg-warning-bg border border-warning-line text-caption text-warning space-y-1">
             <strong className="block font-bold">
-              ⚖️ Quy tắc vận hành: Hàng đợi đối soát & Chưa trả 70%
+              <Scale size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Quy tắc vận hành: Hàng đợi đối soát & Chưa trả 70%
             </strong>
             <p>
               Đặc tả không có hạn chót trả 70%: Hệ thống nhắc thông báo sau 24h và 72h. Quản trị viên sử dụng hàng đợi này để tra soát lại giao dịch qua cổng cổng thanh toán hoặc xác nhận đối soát thủ công kèm ghi chú kiểm toán. Tuyệt đối không tự động hủy hoặc phạt cọc của du khách.
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl border border-[#E7E5E4] p-6 shadow-xs space-y-4">
+          <div className="bg-surface rounded-2xl border border-line p-6 shadow-xs space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-bold text-[#1C1917]">
+              <h2 className=" font-bold text-ink text-section">
                 Đơn cần đối soát & Chưa quyết toán 100% ({pendingReconcileBookings.length} đơn)
               </h2>
             </div>
 
             {pendingReconcileBookings.length === 0 ? (
-              <div className="p-8 text-center text-[#78716C] bg-[#F3F1EC] rounded-2xl space-y-2">
-                <CheckCircle2 className="w-8 h-8 text-emerald-600 mx-auto" />
-                <p className="font-bold text-[#1C1917]">Hàng đợi đối soát trống</p>
-                <p className="text-xs">Hiện tại không có đơn nào đang chờ đối soát hoặc treo 70%.</p>
+              <div className="p-8 text-center text-muted bg-surface-soft rounded-2xl space-y-2">
+                <CheckCircle2 className="w-8 h-8 text-success mx-auto" aria-hidden="true" />
+                <p className="font-bold text-ink">Hàng đợi đối soát trống</p>
+                <p className="text-label">Hiện tại không có đơn nào đang chờ đối soát hoặc treo 70%.</p>
               </div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse text-xs">
+                <table className="w-full text-left border-collapse text-label">
                   <thead>
-                    <tr className="bg-[#F3F1EC] border-b border-[#E7E5E4] font-bold uppercase tracking-wider text-[#78716C]">
+                    <tr className="bg-surface-soft border-b border-line font-bold uppercase tracking-wider text-muted">
                       <th className="py-3 px-3">Mã Đơn / Ngày</th>
                       <th className="py-3 px-3">Du Khách</th>
                       <th className="py-3 px-3">Thổ Địa</th>
@@ -628,31 +618,31 @@ export const ReportsPage: React.FC = () => {
                       <th className="py-3 px-3 text-right">Thao tác Admin</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E7E5E4]">
+                  <tbody className="divide-y divide-[var(--line)]">
                     {pendingReconcileBookings.map((b) => {
                       const tourist = getUserById(b.touristId);
                       const guide = getUserById(b.guideId);
                       return (
-                        <tr key={b.id} className="hover:bg-[#F3F1EC]/60">
+                        <tr key={b.id} className="hover:bg-surface-soft/60">
                           <td className="py-3.5 px-3">
-                            <strong className="block text-[#1C1917]">{b.id}</strong>
-                            <span className="text-[#78716C]">{formatDate(b.date)} ({b.hours}h)</span>
+                            <strong className="block text-ink">{b.id}</strong>
+                            <span className="text-muted">{formatDate(b.date)} ({b.hours}h)</span>
                           </td>
                           <td className="py-3.5 px-3">
-                            <span className="font-bold text-[#1C1917]">{tourist?.fullName}</span>
-                            <span className="block text-[#78716C]">{tourist?.phone}</span>
+                            <span className="font-bold text-ink">{tourist?.fullName}</span>
+                            <span className="block text-muted">{tourist?.phone}</span>
                           </td>
                           <td className="py-3.5 px-3">
-                            <span className="font-bold text-[#1C1917]">{guide?.fullName}</span>
-                            <span className="block text-[#78716C]">{guide?.phone}</span>
+                            <span className="font-bold text-ink">{guide?.fullName}</span>
+                            <span className="block text-muted">{guide?.phone}</span>
                           </td>
-                          <td className="py-3.5 px-3 text-right font-bold text-[#1C1917]">
+                          <td className="py-3.5 px-3 text-right font-bold text-ink">
                             {formatMoney(b.totalAmount)}
                           </td>
-                          <td className="py-3.5 px-3 text-right font-bold text-emerald-700">
+                          <td className="py-3.5 px-3 text-right font-bold text-success">
                             {formatMoney(b.depositAmount)}
                           </td>
-                          <td className="py-3.5 px-3 text-right font-bold text-amber-700">
+                          <td className="py-3.5 px-3 text-right font-bold text-warning">
                             {formatMoney(b.remainingAmount)}
                           </td>
                           <td className="py-3.5 px-3">
@@ -663,14 +653,14 @@ export const ReportsPage: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => handleQueryGateway(b.id)}
-                                className="px-2.5 py-1.5 rounded-xl bg-[#F3F1EC] hover:bg-[#E7E5E4] text-[#1C1917] font-semibold transition-colors cursor-pointer"
+                                className="px-2.5 py-1.5 rounded-xl bg-surface-soft hover:bg-line text-ink font-semibold transition-colors cursor-pointer"
                               >
                                 Tra cứu cổng
                               </button>
                               <button
                                 type="button"
                                 onClick={() => setReconcileModalBookingId(b.id)}
-                                className="px-2.5 py-1.5 rounded-xl bg-[#EB5B38] hover:bg-[#d64f2e] text-white font-bold transition-colors cursor-pointer"
+                                className="px-2.5 py-1.5 rounded-xl bg-primary hover:bg-primary-dark text-surface font-bold transition-colors cursor-pointer"
                               >
                                 Xác nhận đối soát
                               </button>
@@ -690,30 +680,30 @@ export const ReportsPage: React.FC = () => {
       {/* TAB 3: GIÁM SÁT BOOKING THỜI GIAN THỰC */}
       {currentTab === 'monitoring' && (
         <div className="space-y-6">
-          <div className="bg-white rounded-2xl border border-[#E7E5E4] p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-xs">
-            <div className="flex items-center gap-2 w-full sm:w-80 bg-[#F3F1EC] px-3.5 py-2 rounded-xl border border-[#E7E5E4]">
-              <Search className="w-4 h-4 text-[#78716C] shrink-0" />
+          <div className="bg-surface rounded-2xl border border-line p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-xs">
+            <div className="flex items-center gap-2 w-full sm:w-80 bg-surface-soft px-3.5 py-2 rounded-xl border border-line">
+              <Search className="w-5 h-5 text-muted shrink-0" aria-hidden="true" />
               <input
                 type="text"
                 placeholder="Tìm mã đơn, tên khách, tên HDV..."
                 value={monitorSearch}
                 onChange={(e) => setMonitorSearch(e.target.value)}
-                className="bg-transparent text-xs text-[#1C1917] w-full focus:outline-none"
+                className="bg-transparent text-label text-ink w-full focus:outline-none"
               />
             </div>
 
             <div className="flex items-center gap-2 overflow-x-auto w-full sm:w-auto">
-              <span className="text-[12px] font-bold text-[#78716C] shrink-0">Trạng thái:</span>
+              <span className="text-label font-bold text-muted shrink-0">Trạng thái:</span>
               {(['ALL', 'PENDING', 'WAITING_PAYMENT', 'CONFIRMED', 'COMPLETED', 'CANCELLED', 'DISPUTED'] as const).map(
                 (st) => (
                   <button
                     key={st}
                     type="button"
                     onClick={() => setStatusFilter(st)}
-                    className={`px-3 py-1.5 rounded-xl text-[11px] font-bold shrink-0 transition-all cursor-pointer border ${
+                    className={`px-3 py-1.5 rounded-xl text-label font-bold shrink-0 transition-all cursor-pointer border ${
                       statusFilter === st
-                        ? 'bg-[#D12B79] text-white border-[#D12B79]'
-                        : 'bg-white text-[#1C1917] border-[#F1DEC9] hover:border-[#D12B79]'
+                        ? 'bg-primary text-surface border-primary'
+                        : 'bg-surface text-ink border-line hover:border-primary'
                     }`}
                   >
                     {st === 'ALL' ? 'Tất cả' : st}
@@ -723,20 +713,20 @@ export const ReportsPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl border border-[#E7E5E4] p-6 shadow-xs space-y-4">
-            <h2 className="text-base font-bold text-[#1C1917]">
+          <div className="bg-surface rounded-2xl border border-line p-6 shadow-xs space-y-4">
+            <h2 className=" font-bold text-ink text-section">
               Danh sách Đơn đặt lịch toàn hệ thống ({monitoredBookings.length} đơn)
             </h2>
 
             {monitoredBookings.length === 0 ? (
-              <p className="text-[13px] text-[#78716C] py-4 text-center">
+              <p className="text-body text-muted py-4 text-center">
                 Không tìm thấy đơn đặt lịch nào khớp bộ lọc.
               </p>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse text-xs">
+                <table className="w-full text-left border-collapse text-label">
                   <thead>
-                    <tr className="bg-[#F3F1EC] border-b border-[#E7E5E4] font-bold uppercase tracking-wider text-[#78716C]">
+                    <tr className="bg-surface-soft border-b border-line font-bold uppercase tracking-wider text-muted">
                       <th className="py-3 px-3">Mã Đơn</th>
                       <th className="py-3 px-3">Thời gian & Địa điểm</th>
                       <th className="py-3 px-3">Du Khách</th>
@@ -746,28 +736,28 @@ export const ReportsPage: React.FC = () => {
                       <th className="py-3 px-3">Thanh toán</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E7E5E4]">
+                  <tbody className="divide-y divide-[var(--line)]">
                     {monitoredBookings.map((b) => {
                       const tourist = getUserById(b.touristId);
                       const guide = getUserById(b.guideId);
                       return (
-                        <tr key={b.id} className="hover:bg-[#F3F1EC]/60">
-                          <td className="py-3.5 px-3 font-bold text-[#1C1917]">
+                        <tr key={b.id} className="hover:bg-surface-soft/60">
+                          <td className="py-3.5 px-3 font-bold text-ink">
                             {b.id}
                           </td>
                           <td className="py-3.5 px-3">
-                            <span className="font-semibold block text-[#1C1917]">
+                            <span className="font-semibold block text-ink">
                               {formatDate(b.date)} ({b.startTime} – {b.endTime})
                             </span>
-                            <span className="text-[#78716C] line-clamp-1">{b.meetingLocation}</span>
+                            <span className="text-muted line-clamp-1">{b.meetingLocation}</span>
                           </td>
                           <td className="py-3.5 px-3">
-                            <span className="font-bold text-[#1C1917]">{tourist?.fullName}</span>
+                            <span className="font-bold text-ink">{tourist?.fullName}</span>
                           </td>
                           <td className="py-3.5 px-3">
-                            <span className="font-bold text-[#1C1917]">{guide?.fullName}</span>
+                            <span className="font-bold text-ink">{guide?.fullName}</span>
                           </td>
-                          <td className="py-3.5 px-3 text-right font-bold text-[#1C1917]">
+                          <td className="py-3.5 px-3 text-right font-bold text-ink">
                             {formatMoney(b.totalAmount)}
                           </td>
                           <td className="py-3.5 px-3">
@@ -789,37 +779,37 @@ export const ReportsPage: React.FC = () => {
 
       {/* Modal Xác nhận Đối soát thủ công  */}
       {reconcileModalBookingId && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl border border-[#E7E5E4]">
-            <h3 className="text-lg font-bold text-[#1C1917]">
-              Xác nhận đối soát đơn {reconcileModalBookingId} 
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-overlay/60 backdrop-blur-xs">
+          <div className="bg-surface rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl border border-line">
+            <h3 className=" font-bold text-ink text-card">
+              Xác nhận đối soát đơn {reconcileModalBookingId}
             </h3>
-            <p className="text-xs text-[#78716C]">
-              Thao tác này xác nhận khoản tất toán 70% đã hoàn tất, chuyển trạng thái thanh toán sang <strong>Đã thanh toán đủ</strong> và tự động cộng doanh thu (G − F) vào Ví Thổ địa.
+            <p className="text-label text-muted">
+              Thao tác này xác nhận khoản tất toán 70% đã hoàn tất, chuyển trạng thái thanh toán sang <strong>Đã thanh toán đủ</strong> và tự động cộng doanh thu (G − F) vào Ví Hướng dẫn viên.
             </p>
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[#1C1917]">
+              <label className="text-label font-bold text-ink">
                 Ghi chú kiểm toán / Tra soát cổng *:
               </label>
               <textarea
                 value={reconcileNote}
                 onChange={(e) => setReconcileNote(e.target.value)}
                 rows={3}
-                className="w-full p-3 rounded-xl border border-[#E7E5E4] text-xs text-[#1C1917] focus:outline-none"
+                className="w-full p-3 rounded-xl border border-line text-label text-ink focus:outline-none"
               />
             </div>
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#E7E5E4]">
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-line">
               <button
                 type="button"
                 onClick={() => setReconcileModalBookingId(null)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#F3F1EC] text-[#1C1917]"
+                className="px-4 py-2 rounded-xl text-label font-semibold bg-surface-soft text-ink"
               >
                 Hủy bỏ
               </button>
               <button
                 type="button"
                 onClick={() => handleConfirmReconcile(reconcileModalBookingId)}
-                className="px-4 py-2 rounded-xl text-xs font-bold bg-[#EB5B38] text-white hover:bg-[#d64f2e]"
+                className="px-4 py-2 rounded-xl text-label font-bold bg-primary text-surface hover:bg-primary-dark"
               >
                 Xác nhận hoàn tất đối soát
               </button>

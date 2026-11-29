@@ -59,7 +59,7 @@ INSERT INTO public.local_guide (
     trang_thai_xac_minh, avg_rating, tong_so_danh_gia, tong_chuyen_hoan_thanh,
     ty_le_phan_hoi, thoi_gian_phan_hoi, ngan_hang, so_tai_khoan_ngan_hang, chu_tai_khoan_ngan_hang
 ) VALUES
-    (1, 'Thổ địa Đà Nẵng — Nhiếp ảnh Cầu Rồng, ẩm thực Chợ Cồn & Bán đảo Sơn Trà',
+    (1, 'Hướng dẫn viên Đà Nẵng — Nhiếp ảnh Cầu Rồng, ẩm thực Chợ Cồn & Bán đảo Sơn Trà',
      'Sinh ra và lớn lên tại Đà Nẵng, mình có hơn 5 năm đồng hành cùng du khách khám phá từng góc nhỏ bán đảo Sơn Trà, đỉnh Bàn Cờ, chùa Linh Ứng và các quán hải sản bản địa tươi ngon nhất.',
      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&auto=format&fit=crop&q=80',
      'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=1200&auto=format&fit=crop&q=80',

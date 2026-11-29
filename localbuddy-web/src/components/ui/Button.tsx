@@ -1,5 +1,5 @@
 // components/ui/Button.tsx
-// Nút bấm theo chuẩn thiết kế [10]: Cam #EB5B38, Nền #272A2D, Bo góc 12px
+// Nút bấm theo chuẩn thiết kế [10]: Cam var(--primary), Nền var(--ink), Bo góc 12px
 
 import React from 'react';
 import { clsx } from 'clsx';
@@ -17,7 +17,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-[var(--lb-accent)] text-[var(--lb-on-accent)] font-bold hover:bg-[var(--lb-accent-hover)] active:scale-[0.98] shadow-sm focus-visible:ring-[var(--lb-blue)] disabled:opacity-50 disabled:cursor-not-allowed',
+    'bg-accent text-ink font-bold hover:bg-accent-hover active:scale-[0.98] shadow-sm focus-visible:ring-[var(--lb-blue)] disabled:opacity-50 disabled:cursor-not-allowed',
   secondary:
     'bg-[var(--lb-surface-2)] text-[var(--lb-text)] font-semibold border border-[var(--lb-border)] hover:bg-[var(--lb-surface)] active:scale-[0.98] focus-visible:ring-[var(--lb-blue)]',
   outline:
@@ -25,17 +25,17 @@ const variantClasses: Record<ButtonVariant, string> = {
   dark:
     'bg-[var(--lb-surface)] text-[var(--lb-text)] font-semibold border border-[var(--lb-border)] hover:bg-[var(--lb-surface-2)] active:scale-[0.98] focus-visible:ring-[var(--lb-blue)]',
   blue:
-    'bg-[var(--lb-blue-solid)] text-white font-semibold hover:opacity-90 active:scale-[0.98] focus-visible:ring-[var(--lb-blue)]',
+    'bg-[var(--lb-blue-solid)] text-surface font-semibold hover:opacity-90 active:scale-[0.98] focus-visible:ring-[var(--lb-blue)]',
   danger:
-    'bg-[var(--lb-error)] text-white font-semibold hover:opacity-90 active:scale-[0.98] focus-visible:ring-[var(--lb-error)] disabled:opacity-50',
+    'bg-[var(--lb-error)] text-surface font-semibold hover:opacity-90 active:scale-[0.98] focus-visible:ring-[var(--lb-error)] disabled:opacity-50',
   ghost:
     'bg-transparent text-[var(--lb-muted)] font-medium hover:bg-[var(--lb-surface-2)] hover:text-[var(--lb-text)] focus-visible:ring-[var(--lb-blue)]',
 };
 
 const sizeClasses: Record<'sm' | 'md' | 'lg', string> = {
-  sm: 'px-3.5 min-h-[36px] text-[13px] rounded-[12px]',
-  md: 'px-5 min-h-[42px] text-[13px] rounded-[12px]',
-  lg: 'px-6 min-h-[48px] text-[14px] rounded-[12px]',
+  sm: 'px-3.5 min-h-12 text-button rounded-full',
+  md: 'px-5 min-h-12 text-button rounded-full',
+  lg: 'px-6 min-h-14 text-button rounded-full',
 };
 
 export const Button: React.FC<ButtonProps> = ({

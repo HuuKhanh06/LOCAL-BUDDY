@@ -1,3 +1,4 @@
+import { Upload, TriangleAlert } from 'lucide-react';
 // pages/tourist/ProfileSettingsPage.tsx
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -115,35 +116,35 @@ export const ProfileSettingsPage: React.FC = () => {
 
   return (
     <div className="max-w-3xl mx-auto py-4 space-y-6">
-      <div className="bg-[#1C1C28] text-white rounded-[16px] p-6 flex items-center justify-between flex-wrap gap-4">
+      <div className="warm-panel bg-surface text-surface rounded-[16px] p-6 flex items-center justify-between flex-wrap gap-4">
         <div className="flex items-center gap-4">
           <img
             src={avatarUrl}
             alt={fullName}
-            className="w-16 h-16 rounded-full object-cover border-2 border-[#1EC1CB]"
+            className="w-16 h-16 rounded-full object-cover border-2 border-primary"
           />
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#1EC1CB]">
+            <span className="text-label font-bold uppercase tracking-wider text-primary-dark">
               Hồ sơ tài khoản
             </span>
-            <h1 className="text-[24px] font-extrabold text-white mt-0.5">
+            <h1 className=" font-extrabold text-surface mt-0.5 text-page">
               {activeUser.fullName}
             </h1>
-            <p className="text-[13px] text-[#F6E6EA]/85">
+            <p className="text-body text-muted">
               {activeUser.email} • Đã đặt {myBookingsCount} chuyến đi tại Đà Nẵng
             </p>
           </div>
         </div>
         <Button variant="secondary" size="sm" onClick={() => navigate('/don-cua-toi')}>
-          Xem đơn đặt lịch ({myBookingsCount}) →
+          Xem đơn đặt lịch ({myBookingsCount})
         </Button>
       </div>
 
       <form
         onSubmit={handleSave}
-        className="bg-white border border-[#E4C3CC] rounded-[16px] p-6 sm:p-8 shadow-xs space-y-5"
+        className="bg-surface border border-line rounded-[16px] p-6 sm:p-8 shadow-xs space-y-5"
       >
-        <h2 className="text-[18px] font-extrabold text-[#1A0A0F] border-b border-[#E4C3CC] pb-3">
+        <h2 className=" font-extrabold text-ink border-b border-line pb-3 text-section">
           Cập nhật thông tin cá nhân
         </h2>
 
@@ -179,8 +180,8 @@ export const ProfileSettingsPage: React.FC = () => {
             value={avatarUrl}
             onChange={(e) => setAvatarUrl(e.target.value)}
           />
-          <label className="inline-flex items-center gap-1.5 text-xs font-bold text-[#118B93] hover:text-[#1A0A0F] cursor-pointer">
-            <span>📤 Tải ảnh đại diện mới từ thiết bị (Supabase Storage: avatars)</span>
+          <label className="inline-flex items-center gap-1.5 text-label font-bold text-primary-dark hover:text-ink cursor-pointer">
+            <span><Upload size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Tải ảnh đại diện mới từ thiết bị (Supabase Storage: avatars)</span>
             <input
               type="file"
               accept="image/*"
@@ -191,12 +192,12 @@ export const ProfileSettingsPage: React.FC = () => {
         </div>
 
         {errorMsg && (
-          <div className="p-3.5 bg-[#FCE8EB] border border-[#F5B2BA] text-[#A61B2B] rounded-[12px] text-[13px] font-semibold">
-            ⚠️ {errorMsg}
+          <div className="p-3.5 bg-danger-bg border border-danger-line text-danger rounded-[12px] text-caption font-semibold">
+            <TriangleAlert size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> {errorMsg}
           </div>
         )}
 
-        <div className="flex justify-end pt-3 border-t border-[#E4C3CC]">
+        <div className="flex justify-end pt-3 border-t border-line">
           <Button type="submit" variant="primary" size="lg">
             Lưu thay đổi thông tin
           </Button>
@@ -206,13 +207,13 @@ export const ProfileSettingsPage: React.FC = () => {
       {/* Khối Đổi mật khẩu bảo mật (Giai đoạn 5) */}
       <form
         onSubmit={(e) => void handlePasswordChange(e)}
-        className="bg-white border border-[#E4C3CC] rounded-[16px] p-6 sm:p-8 shadow-xs space-y-5"
+        className="bg-surface border border-line rounded-[16px] p-6 sm:p-8 shadow-xs space-y-5"
       >
         <div>
-          <h2 className="text-[18px] font-extrabold text-[#1A0A0F] border-b border-[#E4C3CC] pb-3">
+          <h2 className=" font-extrabold text-ink border-b border-line pb-3 text-section">
             Đổi mật khẩu bảo mật
           </h2>
-          <p className="text-xs text-[#52526B] mt-2">
+          <p className="text-label text-muted mt-2">
             Thay đổi mật khẩu đăng nhập định kỳ giúp bảo vệ an toàn thông tin chuyến đi và thanh toán của bạn.
           </p>
         </div>
@@ -242,12 +243,12 @@ export const ProfileSettingsPage: React.FC = () => {
         </div>
 
         {pwdError && (
-          <div className="p-3.5 bg-[#FCE8EB] border border-[#F5B2BA] text-[#A61B2B] rounded-[12px] text-[13px] font-semibold">
-            ⚠️ {pwdError}
+          <div className="p-3.5 bg-danger-bg border border-danger-line text-danger rounded-[12px] text-caption font-semibold">
+            <TriangleAlert size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> {pwdError}
           </div>
         )}
 
-        <div className="flex justify-end pt-2 border-t border-[#E4C3CC]">
+        <div className="flex justify-end pt-2 border-t border-line">
           <Button type="submit" variant="secondary" isLoading={isUpdatingPwd}>
             Cập nhật mật khẩu mới
           </Button>

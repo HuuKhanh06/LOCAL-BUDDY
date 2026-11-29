@@ -8,5 +8,5 @@
 6. **Đánh giá hai chiều & Chat ngoài 29 UC**: Có màn chat và đánh giá Guide->Tourist -> Sửa: Loại bỏ toàn bộ code chat và review ngược; chỉ giữ review 1 chiều Tourist->Guide sau COMPLETED+PAID.
 7. **Dữ liệu mock trong client & đổi trạng thái tùy tiện**: Lưu state giả trong localStorage, không RPC -> Sửa: Chuyển 100% logic sang RPC Postgres với RLS, khóa nguyên tử và lazy expiry.
 8. **Thiếu timer, ví, thỏa thuận dịch vụ & hóa đơn cọc**: Thiếu process_timeouts, thiếu trang in BR-10 -> Sửa: Bổ sung pg_cron/lazy expiry, bảng wallet/wallet_transaction, trang in thỏa thuận/hóa đơn.
-9. **Bảng màu sai nhận diện**: Sử dụng màu cũ, hex rải rác -> Sửa: Đổi sang 4 màu chuẩn (#EB5B38, #272A2D, #E6E4DC, #347CCB) qua CSS tokens, dọn sạch hex rải rác.
+9. **Bảng màu sai nhận diện**: Sử dụng màu cũ, hex rải rác -> Sửa: Đổi sang 4 màu chuẩn (token primary, token ink, token line, token primary) qua CSS tokens, dọn sạch hex rải rác.
 10. **Lộ Fee_Rate phía Tourist**: Tỷ lệ phí sàn xuất hiện ở UI của khách -> Sửa: Ẩn hoàn toàn cột/trường fee_rate khỏi mọi view, RPC, hóa đơn và giao diện Tourist.

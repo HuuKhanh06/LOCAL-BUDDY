@@ -1,7 +1,9 @@
+import { RatingStars } from '../../components/common/RatingStars';
+import { Play, Check, MapPin, Languages, Phone, Star, Clock, LockKeyhole } from 'lucide-react';
 // pages/tourist/GuideProfilePage.tsx
 // Hồ sơ Hướng dẫn viên 2 cột theo Mục [9] THAM KHẢO UI:
 // - Trái: gallery (video & ảnh thực tế Đà Nẵng), giới thiệu, ngôn ngữ, chuyên môn, lịch rảnh, đánh giá thật
-// - Phải: panel đặt lịch dính (giá/giờ, tạm tính G, cọc D "chỉ thanh toán sau khi Guide chấp nhận", tóm tắt chính sách huỷ)
+// - Phải: panel đặt lịch dính (giá/giờ, tạm tính G, cọc D "chỉ thanh toán sau khi HDV chấp nhận", tóm tắt chính sách huỷ)
 // - Mobile: thanh CTA dính đáy
 // - Không chat/messaging nội bộ (liên hệ SĐT/Email sau khi cọc 30%)
 
@@ -107,7 +109,7 @@ export const GuideProfilePage: React.FC = () => {
     <div className="space-y-8 py-2">
       {/* 1. GALLERY: BENTO MEDIA THỰC TẾ ĐẦU TRANG */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-3 h-[300px] sm:h-[380px]">
-        <div className="md:col-span-7 relative rounded-[24px] overflow-hidden bg-[#FDF6ED] border border-[#F1DEC9]">
+        <div className="md:col-span-7 relative rounded-[24px] overflow-hidden bg-surface-soft border border-line">
           <video
             autoPlay
             muted
@@ -121,17 +123,17 @@ export const GuideProfilePage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('/guides')}
-            className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-white/90 text-[#1C1917] text-[12px] font-bold backdrop-blur-xs cursor-pointer hover:bg-white shadow-sm"
+            className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-surface/90 text-ink text-label font-bold backdrop-blur-xs cursor-pointer hover:bg-surface shadow-sm"
           >
-            ← Quay lại danh sách
+            Quay lại danh sách
           </button>
-          <span className="absolute bottom-4 left-4 px-3 py-1 rounded-full bg-white/90 text-[#1C1917] text-[11px] font-bold backdrop-blur-xs">
-            ▶ Thước phim thực tế Đà Nẵng
+          <span className="absolute bottom-4 left-4 px-3 py-1 rounded-full bg-surface/90 text-ink text-label font-bold backdrop-blur-xs">
+            <Play size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Thước phim thực tế Đà Nẵng
           </span>
         </div>
 
         <div className="hidden md:grid md:col-span-5 grid-rows-2 gap-3 h-full">
-          <div className="relative rounded-[20px] overflow-hidden bg-[#FDF6ED] border border-[#F1DEC9]">
+          <div className="relative rounded-[20px] overflow-hidden bg-surface-soft border border-line">
             <img
               src={profile.coverUrl}
               alt={user.fullName}
@@ -139,14 +141,14 @@ export const GuideProfilePage: React.FC = () => {
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-[20px] overflow-hidden bg-[#FDF6ED] border border-[#F1DEC9]">
+            <div className="rounded-[20px] overflow-hidden bg-surface-soft border border-line">
               <img
                 src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Golden_Bridge_%28Vietnam%29.jpg/1280px-Golden_Bridge_%28Vietnam%29.jpg"
                 alt="Cầu Vàng Đà Nẵng"
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="rounded-[20px] overflow-hidden bg-[#FDF6ED] border border-[#F1DEC9]">
+            <div className="rounded-[20px] overflow-hidden bg-surface-soft border border-line">
               <img
                 src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Da-Nang_Vietnam_Coracles-01.jpg/1280px-Da-Nang_Vietnam_Coracles-01.jpg"
                 alt="Biển Đà Nẵng"
@@ -161,96 +163,96 @@ export const GuideProfilePage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* CỘT TRÁI: Gallery, Giới thiệu, Ngôn ngữ, Chuyên môn, Lịch rảnh, Đánh giá */}
         <div className="lg:col-span-7 space-y-6">
-          {/* Nhận diện Thổ địa */}
-          <div className="bg-white border border-[#E7E5E4] rounded-[24px] p-6 space-y-5 shadow-xs">
+          {/* Nhận diện Hướng dẫn viên */}
+          <div className="bg-surface border border-line rounded-[24px] p-6 space-y-5 shadow-xs">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-4">
                 <img
                   src={profile.avatarUrl}
                   alt={user.fullName}
-                  className="w-20 h-20 rounded-full object-cover border-2 border-[#E7E5E4] shadow-xs"
+                  className="w-20 h-20 rounded-full object-cover border-2 border-line shadow-xs"
                 />
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                      ✓ Đã xác minh KYC
+                    <span className="px-2.5 py-0.5 rounded-full text-label font-bold bg-success-bg text-success border border-success-line">
+                      <Check size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Đã xác minh KYC
                     </span>
-                    <span className="text-[12px] text-[#78716C]">📍 Đà Nẵng</span>
+                    <span className="text-label text-muted"><MapPin size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Đà Nẵng</span>
                   </div>
-                  <h1 className="text-[24px] font-black text-[#1C1917] mt-1">
+                  <h1 className=" font-extrabold text-ink mt-1 text-page">
                     {user.fullName}
                   </h1>
-                  <p className="text-[13px] text-[#57534E]">
-                    🗣 {profile.languages.join(' • ')}
+                  <p className="text-body text-muted">
+                    <Languages size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> {profile.languages.join(' • ')}
                   </p>
                 </div>
               </div>
 
               {/* Thông báo liên hệ an toàn (thay thế chat) */}
               <div className="text-right">
-                <span className="inline-block px-3 py-1.5 rounded-xl bg-[#F3F1EC] text-[#57534E] text-[11px] font-semibold border border-[#E7E5E4]">
-                  📞 SĐT & Email hiện sau khi cọc 30%
+                <span className="inline-block px-3 py-1.5 rounded-xl bg-surface-soft text-muted text-label font-semibold border border-line">
+                  <Phone size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> SĐT & Email hiện sau khi cọc 30%
                 </span>
               </div>
             </div>
 
             {/* Chỉ số uy tín thực tế */}
-            <div className="grid grid-cols-4 gap-2 pt-4 border-t border-[#E7E5E4] text-center">
+            <div className="grid grid-cols-4 gap-2 pt-4 border-t border-line text-center">
               <div>
-                <strong className="block text-[17px] font-black text-[#1C1917]">
-                  ★ {profile.avgRating.toFixed(1)}
+                <strong className="block text-body font-extrabold text-ink">
+                  <Star size={20} aria-hidden="true" className="inline-block align-middle shrink-0 text-accent-label" fill="currentColor" /> {profile.avgRating.toFixed(1)}
                 </strong>
-                <span className="text-[11px] text-[#78716C]">{profile.totalReviews} đánh giá</span>
+                <span className="text-label text-muted">{profile.totalReviews} đánh giá</span>
               </div>
               <div>
-                <strong className="block text-[17px] font-black text-[#1C1917]">
+                <strong className="block text-body font-extrabold text-ink">
                   {profile.completedTours}+
                 </strong>
-                <span className="text-[11px] text-[#78716C]">Chuyến đi</span>
+                <span className="text-label text-muted">Chuyến đi</span>
               </div>
               <div>
-                <strong className="block text-[17px] font-black text-[#1C1917]">
+                <strong className="block text-body font-extrabold text-ink">
                   {profile.yearsExperience} năm
                 </strong>
-                <span className="text-[11px] text-[#78716C]">Kinh nghiệm</span>
+                <span className="text-label text-muted">Kinh nghiệm</span>
               </div>
               <div>
-                <strong className="block text-[17px] font-black text-[#1C1917]">
+                <strong className="block text-body font-extrabold text-ink">
                   {profile.responseRate}%
                 </strong>
-                <span className="text-[11px] text-[#78716C]">Phản hồi</span>
+                <span className="text-label text-muted">Phản hồi</span>
               </div>
             </div>
 
             {/* Giới thiệu bản thân (Bio & Tagline) */}
-            <div className="space-y-2 pt-2 border-t border-[#E7E5E4]">
-              <h2 className="text-[15px] font-bold text-[#1C1917]">Giới thiệu Thổ địa</h2>
-              <p className="text-[13px] text-[#57534E] italic font-medium">
+            <div className="space-y-2 pt-2 border-t border-line">
+              <h2 className=" font-bold text-ink text-section">Giới thiệu Hướng dẫn viên</h2>
+              <p className="text-body text-muted italic font-medium">
                 “{profile.tagline}”
               </p>
-              <p className="text-[13px] text-[#57534E] leading-relaxed">
+              <p className="text-body text-muted leading-relaxed">
                 {profile.bio}
               </p>
             </div>
 
             {/* Khu vực & Chuyên môn dạng chip */}
-            <div className="space-y-2 pt-2 border-t border-[#E7E5E4]">
-              <h2 className="text-[15px] font-bold text-[#1C1917]">Khu vực & Chuyên môn</h2>
+            <div className="space-y-2 pt-2 border-t border-line">
+              <h2 className=" font-bold text-ink text-section">Khu vực & Chuyên môn</h2>
               <div className="flex flex-wrap gap-1.5">
                 {profile.areas.map((a) => (
                   <span
                     key={a}
-                    className="text-[12px] font-medium bg-[#F3F1EC] text-[#1C1917] px-3 py-1 rounded-full border border-[#E7E5E4]"
+                    className="text-label font-medium bg-surface-soft text-ink px-3 py-1 rounded-full border border-line"
                   >
-                    📍 {a}
+                    <MapPin size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> {a}
                   </span>
                 ))}
                 {profile.skills.map((s) => (
                   <span
                     key={s}
-                    className="text-[12px] font-medium bg-white text-[#57534E] px-3 py-1 rounded-full border border-[#E7E5E4]"
+                    className="text-label font-medium bg-surface text-muted px-3 py-1 rounded-full border border-line"
                   >
-                    ✨ {s}
+                     {s}
                   </span>
                 ))}
               </div>
@@ -258,12 +260,12 @@ export const GuideProfilePage: React.FC = () => {
           </div>
 
           {/* Lịch rảnh trong tuần */}
-          <div className="bg-white border border-[#E7E5E4] rounded-[24px] p-6 space-y-4 shadow-xs">
+          <div className="bg-surface border border-line rounded-[24px] p-6 space-y-4 shadow-xs">
             <div className="flex items-center justify-between">
-              <h2 className="text-[17px] font-bold text-[#1C1917]">
+              <h2 className=" font-bold text-ink text-section">
                 Lịch rảnh khả dụng
               </h2>
-              <span className="text-[12px] text-[#78716C]">
+              <span className="text-label text-muted">
                 Cập nhật theo thời gian thực
               </span>
             </div>
@@ -279,10 +281,10 @@ export const GuideProfilePage: React.FC = () => {
                       setSelectedDate(d);
                       setSelectedSlot(null);
                     }}
-                    className={`py-2 px-2 rounded-xl text-[12px] font-semibold border transition-all cursor-pointer ${
+                    className={`py-2 px-2 rounded-xl text-label font-semibold border transition-all cursor-pointer ${
                       isActive
-                        ? 'bg-[#1C1917] text-white border-[#1C1917] shadow-xs'
-                        : 'bg-[#F3F1EC]/60 text-[#1C1917] border-[#E7E5E4] hover:border-[#1C1917]'
+                        ? 'bg-ink text-surface border-ink shadow-xs'
+                        : 'bg-surface-soft/60 text-ink border-line hover:border-ink'
                     }`}
                   >
                     {formatDate(d)}
@@ -293,8 +295,8 @@ export const GuideProfilePage: React.FC = () => {
 
             {/* Các ca trống trong ngày */}
             {daySlots.length === 0 ? (
-              <div className="p-5 bg-[#F3F1EC] rounded-2xl text-center text-[13px] text-[#78716C]">
-                Thổ địa hiện chưa có ca trống trong ngày này.
+              <div className="p-5 bg-surface-soft rounded-2xl text-center text-caption text-muted">
+                Hướng dẫn viên hiện chưa có ca trống trong ngày này.
               </div>
             ) : (
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -313,35 +315,35 @@ export const GuideProfilePage: React.FC = () => {
           </div>
 
           {/* Đánh giá thật từ du khách */}
-          <div className="bg-white border border-[#E7E5E4] rounded-[24px] p-6 space-y-4 shadow-xs">
+          <div className="bg-surface border border-line rounded-[24px] p-6 space-y-4 shadow-xs">
             <div className="flex items-center justify-between">
-              <h2 className="text-[17px] font-bold text-[#1C1917]">
+              <h2 className=" font-bold text-ink text-section">
                 Đánh giá từ du khách ({guideReviews.length})
               </h2>
-              <span className="text-[13px] font-bold text-[#1C1917]">
-                ★ {profile.avgRating.toFixed(1)} / 5.0
+              <span className="text-caption font-bold text-ink">
+                <Star size={20} aria-hidden="true" className="inline-block align-middle shrink-0 text-accent-label" fill="currentColor" /> {profile.avgRating.toFixed(1)} / 5.0
               </span>
             </div>
 
             {guideReviews.length === 0 ? (
-              <p className="text-[13px] text-[#78716C] py-2">
-                Chưa có đánh giá nào cho Thổ địa này.
+              <p className="text-body text-muted py-2">
+                Chưa có đánh giá nào cho Hướng dẫn viên này.
               </p>
             ) : (
-              <div className="divide-y divide-[#E7E5E4]">
+              <div className="divide-y divide-[var(--line)]">
                 {guideReviews.map((rev) => {
                   const reviewer = getUserById(rev.touristId);
                   return (
                     <div key={rev.id} className="py-3.5 space-y-1">
-                      <div className="flex items-center justify-between text-[13px]">
-                        <strong className="text-[#1C1917]">
+                      <div className="flex items-center justify-between text-caption">
+                        <strong className="text-ink">
                           {reviewer?.fullName || 'Du khách'}
                         </strong>
-                        <span className="font-bold text-amber-500">
-                          {'★'.repeat(rev.stars)}
+                        <span className="font-bold text-accent-label">
+                          <RatingStars value={rev.stars} />
                         </span>
                       </div>
-                      <p className="text-[13px] text-[#57534E] leading-relaxed">{rev.comment}</p>
+                      <p className="text-body text-muted leading-relaxed">{rev.comment}</p>
                     </div>
                   );
                 })}
@@ -352,64 +354,64 @@ export const GuideProfilePage: React.FC = () => {
 
         {/* CỘT PHẢI: PANEL ĐẶT LỊCH DÍNH (Sticky Booking Panel theo Mục [9]) */}
         <div id="booking-widget" className="lg:col-span-5 lg:sticky lg:top-20 scroll-mt-20">
-          <div className="bg-white border border-[#E7E5E4] rounded-[24px] p-6 shadow-md space-y-5">
+          <div className="bg-surface border border-line rounded-[24px] p-6 shadow-md space-y-5">
             {/* Đơn giá theo giờ */}
-            <div className="flex items-baseline justify-between border-b border-[#E7E5E4] pb-4">
+            <div className="flex items-baseline justify-between border-b border-line pb-4">
               <div>
-                <span className="text-[12px] font-bold uppercase tracking-wider text-[#78716C] block">
+                <span className="text-label font-bold uppercase tracking-wider text-muted block">
                   Đơn giá niêm yết
                 </span>
-                <span className="text-[22px] font-black text-[#1C1917] tabular-nums">
+                <span className="text-card font-extrabold text-ink tabular-nums">
                   {formatHourlyRate(profile.hourlyRate)}
                 </span>
               </div>
-              <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <span className="text-label font-bold px-2.5 py-1 rounded-full bg-success-bg text-success border border-success-line">
                 Không phụ thu khách
               </span>
             </div>
 
             {/* Tóm tắt ca đã chọn */}
             <div className="space-y-2">
-              <label className="text-[13px] font-bold text-[#1C1917] block">
+              <label className="text-caption font-bold text-ink block">
                 Khung giờ đang chọn:
               </label>
               {selectedSlot ? (
-                <div className="p-3.5 bg-emerald-50/70 border border-emerald-200 rounded-2xl flex items-center justify-between text-[13px]">
+                <div className="p-3.5 bg-success-bg/70 border border-success-line rounded-2xl flex items-center justify-between text-caption">
                   <div>
-                    <strong className="text-emerald-900 block">
+                    <strong className="text-success block">
                       {formatDate(selectedSlot.date)}
                     </strong>
-                    <span className="text-emerald-700">
-                      ⏰ {selectedSlot.startTime} – {selectedSlot.endTime} ({selectedHours} giờ)
+                    <span className="text-success">
+                      <Clock size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> {selectedSlot.startTime} – {selectedSlot.endTime} ({selectedHours} giờ)
                     </span>
                   </div>
-                  <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-600 text-white">
+                  <span className="text-label font-bold px-2 py-0.5 rounded bg-success text-surface">
                     Đã chọn
                   </span>
                 </div>
               ) : (
-                <div className="p-3.5 bg-[#F3F1EC] rounded-2xl text-[12px] text-[#78716C] text-center">
+                <div className="p-3.5 bg-surface-soft rounded-2xl text-label text-muted text-center">
                   Vui lòng bấm chọn 1 ô giờ màu xanh ở cột bên trái
                 </div>
               )}
             </div>
 
-            {/* Tạm tính G & Cọc D (30%) với nhãn "Chỉ thanh toán sau khi Guide chấp nhận" */}
-            <div className="bg-[#F3F1EC] border border-[#E7E5E4] rounded-2xl p-4 space-y-2 text-[13px]">
+            {/* Tạm tính G & Cọc D (30%) với nhãn "Chỉ thanh toán sau khi HDV chấp nhận" */}
+            <div className="bg-surface-soft border border-line rounded-2xl p-4 space-y-2 text-caption">
               <div className="flex justify-between items-center">
-                <span className="text-[#57534E]">Tạm tính tổng dịch vụ:</span>
-                <strong className="text-[#1C1917] text-[15px] tabular-nums">
+                <span className="text-muted">Tạm tính tổng dịch vụ:</span>
+                <strong className="text-ink text-body-sm tabular-nums">
                   {formatMoney(estimatedTotal)}
                 </strong>
               </div>
-              <div className="flex justify-between items-center text-[#EB5B38] font-bold pt-1 border-t border-[#E7E5E4]">
+              <div className="flex justify-between items-center text-primary-dark font-bold pt-1 border-t border-line">
                 <span>Tiền cọc giữ chỗ 30%:</span>
-                <span className="text-[16px] tabular-nums">
+                <span className="text-body-sm tabular-nums">
                   {formatMoney(estimatedDeposit)}
                 </span>
               </div>
-              <div className="p-2 rounded-xl bg-white border border-[#E7E5E4] text-[11px] font-semibold text-[#1C1917] text-center">
-                🔒 Chỉ thanh toán sau khi Guide chấp nhận
+              <div className="p-2 rounded-xl bg-surface border border-line text-label font-semibold text-ink text-center">
+                <LockKeyhole size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Chỉ thanh toán sau khi HDV chấp nhận
               </div>
             </div>
 
@@ -420,33 +422,33 @@ export const GuideProfilePage: React.FC = () => {
               size="lg"
               disabled={!selectedSlot}
               onClick={handleProceedBooking}
-              className="w-full bg-[#EB5B38] hover:bg-[#d64f2e] text-white py-3.5 rounded-2xl font-bold shadow-md cursor-pointer"
+              className="w-full bg-primary hover:bg-primary-dark text-surface py-3.5 rounded-2xl font-bold shadow-md cursor-pointer"
             >
               {selectedSlot
-                ? `Tiếp tục đặt khung ${selectedSlot.startTime} – ${selectedSlot.endTime} →`
+                ? `Tiếp tục đặt khung ${selectedSlot.startTime} – ${selectedSlot.endTime}`
                 : 'Chọn khung giờ trống để tiếp tục'}
             </Button>
 
             {/* Tóm tắt chính sách huỷ theo Mục [9] */}
-            <div className="p-3.5 bg-white border border-[#E7E5E4] rounded-2xl space-y-1.5 text-[11px] text-[#57534E]">
-              <strong className="text-[#1C1917] block font-bold text-[12px]">
+            <div className="p-3.5 bg-surface border border-line rounded-2xl space-y-1.5 text-label text-muted">
+              <strong className="text-ink block font-bold text-label">
                 Chính sách hủy đơn & Hoàn cọc :
               </strong>
               <div className="flex justify-between">
                 <span>• Hủy trước &gt; 48 giờ:</span>
-                <strong className="text-emerald-700">Hoàn 100% cọc</strong>
+                <strong className="text-success">Hoàn 100% cọc</strong>
               </div>
               <div className="flex justify-between">
                 <span>• Hủy từ 24h – 48 giờ:</span>
-                <strong className="text-amber-700">Hoàn 50% cọc</strong>
+                <strong className="text-warning">Hoàn 50% cọc</strong>
               </div>
               <div className="flex justify-between">
                 <span>• Hủy dưới 24 giờ:</span>
-                <strong className="text-red-700">Phạt 100% cọc</strong>
+                <strong className="text-danger">Phạt 100% cọc</strong>
               </div>
-              <div className="flex justify-between pt-1 border-t border-[#E7E5E4]">
-                <span>• Thổ địa hủy đơn:</span>
-                <strong className="text-emerald-700">Hoàn 100% cọc ngay</strong>
+              <div className="flex justify-between pt-1 border-t border-line">
+                <span>• Hướng dẫn viên hủy đơn:</span>
+                <strong className="text-success">Hoàn 100% cọc ngay</strong>
               </div>
             </div>
           </div>
@@ -454,12 +456,12 @@ export const GuideProfilePage: React.FC = () => {
       </div>
 
       {/* Sticky Mobile CTA theo Mục [9] */}
-      <div className="lg:hidden fixed bottom-14 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#E7E5E4] px-4 py-3 flex items-center justify-between gap-3 shadow-lg">
+      <div className="lg:hidden fixed bottom-14 left-0 right-0 z-30 bg-surface/95 backdrop-blur-md border-t border-line px-4 py-3 flex items-center justify-between gap-3 shadow-lg">
         <div>
-          <span className="text-[11px] text-[#78716C] block">
+          <span className="text-label text-muted block">
             {selectedSlot ? `Tổng (${selectedHours}h)` : 'Đơn giá'}
           </span>
-          <strong className="text-[16px] font-black text-[#1C1917] tabular-nums">
+          <strong className="text-body-sm font-extrabold text-ink tabular-nums">
             {selectedSlot
               ? formatMoney(estimatedTotal)
               : formatHourlyRate(profile.hourlyRate)}
@@ -469,7 +471,7 @@ export const GuideProfilePage: React.FC = () => {
           type="button"
           variant="primary"
           size="md"
-          className="bg-[#EB5B38] hover:bg-[#d64f2e] text-white font-bold px-5"
+          className="bg-primary hover:bg-primary-dark text-surface font-bold px-5"
           onClick={() => {
             if (selectedSlot) {
               handleProceedBooking();
@@ -480,7 +482,7 @@ export const GuideProfilePage: React.FC = () => {
             }
           }}
         >
-          {selectedSlot ? 'Đặt lịch ngay →' : 'Chọn khung giờ'}
+          {selectedSlot ? 'Đặt lịch ngay' : 'Chọn khung giờ'}
         </Button>
       </div>
     </div>

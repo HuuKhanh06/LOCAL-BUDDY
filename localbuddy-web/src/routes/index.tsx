@@ -1,3 +1,4 @@
+import { LockKeyhole } from 'lucide-react';
 import React, { Suspense, lazy } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { PublicLayout, TouristLayout, GuideLayout, AdminLayout } from '../layouts';
@@ -152,18 +153,18 @@ const RoleGuard: React.FC<{
 
   if (currentUser.isLocked) {
     return (
-      <div className="min-h-screen bg-[var(--lb-bg)] flex items-center justify-center p-4">
+      <div className="min-h-dvh bg-[var(--lb-bg)] flex items-center justify-center p-4">
         <div className="max-w-lg w-full bg-[var(--lb-surface)] border border-[var(--lb-border)] rounded-[20px] p-8 shadow-xl text-center space-y-4">
-          <div className="w-16 h-16 rounded-full bg-[var(--lb-surface-2)] text-[var(--lb-error)] flex items-center justify-center text-3xl mx-auto font-black">
-            🔒
+          <div className="w-16 h-16 rounded-full bg-[var(--lb-surface-2)] text-[var(--lb-error)] flex items-center justify-center text-3xl mx-auto font-extrabold">
+            <LockKeyhole size={20} aria-hidden="true" className="inline-block align-middle shrink-0" />
           </div>
-          <span className="inline-block px-3 py-1 rounded-full bg-[var(--lb-surface-2)] text-[var(--lb-error)] text-xs font-bold uppercase tracking-wider">
+          <span className="inline-block px-3 py-1 rounded-full bg-[var(--lb-surface-2)] text-[var(--lb-error)] text-label font-bold uppercase tracking-wider">
             Tài khoản bị tạm khóa
           </span>
-          <h1 className="text-xl font-bold text-[var(--lb-text)]">
+          <h1 className=" font-bold text-[var(--lb-text)] text-page">
             Tài khoản {currentUser.fullName} đang bị tạm khóa
           </h1>
-          <p className="text-xs text-[var(--lb-muted)] leading-relaxed">
+          <p className="text-label text-[var(--lb-muted)] leading-relaxed">
             Tài khoản của bạn ({currentUser.email}) đã bị Quản trị viên tạm khóa do có hành vi vi phạm quy tắc cộng đồng hoặc hủy đơn quá số lần quy định ({currentUser.violationCount} lần vi phạm).
           </p>
         </div>

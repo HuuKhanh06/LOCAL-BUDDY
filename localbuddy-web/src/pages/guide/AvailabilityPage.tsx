@@ -1,3 +1,4 @@
+import { TriangleAlert, IdCard, Calendar, LockKeyhole } from 'lucide-react';
 // pages/guide/AvailabilityPage.tsx
 // Kiểm tra BR-01: Nếu HDV chưa được duyệt KYC , khóa tính năng mở lịch và hiển thị banner dẫn tới trang nộp KYC (/guide/kyc).
 // Cho phép mở/đóng slot AVAILABLE <-> BUSY và thêm khung giờ rảnh mới. Khóa chỉnh sửa với các slot đang HOLD hoặc BUSY có đơn.
@@ -109,15 +110,15 @@ export const AvailabilityPage: React.FC = () => {
 
   return (
     <div className="space-y-6 py-2">
-      <div className="bg-[#1C1C28] text-white rounded-[16px] p-6 sm:p-8 flex items-center justify-between flex-wrap gap-4">
+      <div className="warm-panel bg-surface text-surface rounded-[16px] p-6 sm:p-8 flex items-center justify-between flex-wrap gap-4">
         <div>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#1EC1CB]">
-            Lịch làm việc theo giờ & Cơ chế Atomic Lock 
+          <span className="text-label font-bold uppercase tracking-wider text-primary-dark">
+            Lịch làm việc theo giờ & Cơ chế Atomic Lock
           </span>
-          <h1 className="text-[26px] sm:text-[30px] font-extrabold text-white mt-1">
+          <h1 className="  font-extrabold text-surface mt-1 text-page">
             Quản lý Lịch rảnh nhận khách
           </h1>
-          <p className="text-[14px] text-[#F6E6EA]/85 mt-1">
+          <p className="text-body text-muted mt-1">
             Thiết lập các khung giờ Đang trống  tại Đà Nẵng để Du khách đặt lịch
           </p>
         </div>
@@ -125,26 +126,26 @@ export const AvailabilityPage: React.FC = () => {
 
       {/* Cảnh báo nếu HDV chưa duyệt KYC  */}
       {!isKycApproved && (
-        <div className="p-5 rounded-[16px] bg-[#FEF1DC] border-2 border-[#F8CA84] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="p-5 rounded-[16px] bg-warning-bg border-2 border-warning-line flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <h3 className="text-[16px] font-extrabold text-[#8C4A08]">
-              ⚠️ Tài khoản của bạn chưa hoàn tất xác minh KYC 
+            <h3 className=" font-extrabold text-warning text-card">
+              <TriangleAlert size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Tài khoản của bạn chưa hoàn tất xác minh KYC
             </h3>
-            <p className="text-[13px] text-[#1C1C28]">
+            <p className="text-body text-ink">
               Chỉ Hướng dẫn viên đã được Admin phê duyệt KYC mới được mở lịch nhận khách và hiển thị trên trang tìm kiếm.
             </p>
           </div>
           <Button variant="primary" onClick={() => navigate('/guide/kyc')}>
-            🪪 Hoàn tất hồ sơ KYC ngay →
+            <IdCard size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Hoàn tất hồ sơ KYC ngay
           </Button>
         </div>
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Cột trái: Xem & Đóng/Mở ca theo ngày */}
-        <div className="lg:col-span-7 bg-white border border-[#E4C3CC] rounded-[16px] p-6 space-y-6 shadow-xs">
+        <div className="lg:col-span-7 bg-surface border border-line rounded-[16px] p-6 space-y-6 shadow-xs">
           <div>
-            <h2 className="text-[18px] font-extrabold text-[#1A0A0F] mb-3">
+            <h2 className=" font-extrabold text-ink mb-3 text-section">
               1. Chọn ngày làm việc của bạn:
             </h2>
             <div className="flex flex-wrap gap-2">
@@ -153,25 +154,25 @@ export const AvailabilityPage: React.FC = () => {
                   key={d}
                   type="button"
                   onClick={() => setSelectedDate(d)}
-                  className={`px-4 py-2 rounded-[10px] text-[13px] font-bold border transition-all cursor-pointer ${
+                  className={`px-4 py-2 rounded-[10px] text-caption font-bold border transition-all cursor-pointer ${
                     selectedDate === d
-                      ? 'bg-[#1EC1CB] text-[#1C1C28] border-[#1C1C28]'
-                      : 'bg-[#FBF4F6] text-[#1C1C28] border-[#E4C3CC] hover:border-[#1EC1CB]'
+                      ? 'bg-primary text-surface border-ink'
+                      : 'bg-surface-soft text-ink border-line hover:border-primary'
                   }`}
                 >
-                  📅 {formatDate(d)}
+                  <Calendar size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> {formatDate(d)}
                 </button>
               ))}
             </div>
           </div>
 
           <div>
-            <h3 className="text-[15px] font-bold text-[#1A0A0F] mb-3">
+            <h3 className=" font-bold text-ink mb-3 text-card">
               Các khung giờ ngày {formatDate(selectedDate)}:
             </h3>
 
             {currentSlots.length === 0 ? (
-              <div className="p-6 bg-[#FBF4F6] border border-[#E4C3CC] rounded-[12px] text-center text-[14px] text-[#52526B]">
+              <div className="p-6 bg-surface-soft border border-line rounded-[12px] text-center text-caption text-muted">
                 Chưa có khung giờ nào trong ngày này. Hãy thêm khung giờ mới ở khung bên phải!
               </div>
             ) : (
@@ -179,7 +180,7 @@ export const AvailabilityPage: React.FC = () => {
                 {currentSlots.map((slot) => (
                   <div
                     key={slot.id}
-                    className="p-3.5 rounded-[12px] border border-[#E4C3CC] bg-[#FBF4F6] space-y-2"
+                    className="p-3.5 rounded-[12px] border border-line bg-surface-soft space-y-2"
                   >
                     <TimeSlot
                       startTime={slot.startTime}
@@ -188,13 +189,13 @@ export const AvailabilityPage: React.FC = () => {
                       onClick={() => handleToggleSlot(slot.id)}
                       holdSecondsLeft={slot.status === 'HOLD' ? 840 : undefined}
                     />
-                    <div className="flex items-center justify-between text-[12px] px-1">
+                    <div className="flex items-center justify-between text-label px-1">
                       {slot.bookingId || slot.status === 'HOLD' ? (
-                        <span className="font-bold text-[#8C4A08]">
-                          🔒 {slot.bookingId ? `Đơn ${slot.bookingId}` : 'Đang giữ chỗ 15p'} (Khóa sửa/xóa)
+                        <span className="font-bold text-warning">
+                          <LockKeyhole size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> {slot.bookingId ? `Đơn ${slot.bookingId}` : 'Đang giữ chỗ 15p'} (Khóa sửa/xóa)
                         </span>
                       ) : (
-                        <span className="text-[#52526B]">
+                        <span className="text-muted">
                           {slot.status === 'AVAILABLE'
                             ? 'Khách có thể đặt'
                             : 'Đã khóa thủ công'}
@@ -207,7 +208,7 @@ export const AvailabilityPage: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => handleOpenEdit(slot)}
-                              className="text-[#118B93] font-bold hover:underline cursor-pointer"
+                              className="text-primary-dark font-bold hover:underline cursor-pointer"
                             >
                               Sửa giờ
                             </button>
@@ -215,7 +216,7 @@ export const AvailabilityPage: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => handleToggleSlot(slot.id)}
-                            className="text-[#1C1C28] font-bold hover:underline cursor-pointer"
+                            className="text-ink font-bold hover:underline cursor-pointer"
                           >
                             {slot.status === 'AVAILABLE' ? 'Tạm đóng' : 'Mở lại'}
                           </button>
@@ -226,7 +227,7 @@ export const AvailabilityPage: React.FC = () => {
                                 const res = removeAvailabilitySlot(slot.id);
                                 showToast(res.message, res.ok ? 'info' : 'error');
                               }}
-                              className="text-[#A61B2B] font-bold hover:underline cursor-pointer"
+                              className="text-danger font-bold hover:underline cursor-pointer"
                             >
                               Xóa
                             </button>
@@ -240,8 +241,8 @@ export const AvailabilityPage: React.FC = () => {
             )}
           </div>
 
-          <div className="p-4 rounded-[12px] bg-[#F6E6EA]/60 border border-[#E4C3CC] text-[13px] space-y-1.5">
-            <strong className="text-[#1A0A0F] block">
+          <div className="p-4 rounded-[12px] bg-bg/60 border border-line text-caption space-y-1.5">
+            <strong className="text-ink block">
               Quy tắc khóa lịch nguyên tử :
             </strong>
             <p>• <strong>AVAILABLE (Đang trống):</strong> Cho phép Du khách gửi yêu cầu đặt lịch .</p>
@@ -253,9 +254,9 @@ export const AvailabilityPage: React.FC = () => {
         {/* Cột phải: Thêm khung giờ rảnh mới */}
         <form
           onSubmit={handleAddSlot}
-          className="lg:col-span-5 bg-white border border-[#E4C3CC] rounded-[16px] p-6 space-y-4 shadow-xs"
+          className="lg:col-span-5 bg-surface border border-line rounded-[16px] p-6 space-y-4 shadow-xs"
         >
-          <h2 className="text-[18px] font-extrabold text-[#1A0A0F] border-b border-[#E4C3CC] pb-3">
+          <h2 className=" font-extrabold text-ink border-b border-line pb-3 text-section">
             2. Mở thêm khung giờ rảnh mới
           </h2>
 
@@ -310,7 +311,7 @@ export const AvailabilityPage: React.FC = () => {
         }
       >
         <div className="space-y-4">
-          <p className="text-[13px] text-[#52526B]">
+          <p className="text-body text-muted">
             Chỉ các khung giờ đang Trống  và chưa có khách giữ chỗ mới được phép thay đổi thời gian.
           </p>
           <Input

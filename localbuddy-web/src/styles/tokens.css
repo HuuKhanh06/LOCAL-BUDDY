@@ -1,64 +1,85 @@
-/* ============================================================
-   LOCALBUDDY ĐÀ NẴNG – DESIGN SYSTEM TOKENS (WITHLOCALS LIGHT WARM THEME)
-   Toàn bộ hệ thống giao diện chuẩn sáng ấm theo Withlocals:
-   - Nền chủ đạo: #FEEDDC (kem đào / linen ấm tự nhiên)
-   - Bề mặt thẻ trắng: #FFFFFF
-   - Bề mặt phụ ấm: #FDF6ED / #F8EDE2
-   - Viền thẻ ấm: #F1DEC9
-   - Chữ than đậm: #1C1917 (độ tương phản 15.29:1, đạt chuẩn WCAG AAA)
-   - Chữ phụ mờ ấm: #6E6259 (độ tương phản 5.8:1, đạt chuẩn WCAG AA)
-   - Điểm nhấn thương hiệu Withlocals: #D12B79 (hồng mận / raspberry magenta)
-   - Điểm nhấn nút tìm kiếm: #F2B33D (vàng hổ phách Withlocals)
-   ============================================================ */
-
+/* LocalBuddy: single source of design tokens. */
 :root {
-  /* Withlocals Theme Tokens */
-  --lb-withlocals-bg: #FEEDDC;
-  --lb-withlocals-primary: #D12B79;
-  --lb-withlocals-primary-hover: #B51E63;
-  --lb-withlocals-border: #EAD7C2;
-  --lb-withlocals-card: #FFFFFF;
-  --lb-withlocals-amber: #F2B33D;
-  --lb-withlocals-amber-hover: #E0A22C;
-
-  /* Standard System Tokens – Chuyển đổi toàn bộ sang nền sáng Withlocals */
-  --lb-bg: #FEEDDC;
-  --lb-bg-deep: #F5E2CF;
-  --lb-surface: #FFFFFF;
-  --lb-surface-2: #FDF6ED;
-  --lb-border: #EAD7C2;
-  --lb-text: #1C1917;
-  --lb-muted: #6E6259;
-  --lb-accent: #D12B79;
-  --lb-accent-hover: #B51E63;
-  --lb-on-accent: #FFFFFF;
-  --lb-accent-text: #B81B66;
-  --lb-blue: #347CCB;
-  --lb-blue-text: #285B9A;
-  --lb-blue-solid: #285B9A;
-  --lb-sand: #FEEDDC;
-  --lb-on-sand: #1C1917;
-  --lb-accent-on-sand: #B81B66;
-  --lb-blue-on-sand: #285B9A;
-  --lb-amber: #F2B33D;
-  --lb-amber-hover: #E0A22C;
-  --lb-success: #16A34A;
-  --lb-warning: #D97706;
-  --lb-error: #DC2626;
-
-  /* Semantic shortcuts */
-  --color-bg: var(--lb-bg);
-  --color-surface: var(--lb-surface);
-  --color-surface-2: var(--lb-surface-2);
-  --color-text: var(--lb-text);
-  --color-border: var(--lb-border);
-  --color-accent: var(--lb-accent);
-  --color-blue: var(--lb-blue);
-  --color-sand: var(--lb-sand);
-
-  /* Radius */
-  --radius-card: 20px;
+  color-scheme: light;
+  --bg: #FFEEDD;
+  --surface: #FFFFFF;
+  --surface-soft: #FFF7F0;
+  --primary: #DB2777;
+  --primary-dark: #BE185D;
+  --accent: #F0B13B;
+  --accent-hover: #E2A12C;
+  --accent-label: #F5C842;
+  --ink: #1A1416;
+  --muted: #6B5E62;
+  --line: #F0DCCB;
+  --success: #176646;
+  --success-bg: #EAF6EF;
+  --success-line: #ACD3BE;
+  --warning: #80500D;
+  --warning-bg: #FFF4DD;
+  --warning-line: #EAC88E;
+  --danger: #A82437;
+  --danger-bg: #FDEDF0;
+  --danger-line: #E8B7C0;
+  --overlay: #1A1416;
+  --elevation-card: 0 3px 16px rgb(26 20 22 / 0.05);
+  --elevation-hover: 0 12px 28px rgb(26 20 22 / 0.1);
+  --shadow-card: var(--elevation-card);
+  --shadow-hover: var(--elevation-hover);
+  --shadow-modal: var(--elevation-modal);
+  --shadow-search: 0 12px 20px -8px rgb(26 20 22 / 0.24);
+  --elevation-modal: 0 24px 64px rgb(26 20 22 / 0.18);
+  --hero-gradient: linear-gradient(180deg, transparent 32%, rgb(26 20 22 / 0.86));
+  --container-max: 1440px;
+  --container-padding: clamp(1rem, 5vw, 5rem);
+  --header-height: 5.5rem;
+  --section-gap: clamp(3rem, 6vw, 6rem);
+  --font-size-label: 0.8125rem;
+  --font-size-caption: 0.875rem;
+  --font-size-body-sm: 1rem;
+  --font-size-body: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  --font-size-button: 1rem;
+  --font-size-nav: 0.9375rem;
+  --font-size-name: 1.25rem;
+  --font-size-card: clamp(1.375rem, 1.2rem + 0.4vw, 1.5rem);
+  --font-size-section: clamp(1.75rem, 1.4rem + 1vw, 2.5rem);
+  --font-size-page: clamp(1.75rem, 1.4rem + 1vw, 2.5rem);
+  --font-size-hero: clamp(2.25rem, 1.6rem + 2.5vw, 4rem);
+  --radius-card: 1.25rem;
   --radius-btn: 9999px;
-  --radius-modal: 24px;
+  --radius-modal: 1.5rem;
   --radius-badge: 9999px;
+
+  /* Compatibility aliases for existing components. */
+  --lb-bg: var(--bg);
+  --lb-bg-deep: var(--bg);
+  --lb-surface: var(--surface);
+  --lb-surface-2: var(--surface-soft);
+  --lb-border: var(--line);
+  --lb-text: var(--ink);
+  --lb-muted: var(--muted);
+  --lb-accent: var(--primary);
+  --lb-accent-hover: var(--primary-dark);
+  --lb-on-accent: var(--surface);
+  --lb-accent-text: var(--primary-dark);
+  --lb-blue: var(--primary-dark);
+  --lb-blue-text: var(--primary-dark);
+  --lb-blue-solid: var(--primary-dark);
+  --lb-sand: var(--bg);
+  --lb-on-sand: var(--ink);
+  --lb-accent-on-sand: var(--primary-dark);
+  --lb-blue-on-sand: var(--primary-dark);
+  --lb-amber: var(--accent);
+  --lb-amber-hover: var(--accent-hover);
+  --lb-success: var(--success);
+  --lb-warning: var(--warning);
+  --lb-error: var(--danger);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-soft);
+  --color-text: var(--ink);
+  --color-border: var(--line);
+  --color-accent: var(--primary);
+  --color-blue: var(--primary-dark);
+  --color-sand: var(--bg);
 }

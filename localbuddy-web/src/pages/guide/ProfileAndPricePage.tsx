@@ -1,3 +1,4 @@
+import { Check, IdCard, Eye, MapPin, Languages, Target, Landmark, TriangleAlert, Save } from 'lucide-react';
 // pages/guide/ProfileAndPricePage.tsx
 // Kiểm tra nghiêm ngặt BR-02: Đơn giá từ 80.000 ₫ đến 500.000 ₫ / giờ.
 // Cho phép chọn Khu vực hoạt động tại Đà Nẵng, Ngôn ngữ, Kỹ năng và tài khoản ngân hàng nhận tiền.
@@ -94,23 +95,23 @@ export const ProfileAndPricePage: React.FC = () => {
 
   return (
     <div className="max-w-4xl mx-auto py-2 space-y-6">
-      <div className="bg-[#1C1C28] text-white rounded-[16px] p-6 sm:p-8 flex items-center justify-between flex-wrap gap-4">
+      <div className="warm-panel bg-surface text-surface rounded-[16px] p-6 sm:p-8 flex items-center justify-between flex-wrap gap-4">
         <div className="flex items-center gap-4">
           <img
             src={guideItem.profile.avatarUrl}
             alt={guideItem.user.fullName}
-            className="w-16 h-16 rounded-full object-cover border-2 border-[#1EC1CB]"
+            className="w-16 h-16 rounded-full object-cover border-2 border-primary"
           />
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#1EC1CB]">
-              Hồ sơ chuyên môn & Đơn giá theo giờ 
+            <span className="text-label font-bold uppercase tracking-wider text-primary-dark">
+              Hồ sơ chuyên môn & Đơn giá theo giờ
             </span>
-            <h1 className="text-[24px] font-extrabold text-white mt-0.5">
+            <h1 className=" font-extrabold text-surface mt-0.5 text-page">
               {guideItem.user.fullName}
             </h1>
-            <p className="text-[13px] text-[#F6E6EA]/85">
+            <p className="text-body text-muted">
               Trạng thái KYC:{' '}
-              <strong className="text-[#1EC1CB]">
+              <strong className="text-primary-dark">
                 {KYC_STATUS_LABELS[guideItem.profile.kycStatus]}
               </strong>{' '}
               • Vi phạm: <strong>{guideItem.user.violationCount} lần</strong>
@@ -124,21 +125,21 @@ export const ProfileAndPricePage: React.FC = () => {
             size="sm"
             onClick={() => navigate('/guide/kyc')}
           >
-            🪪 Xem hồ sơ KYC
+            <IdCard size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Xem hồ sơ KYC
           </Button>
           <Button
             variant="primary"
             size="sm"
             onClick={() => navigate(`/guides/${guideItem.user.id}`)}
           >
-            👁 Xem trang công khai
+            <Eye size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Xem trang công khai
           </Button>
         </div>
       </div>
 
       <form
         onSubmit={handleSubmit}
-        className="bg-white border border-[#E4C3CC] rounded-[16px] p-6 sm:p-8 shadow-xs space-y-6"
+        className="bg-surface border border-line rounded-[16px] p-6 sm:p-8 shadow-xs space-y-6"
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
@@ -152,7 +153,7 @@ export const ProfileAndPricePage: React.FC = () => {
               onChange={(e) => setRate(Number(e.target.value))}
               hint="Bắt buộc trong dải: 80.000 ₫ – 500.000 ₫ / giờ"
             />
-            <div className="mt-2 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F6E6EA] text-[#1A0A0F] text-[13px] font-extrabold">
+            <div className="mt-2 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bg text-ink text-caption font-extrabold">
               Hiển thị trên thẻ HDV: {formatHourlyRate(rate)}
             </div>
           </div>
@@ -171,7 +172,7 @@ export const ProfileAndPricePage: React.FC = () => {
           label="Tiêu đề giới thiệu ngắn (Tagline hiển thị trên thẻ HDV) *"
           value={tagline}
           onChange={(e) => setTagline(e.target.value)}
-          placeholder="Ví dụ: Thổ địa ẩm thực Chợ Cồn, nhiếp ảnh Cầu Rồng & Bán đảo Sơn Trà"
+          placeholder="Ví dụ: Hướng dẫn viên ẩm thực Chợ Cồn, nhiếp ảnh Cầu Rồng & Bán đảo Sơn Trà"
         />
 
         <Textarea
@@ -183,8 +184,8 @@ export const ProfileAndPricePage: React.FC = () => {
 
         {/* Chọn Khu vực Đà Nẵng */}
         <div>
-          <label className="text-[14px] font-bold text-[#1A0A0F] block mb-2">
-            📍 Khu vực hoạt động tại Đà Nẵng:
+          <label className="text-caption font-bold text-ink block mb-2">
+            <MapPin size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Khu vực hoạt động tại Đà Nẵng:
           </label>
           <div className="flex flex-wrap gap-2">
             {DANANG_AREAS.map((area) => {
@@ -194,13 +195,13 @@ export const ProfileAndPricePage: React.FC = () => {
                   key={area}
                   type="button"
                   onClick={() => toggleChip(areas, area, setAreas)}
-                  className={`px-3 py-1.5 rounded-full text-[13px] font-bold border transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-full text-caption font-bold border transition-all cursor-pointer ${
                     active
-                      ? 'bg-[#1EC1CB] text-[#1C1C28] border-[#1C1C28]'
-                      : 'bg-[#FBF4F6] text-[#52526B] border-[#E4C3CC]'
+                      ? 'bg-primary text-surface border-ink'
+                      : 'bg-surface-soft text-muted border-line'
                   }`}
                 >
-                  {active ? '✓ ' : '+ '}
+                  {active ? <Check size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> : '+ '}
                   {area}
                 </button>
               );
@@ -210,8 +211,8 @@ export const ProfileAndPricePage: React.FC = () => {
 
         {/* Chọn Ngôn ngữ */}
         <div>
-          <label className="text-[14px] font-bold text-[#1A0A0F] block mb-2">
-            🗣 Ngôn ngữ hướng dẫn:
+          <label className="text-caption font-bold text-ink block mb-2">
+            <Languages size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Ngôn ngữ hướng dẫn:
           </label>
           <div className="flex flex-wrap gap-2">
             {GUIDE_LANGUAGES.map((lang) => {
@@ -221,13 +222,13 @@ export const ProfileAndPricePage: React.FC = () => {
                   key={lang}
                   type="button"
                   onClick={() => toggleChip(languages, lang, setLanguages)}
-                  className={`px-3 py-1.5 rounded-full text-[13px] font-bold border transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-full text-caption font-bold border transition-all cursor-pointer ${
                     active
-                      ? 'bg-[#1EC1CB] text-[#1C1C28] border-[#1C1C28]'
-                      : 'bg-[#FBF4F6] text-[#52526B] border-[#E4C3CC]'
+                      ? 'bg-primary text-surface border-ink'
+                      : 'bg-surface-soft text-muted border-line'
                   }`}
                 >
-                  {active ? '✓ ' : '+ '}
+                  {active ? <Check size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> : '+ '}
                   {lang}
                 </button>
               );
@@ -237,8 +238,8 @@ export const ProfileAndPricePage: React.FC = () => {
 
         {/* Chọn Kỹ năng */}
         <div>
-          <label className="text-[14px] font-bold text-[#1A0A0F] block mb-2">
-            🎯 Kỹ năng chuyên môn:
+          <label className="text-caption font-bold text-ink block mb-2">
+            <Target size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Kỹ năng chuyên môn:
           </label>
           <div className="flex flex-wrap gap-2">
             {GUIDE_SKILLS.map((skill) => {
@@ -248,13 +249,13 @@ export const ProfileAndPricePage: React.FC = () => {
                   key={skill}
                   type="button"
                   onClick={() => toggleChip(skills, skill, setSkills)}
-                  className={`px-3 py-1.5 rounded-full text-[13px] font-bold border transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-full text-caption font-bold border transition-all cursor-pointer ${
                     active
-                      ? 'bg-[#1EC1CB] text-[#1C1C28] border-[#1C1C28]'
-                      : 'bg-[#FBF4F6] text-[#52526B] border-[#E4C3CC]'
+                      ? 'bg-primary text-surface border-ink'
+                      : 'bg-surface-soft text-muted border-line'
                   }`}
                 >
-                  {active ? '✓ ' : '+ '}
+                  {active ? <Check size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> : '+ '}
                   {skill}
                 </button>
               );
@@ -263,9 +264,9 @@ export const ProfileAndPricePage: React.FC = () => {
         </div>
 
         {/* Thông tin ngân hàng nhận rút tiền  */}
-        <div className="border-t border-[#E4C3CC] pt-5 space-y-4">
-          <h3 className="text-[16px] font-extrabold text-[#1A0A0F]">
-            🏦 Tài khoản Ngân hàng nhận tiền rút từ Ví 
+        <div className="border-t border-line pt-5 space-y-4">
+          <h3 className=" font-extrabold text-ink text-card">
+            <Landmark size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Tài khoản Ngân hàng nhận tiền rút từ Ví
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <Input
@@ -287,14 +288,14 @@ export const ProfileAndPricePage: React.FC = () => {
         </div>
 
         {errorMsg && (
-          <div className="p-3.5 bg-[#FCE8EB] border border-[#F5B2BA] text-[#A61B2B] rounded-[12px] text-[13px] font-semibold">
-            ⚠️ {errorMsg}
+          <div className="p-3.5 bg-danger-bg border border-danger-line text-danger rounded-[12px] text-caption font-semibold">
+            <TriangleAlert size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> {errorMsg}
           </div>
         )}
 
-        <div className="flex justify-end pt-3 border-t border-[#E4C3CC]">
+        <div className="flex justify-end pt-3 border-t border-line">
           <Button type="submit" variant="primary" size="lg">
-            💾 Lưu Hồ sơ & Đơn giá theo giờ
+            <Save size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Lưu Hồ sơ & Đơn giá theo giờ
           </Button>
         </div>
       </form>

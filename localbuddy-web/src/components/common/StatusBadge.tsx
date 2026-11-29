@@ -11,42 +11,36 @@ export const StatusBadge: React.FC<{ status: BookingStatus; className?: string }
   status,
   className,
 }) => {
-  const config: Record<BookingStatus, { bg: string; text: string; border: string; icon: string }> = {
+  const config: Record<BookingStatus, { bg: string; text: string; border: string }> = {
     PENDING: {
-      bg: 'bg-[var(--lb-surface-2)]',
+      bg: 'bg-warning-bg',
       text: 'text-[var(--lb-warning)]',
-      border: 'border-[var(--lb-warning)]',
-      icon: '⏳',
+      border: 'border-warning-line',
     },
     WAITING_PAYMENT: {
-      bg: 'bg-[var(--lb-surface-2)]',
+      bg: 'bg-warning-bg',
       text: 'text-[var(--lb-accent-text)]',
-      border: 'border-[var(--lb-accent)]',
-      icon: '⏱',
+      border: 'border-warning-line',
     },
     CONFIRMED: {
       bg: 'bg-[var(--lb-surface-2)]',
       text: 'text-[var(--lb-blue-text)]',
       border: 'border-[var(--lb-blue)]',
-      icon: '✓',
     },
     COMPLETED: {
-      bg: 'bg-[var(--lb-surface-2)]',
+      bg: 'bg-success-bg',
       text: 'text-[var(--lb-success)]',
-      border: 'border-[var(--lb-success)]',
-      icon: '✓✓',
+      border: 'border-success-line',
     },
     DISPUTED: {
-      bg: 'bg-[var(--lb-surface-2)]',
+      bg: 'bg-warning-bg',
       text: 'text-[var(--lb-warning)]',
-      border: 'border-[var(--lb-warning)]',
-      icon: '⚠️',
+      border: 'border-warning-line',
     },
     CANCELLED: {
       bg: 'bg-[var(--lb-surface-2)]',
       text: 'text-[var(--lb-muted)]',
       border: 'border-[var(--lb-border)]',
-      icon: '✕',
     },
   };
 
@@ -55,14 +49,14 @@ export const StatusBadge: React.FC<{ status: BookingStatus; className?: string }
   return (
     <span
       className={clsx(
-        'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-bold border tracking-wide',
+        'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-label font-bold border tracking-wide',
         item.bg,
         item.text,
         item.border,
         className
       )}
     >
-      <span>{item.icon}</span>
+      <span className="status-dot" aria-hidden="true" />
       <span>{BOOKING_STATUS_LABELS[status] || status}</span>
     </span>
   );
@@ -75,10 +69,11 @@ export const PaymentBadge: React.FC<{ status: PaymentStatus; className?: string 
   return (
     <span
       className={clsx(
-        'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border bg-[var(--lb-surface-2)] border-[var(--lb-border)] text-[var(--lb-muted)]',
+        'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-label font-semibold border bg-[var(--lb-surface-2)] border-[var(--lb-border)] text-[var(--lb-muted)]',
         className
       )}
     >
+      <span className="status-dot" aria-hidden="true" />
       {PAYMENT_STATUS_LABELS[status] || status}
     </span>
   );

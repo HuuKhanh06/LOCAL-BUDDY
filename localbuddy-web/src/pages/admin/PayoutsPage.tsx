@@ -1,16 +1,8 @@
 // pages/admin/PayoutsPage.tsx
-// Chuẩn thiết kế tokens: #EB5B38, #272A2D, #E6E4DC, #347CCB
+// Chuẩn thiết kế tokens: var(--primary), var(--ink), var(--line), var(--primary)
 
 import React, { useState, useEffect } from 'react';
-import {
-  Building2,
-  Clock,
-  CheckCircle2,
-  XCircle,
-  ArrowUpRight,
-  AlertCircle,
-  Wallet as WalletIcon,
-} from 'lucide-react';
+import { Building2, Clock, CheckCircle2, XCircle, ArrowUpRight, AlertCircle, Wallet as WalletIcon } from 'lucide-react';
 import { useBookingContext } from '../../context/BookingContext';
 import { formatMoney } from '../../utils/money';
 import { formatDateTimeVN } from '../../utils/time';
@@ -92,8 +84,8 @@ export const PayoutsPage: React.FC = () => {
   if (isLoading) {
     return (
       <div className="space-y-6 animate-pulse">
-        <div className="h-28 bg-white rounded-2xl border border-[#E7E5E4]" />
-        <div className="h-96 bg-white rounded-2xl border border-[#E7E5E4]" />
+        <div className="h-28 bg-surface rounded-2xl border border-line" />
+        <div className="h-96 bg-surface rounded-2xl border border-line" />
       </div>
     );
   }
@@ -103,23 +95,23 @@ export const PayoutsPage: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#347CCB] bg-sky-50 border border-sky-200 px-3 py-1 rounded-full mb-2">
-            <Building2 className="w-3.5 h-3.5" /> Đối soát & Giải ngân Ví HDV 
+          <span className="inline-flex items-center gap-1.5 text-label font-bold uppercase tracking-wider text-primary-dark bg-surface-soft border border-line px-3 py-1 rounded-full mb-2">
+            <Building2 className="w-5 h-5" aria-hidden="true" /> Đối soát & Giải ngân Ví HDV
           </span>
-          <h1 className="text-2xl font-extrabold text-[#1C1917]">
+          <h1 className=" font-extrabold text-ink text-page">
             Duyệt yêu cầu rút tiền Hướng dẫn viên
           </h1>
-          <p className="text-sm text-[#78716C] mt-0.5">
+          <p className="text-body text-muted mt-0.5">
             Kiểm tra số dư ví, thực hiện chuyển khoản ngân hàng và cập nhật mã Ủy nhiệm chi (UNC).
           </p>
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-700">
+          <span className="px-3 py-1.5 rounded-xl bg-warning-bg border border-warning-line text-label font-bold text-warning">
             Chờ giải ngân: {pendingList.length} (
             {formatMoney(pendingList.reduce((acc, w) => acc + w.amount, 0))})
           </span>
-          <span className="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-700">
+          <span className="px-3 py-1.5 rounded-xl bg-success-bg border border-success-line text-label font-bold text-success">
             Đã chuyển: {approvedList.length} (
             {formatMoney(approvedList.reduce((acc, w) => acc + w.amount, 0))})
           </span>
@@ -140,10 +132,10 @@ export const PayoutsPage: React.FC = () => {
             key={tab.key}
             type="button"
             onClick={() => setFilterStatus(tab.key)}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`px-4 py-2 rounded-xl text-label font-bold transition-all cursor-pointer ${
               filterStatus === tab.key
-                ? 'bg-[#EB5B38] text-white shadow-xs'
-                : 'bg-white text-[#78716C] hover:bg-[#F3F1EC] border border-[#E7E5E4]'
+                ? 'bg-primary text-surface shadow-xs'
+                : 'bg-surface text-muted hover:bg-surface-soft border border-line'
             }`}
           >
             {tab.label}
@@ -152,11 +144,11 @@ export const PayoutsPage: React.FC = () => {
       </div>
 
       {/* Table */}
-      <div className="bg-white rounded-2xl border border-[#E7E5E4] shadow-xs overflow-hidden">
+      <div className="bg-surface rounded-2xl border border-line shadow-xs overflow-hidden">
         {filteredList.length === 0 ? (
           <div className="p-12 text-center">
-            <WalletIcon className="w-10 h-10 text-[#78716C] mx-auto mb-3" />
-            <h3 className="text-base font-bold text-[#1C1917]">
+            <WalletIcon className="w-10 h-10 text-muted mx-auto mb-3" />
+            <h3 className=" font-bold text-ink text-card">
               Không có yêu cầu rút tiền nào trong trạng thái này
             </h3>
           </div>
@@ -164,7 +156,7 @@ export const PayoutsPage: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#F3F1EC] border-b border-[#E7E5E4] text-[11px] font-bold uppercase tracking-wider text-[#78716C]">
+                <tr className="bg-surface-soft border-b border-line text-label font-bold uppercase tracking-wider text-muted">
                   <th className="py-3.5 px-4">Mã lệnh / Thời gian</th>
                   <th className="py-3.5 px-4">Hướng dẫn viên</th>
                   <th className="py-3.5 px-4">Tài khoản thụ hưởng</th>
@@ -173,50 +165,50 @@ export const PayoutsPage: React.FC = () => {
                   <th className="py-3.5 px-4 text-right">Thao tác</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E7E5E4] text-sm">
+              <tbody className="divide-y divide-[var(--line)] text-caption">
                 {filteredList.map((wd) => {
                   const guide = getGuideById(wd.guideId);
                   const wallet = getWalletByGuideId(wd.guideId);
                   return (
-                    <tr key={wd.id} className="hover:bg-[#F3F1EC]/50 transition-colors">
+                    <tr key={wd.id} className="hover:bg-surface-soft/50 transition-colors">
                       <td className="py-4 px-4 align-top whitespace-nowrap">
-                        <div className="font-bold text-[#1C1917]">{wd.id}</div>
-                        <div className="text-xs text-[#78716C] mt-0.5">
+                        <div className="font-bold text-ink">{wd.id}</div>
+                        <div className="text-label text-muted mt-0.5">
                           {formatDateTimeVN(wd.createdAt)}
                         </div>
                       </td>
                       <td className="py-4 px-4 align-top">
-                        <div className="font-extrabold text-[#1C1917]">
+                        <div className="font-extrabold text-ink">
                           {guide?.user.fullName || wd.guideId}
                         </div>
-                        <div className="text-xs text-[#78716C]">{guide?.user.phone}</div>
-                        <div className="text-[11px] text-[#347CCB] font-semibold mt-0.5">
+                        <div className="text-label text-muted">{guide?.user.phone}</div>
+                        <div className="text-label text-primary-dark font-semibold mt-0.5">
                           Số dư khả dụng còn lại: {formatMoney(wallet.availableBalance)}
                         </div>
                       </td>
                       <td className="py-4 px-4 align-top">
-                        <div className="font-bold text-[#1C1917]">{wd.bankName}</div>
-                        <div className="text-xs font-mono font-bold text-[#1C1917]">
+                        <div className="font-bold text-ink">{wd.bankName}</div>
+                        <div className="text-label font-mono font-bold text-ink">
                           STK: {wd.bankAccountNumber}
                         </div>
-                        <div className="text-xs text-[#78716C]">{wd.bankAccountHolder}</div>
+                        <div className="text-label text-muted">{wd.bankAccountHolder}</div>
                       </td>
-                      <td className="py-4 px-4 align-top text-right font-extrabold text-base text-[#1C1917] whitespace-nowrap">
+                      <td className="py-4 px-4 align-top text-right font-extrabold text-base text-ink whitespace-nowrap">
                         {formatMoney(wd.amount)}
                       </td>
                       <td className="py-4 px-4 align-top">
                         {wd.status === 'PENDING' && (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
-                            <Clock className="w-3.5 h-3.5" /> Chờ giải ngân
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-label font-bold bg-warning-bg text-warning border border-warning-line">
+                            <Clock className="w-5 h-5" aria-hidden="true" /> Chờ giải ngân
                           </span>
                         )}
                         {wd.status === 'APPROVED' && (
                           <div>
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                              <CheckCircle2 className="w-3.5 h-3.5" /> Đã chuyển khoản
+                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-label font-bold bg-success-bg text-success border border-success-line">
+                              <CheckCircle2 className="w-5 h-5" aria-hidden="true" /> Đã chuyển khoản
                             </span>
                             {wd.transactionRef && (
-                              <div className="text-xs font-mono font-bold text-emerald-700 mt-1">
+                              <div className="text-label font-mono font-bold text-success mt-1">
                                 UNC: {wd.transactionRef}
                               </div>
                             )}
@@ -224,11 +216,11 @@ export const PayoutsPage: React.FC = () => {
                         )}
                         {wd.status === 'REJECTED' && (
                           <div>
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">
-                              <XCircle className="w-3.5 h-3.5" /> Đã từ chối (Hoàn ví)
+                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-label font-bold bg-danger-bg text-danger border border-danger-line">
+                              <XCircle className="w-5 h-5" aria-hidden="true" /> Đã từ chối (Hoàn ví)
                             </span>
                             {wd.adminNote && (
-                              <div className="text-xs text-rose-700 mt-1">{wd.adminNote}</div>
+                              <div className="text-label text-danger mt-1">{wd.adminNote}</div>
                             )}
                           </div>
                         )}
@@ -247,13 +239,13 @@ export const PayoutsPage: React.FC = () => {
                               variant="primary"
                               size="sm"
                               onClick={() => handleOpenModal(wd, 'APPROVE')}
-                              icon={<ArrowUpRight className="w-3.5 h-3.5" />}
+                              icon={<ArrowUpRight className="w-5 h-5" aria-hidden="true" />}
                             >
                               Xác nhận chuyển khoản
                             </Button>
                           </div>
                         ) : (
-                          <span className="text-xs text-[#78716C]">
+                          <span className="text-label text-muted">
                             Đã xử lý {wd.processedAt ? formatDateTimeVN(wd.processedAt) : ''}
                           </span>
                         )}
@@ -279,26 +271,26 @@ export const PayoutsPage: React.FC = () => {
           }
         >
           <form onSubmit={handleConfirmProcess} className="space-y-4">
-            <div className="bg-[#F3F1EC] border border-[#E7E5E4] rounded-xl p-4 text-xs space-y-1">
+            <div className="bg-surface-soft border border-line rounded-xl p-4 text-label space-y-1">
               <div className="flex justify-between">
-                <span className="text-[#78716C]">Hướng dẫn viên:</span>
-                <span className="font-bold text-[#1C1917]">
+                <span className="text-muted">Hướng dẫn viên:</span>
+                <span className="font-bold text-ink">
                   {getGuideById(selectedRequest.guideId)?.user.fullName}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#78716C]">Ngân hàng thụ hưởng:</span>
-                <span className="font-bold text-[#1C1917]">{selectedRequest.bankName}</span>
+                <span className="text-muted">Ngân hàng thụ hưởng:</span>
+                <span className="font-bold text-ink">{selectedRequest.bankName}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#78716C]">Số tài khoản:</span>
-                <span className="font-mono font-bold text-[#347CCB]">
+                <span className="text-muted">Số tài khoản:</span>
+                <span className="font-mono font-bold text-primary-dark">
                   {selectedRequest.bankAccountNumber} ({selectedRequest.bankAccountHolder})
                 </span>
               </div>
-              <div className="flex justify-between pt-1.5 border-t border-[#E7E5E4] text-sm">
-                <span className="font-bold text-[#1C1917]">Số tiền giải ngân:</span>
-                <span className="font-extrabold text-emerald-700">
+              <div className="flex justify-between pt-1.5 border-t border-line text-caption">
+                <span className="font-bold text-ink">Số tiền giải ngân:</span>
+                <span className="font-extrabold text-success">
                   {formatMoney(selectedRequest.amount)}
                 </span>
               </div>
@@ -315,7 +307,7 @@ export const PayoutsPage: React.FC = () => {
             )}
 
             <div>
-              <label className="block text-xs font-bold text-[#1C1917] mb-1.5">
+              <label className="block text-label font-bold text-ink mb-1.5">
                 {actionMode === 'APPROVE'
                   ? 'Ghi chú đối soát (Hiển thị trên sao kê HDV)'
                   : 'Lý do từ chối (Bắt buộc — Tiền sẽ hoàn lại ví HDV) *'}
@@ -329,13 +321,13 @@ export const PayoutsPage: React.FC = () => {
                     ? 'Nhập ghi chú chuyển khoản...'
                     : 'VD: Tên chủ tài khoản không khớp với họ tên trên CCCD KYC...'
                 }
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E5E4] text-sm text-[#1C1917] focus:outline-none focus:ring-2 focus:ring-[#347CCB]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-line text-caption text-ink focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </div>
 
             {formError && (
-              <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700 flex items-center gap-1.5">
-                <AlertCircle className="w-4 h-4 shrink-0" /> {formError}
+              <div className="p-3 rounded-xl bg-danger-bg border border-danger-line text-label font-semibold text-danger flex items-center gap-1.5">
+                <AlertCircle className="w-5 h-5 shrink-0" aria-hidden="true" /> {formError}
               </div>
             )}
 

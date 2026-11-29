@@ -1,5 +1,5 @@
 // components/ui/Tabs.tsx
-// Tabs chuẩn thiết kế tokens: #EB5B38, #272A2D, #E6E4DC, #347CCB
+// Tabs chuẩn thiết kế tokens: var(--primary), var(--ink), var(--line), var(--primary)
 
 import React from 'react';
 import { clsx } from 'clsx';
@@ -28,7 +28,7 @@ export const Tabs: React.FC<TabsProps> = ({ tabs, activeTab, onChange, className
             type="button"
             onClick={() => onChange(tab.id)}
             className={clsx(
-              'px-4 py-2.5 text-[13px] font-bold whitespace-nowrap border-b-2 transition-all flex items-center gap-2 cursor-pointer',
+              'px-4 py-2.5 text-caption font-bold whitespace-nowrap border-b-2 transition-all flex items-center gap-2 cursor-pointer',
               isActive
                 ? 'border-[var(--lb-accent)] text-[var(--lb-text)] bg-[var(--lb-surface-2)] rounded-t-[10px]'
                 : 'border-transparent text-[var(--lb-muted)] hover:text-[var(--lb-text)] hover:bg-[var(--lb-surface)] rounded-t-[10px]'
@@ -38,7 +38,7 @@ export const Tabs: React.FC<TabsProps> = ({ tabs, activeTab, onChange, className
             {tab.badge !== undefined && (
               <span
                 className={clsx(
-                  'text-[11px] px-2 py-0.5 rounded-full font-bold tabular-nums',
+                  'text-label px-2 py-0.5 rounded-full font-bold tabular-nums',
                   isActive
                     ? 'bg-[var(--lb-accent)] text-[var(--lb-on-accent)]'
                     : 'bg-[var(--lb-surface-2)] text-[var(--lb-muted)]'

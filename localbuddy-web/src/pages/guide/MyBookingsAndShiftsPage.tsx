@@ -1,7 +1,8 @@
+import { Wallet, Hourglass, Banknote, Calendar, Clock, Users, MapPin, FileText, MessageCircle, TriangleAlert, X, Check, Star } from 'lucide-react';
 // pages/guide/MyBookingsAndShiftsPage.tsx
 // Quản lý toàn bộ Đơn & Ca dẫn khách của Hướng dẫn viên:
-// - Bấm "Yêu cầu xác nhận hoàn thành"  -> mở cửa sổ 24 giờ cho khách xác nhận  hoặc khiếu nại 
-// - Trong cửa sổ 24 giờ, HDV cũng có quyền gửi khiếu nại nếu khách vi phạm 
+// - Bấm "Yêu cầu xác nhận hoàn thành"  -> mở cửa sổ 24 giờ cho khách xác nhận  hoặc khiếu nại
+// - Trong cửa sổ 24 giờ, HDV cũng có quyền gửi khiếu nại nếu khách vi phạm
 // - Bấm "Xác nhận đã thu đủ 70% tiền mặt"  khi đơn ở COMPLETED + WAITING_RECONCILE -> cộng  vào ví
 // - Bấm "Hủy nhận dẫn khách"  -> hoàn 100% cọc cho khách và cộng +1 vào soLanViPham của HDV
 
@@ -45,7 +46,7 @@ export const MyBookingsAndShiftsPage: React.FC = () => {
     'Hướng dẫn viên gặp sự cố sức khỏe đột xuất không thể dẫn đoàn.'
   );
 
-  // Modal khiếu nại / No-show từ phía HDV 
+  // Modal khiếu nại / No-show từ phía HDV
   const [disputeBookingId, setDisputeBookingId] = useState<string | null>(null);
   const [disputeReason, setDisputeReason] = useState<string>(
     'Du khách tự ý hủy ngang giữa chừng và có hành vi không đúng mực trong chuyến đi.'
@@ -172,21 +173,21 @@ export const MyBookingsAndShiftsPage: React.FC = () => {
 
   return (
     <div className="space-y-6 py-2">
-      <div className="bg-[#1C1C28] text-white rounded-[16px] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="warm-panel bg-surface text-surface rounded-[16px] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#1EC1CB]">
+          <span className="text-label font-bold uppercase tracking-wider text-primary-dark">
             Quản lý ca dẫn khách & Đối soát
           </span>
-          <h1 className="text-[26px] sm:text-[30px] font-extrabold text-white mt-1">
+          <h1 className="  font-extrabold text-surface mt-1 text-page">
             Đơn & Ca dẫn khách của tôi
           </h1>
-          <p className="text-[14px] text-[#F6E6EA]/85 mt-1">
+          <p className="text-body text-muted mt-1">
             Gửi yêu cầu xác nhận hoàn thành tour , xác nhận thu 70% tiền mặt  và đối soát doanh thu
           </p>
         </div>
 
         <Button variant="primary" size="sm" onClick={() => navigate('/guide/vi')}>
-          💰 Xem Ví & Lịch sử đối soát →
+          <Wallet size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Xem Ví & Lịch sử đối soát
         </Button>
       </div>
 
@@ -210,36 +211,36 @@ export const MyBookingsAndShiftsPage: React.FC = () => {
             return (
               <div
                 key={b.id}
-                className="bg-white border border-[#E4C3CC] rounded-[16px] p-6 sm:p-8 shadow-sm space-y-5"
+                className="bg-surface border border-line rounded-[16px] p-6 sm:p-8 shadow-sm space-y-5"
               >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E4C3CC] pb-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line pb-4">
                   <div className="flex items-center gap-3.5">
                     {tourist?.avatarUrl && (
                       <img
                         src={tourist.avatarUrl}
                         alt={tourist.fullName}
-                        className="w-12 h-12 rounded-full object-cover border-2 border-[#1EC1CB]"
+                        className="w-12 h-12 rounded-full object-cover border-2 border-primary"
                       />
                     )}
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="px-2.5 py-0.5 rounded bg-[#1A0A0F] text-[#F6E6EA] text-[12px] font-black">
+                        <span className="px-2.5 py-0.5 rounded warm-panel bg-surface text-ink text-label font-extrabold">
                           {b.id}
                         </span>
                         <StatusBadge status={b.bookingStatus} />
                         <PaymentBadge status={b.paymentStatus} />
                       </div>
-                      <h3 className="text-[18px] font-extrabold text-[#1A0A0F] mt-1">
+                      <h3 className=" font-extrabold text-ink mt-1 text-card">
                         Du khách: {tourist?.fullName || 'Dương Đăng Huân'} ({tourist?.phone || '0905123456'})
                       </h3>
                     </div>
                   </div>
 
                   <div className="sm:text-right">
-                    <span className="text-[12px] text-[#52526B] block">
+                    <span className="text-label text-muted block">
                       Thu nhập thực nhận của bạn:
                     </span>
-                    <span className="text-[22px] font-black text-[#0F6E4B] tabular-nums">
+                    <span className="text-card font-extrabold text-success tabular-nums">
                       {formatMoney(guideReceives)}
                     </span>
                   </div>
@@ -247,10 +248,10 @@ export const MyBookingsAndShiftsPage: React.FC = () => {
 
                 {/* Banner trạng thái cửa sổ 24h chờ khách xác nhận hoàn thành  */}
                 {b.bookingStatus === 'CONFIRMED' && b.guideRequestedCompletion && (
-                  <div className="p-4 rounded-[12px] bg-[#E5F8F9] border border-[#1EC1CB] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div className="text-[13px] text-[#1C1C28]">
-                      <strong className="block text-[14px] text-[#1A0A0F]">
-                        ⏳ Đã gửi yêu cầu xác nhận hoàn thành  — Đang chờ khách xác nhận trong 24 giờ
+                  <div className="p-4 rounded-[12px] bg-surface-soft border border-primary flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="text-caption text-ink">
+                      <strong className="block text-caption text-ink">
+                        <Hourglass size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Đã gửi yêu cầu xác nhận hoàn thành  — Đang chờ khách xác nhận trong 24 giờ
                       </strong>
                       <span>
                         Nếu sau 24 giờ khách không phản hồi và không có khiếu nại, hệ thống sẽ tự động chuyển đơn sang Đã hoàn thành .
@@ -271,9 +272,9 @@ export const MyBookingsAndShiftsPage: React.FC = () => {
                             'success'
                           );
                         }}
-                        className="px-2.5 py-1.5 rounded-[8px] bg-[#1C1C28] text-[#1EC1CB] text-[11px] font-bold cursor-pointer"
+                        className="px-2.5 py-1.5 rounded-[8px] warm-panel bg-surface text-primary-dark text-label font-bold cursor-pointer"
                       >
-                        ⚡ Tua hết 24h
+                         Tua hết 24h
                       </button>
                     </div>
                   </div>
@@ -282,41 +283,41 @@ export const MyBookingsAndShiftsPage: React.FC = () => {
                 {/* Banner đối soát tiền mặt 70% */}
                 {b.bookingStatus === 'COMPLETED' &&
                   b.paymentStatus === 'WAITING_RECONCILE' && (
-                    <div className="p-4 rounded-[12px] bg-[#FEF1DC] border-2 border-[#F8CA84] space-y-2 text-[13px] text-[#8C4A08]">
-                      <strong className="text-[14px] block">
-                        💵 Khách đã chọn trả Tiền mặt 70% ({formatMoney(b.remainingAmount)}) trực tiếp cho bạn 
+                    <div className="p-4 rounded-[12px] bg-warning-bg border-2 border-warning-line space-y-2 text-caption text-warning">
+                      <strong className="text-caption block">
+                        <Banknote size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Khách đã chọn trả Tiền mặt 70% ({formatMoney(b.remainingAmount)}) trực tiếp cho bạn
                       </strong>
-                      <p className="text-[#1C1C28]">
+                      <p className="text-ink">
                         Sau khi nhận đủ <strong>{formatMoney(b.remainingAmount)}</strong> tiền mặt từ khách, hãy bấm nút <strong>“Xác nhận đã thu đủ 70% tiền mặt”</strong> bên dưới. Hệ thống sẽ khấu trừ phí sàn ({formatMoney(platformFee)}) vào khoản cọc 30% ({formatMoney(b.depositAmount)}) đang giữ và cộng thêm phần dư <strong>+{formatMoney(cashReconcileDelta)}</strong> vào ví khả dụng của bạn .
                       </p>
                     </div>
                   )}
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-[#FBF4F6] p-4 rounded-[12px] border border-[#E4C3CC] text-[14px]">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-surface-soft p-4 rounded-[12px] border border-line text-caption">
                   <div className="space-y-1.5">
                     <div>
-                      <span className="text-[#52526B]">📅 Ngày dẫn khách: </span>
-                      <strong className="text-[#1A0A0F]">{formatDate(b.date)}</strong>
+                      <span className="text-muted"><Calendar size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Ngày dẫn khách: </span>
+                      <strong className="text-ink">{formatDate(b.date)}</strong>
                     </div>
                     <div>
-                      <span className="text-[#52526B]">⏰ Khung giờ: </span>
-                      <strong className="text-[#1A0A0F]">
+                      <span className="text-muted"><Clock size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Khung giờ: </span>
+                      <strong className="text-ink">
                         {formatTimeRange(b.startTime, b.endTime)} ({b.hours} giờ)
                       </strong>
                     </div>
                     <div>
-                      <span className="text-[#52526B]">👥 Số lượng khách: </span>
-                      <strong className="text-[#1A0A0F]">{b.guestCount} khách</strong>
+                      <span className="text-muted"><Users size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Số lượng khách: </span>
+                      <strong className="text-ink">{b.guestCount} khách</strong>
                     </div>
                   </div>
                   <div className="space-y-1.5">
                     <div>
-                      <span className="text-[#52526B]">📍 Điểm đón tại Đà Nẵng: </span>
-                      <strong className="text-[#1A0A0F]">{b.meetingLocation}</strong>
+                      <span className="text-muted"><MapPin size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Điểm đón tại Đà Nẵng: </span>
+                      <strong className="text-ink">{b.meetingLocation}</strong>
                     </div>
                     <div>
-                      <span className="text-[#52526B]">📝 Ghi chú lịch trình: </span>
-                      <p className="text-[#1C1C28] italic mt-0.5">“{b.specialRequests}”</p>
+                      <span className="text-muted"><FileText size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Ghi chú lịch trình: </span>
+                      <p className="text-ink italic mt-0.5">“{b.specialRequests}”</p>
                     </div>
                   </div>
                 </div>
@@ -335,7 +336,7 @@ export const MyBookingsAndShiftsPage: React.FC = () => {
                 />
 
                 {/* Thanh hành động của HDV */}
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#E4C3CC]">
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-line">
                   <Button
                     variant="secondary"
                     size="sm"
@@ -343,7 +344,7 @@ export const MyBookingsAndShiftsPage: React.FC = () => {
                       navigate(`/guide/tin-nhan?partner=${b.touristId}&bookingId=${b.id}`)
                     }
                   >
-                    💬 Nhắn tin với khách
+                    <MessageCircle size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Nhắn tin với khách
                   </Button>
 
                   <div className="flex flex-wrap items-center gap-3">
@@ -353,7 +354,7 @@ export const MyBookingsAndShiftsPage: React.FC = () => {
                         size="sm"
                         onClick={() => navigate('/guide/don-den')}
                       >
-                        Đi tới duyệt yêu cầu  →
+                        Đi tới duyệt yêu cầu
                       </Button>
                     )}
 
@@ -369,20 +370,20 @@ export const MyBookingsAndShiftsPage: React.FC = () => {
                             setDisputeBookingId(b.id);
                           }}
                         >
-                          ⚠️ Báo khách vắng mặt (No-show)
+                          <TriangleAlert size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Báo khách vắng mặt (No-show)
                         </Button>
                         <Button
                           variant="danger"
                           size="sm"
                           onClick={() => setCancelBookingId(b.id)}
                         >
-                          ✕ Hủy nhận dẫn khách 
+                          <X size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Hủy nhận dẫn khách
                         </Button>
                         <Button
                           variant="primary"
                           onClick={() => handleRequestComplete(b.id)}
                         >
-                          ✓ Yêu cầu xác nhận hoàn thành tour 
+                          <Check size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Yêu cầu xác nhận hoàn thành tour
                         </Button>
                       </>
                     )}
@@ -393,7 +394,7 @@ export const MyBookingsAndShiftsPage: React.FC = () => {
                         size="sm"
                         onClick={() => setDisputeBookingId(b.id)}
                       >
-                        ⚠️ Gửi khiếu nại sự cố 
+                        <TriangleAlert size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Gửi khiếu nại sự cố
                       </Button>
                     )}
 
@@ -404,7 +405,7 @@ export const MyBookingsAndShiftsPage: React.FC = () => {
                           size="lg"
                           onClick={() => handleConfirmCash(b.id)}
                         >
-                          💵 Xác nhận đã thu đủ {formatMoney(b.remainingAmount)} tiền mặt 
+                          <Banknote size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Xác nhận đã thu đủ {formatMoney(b.remainingAmount)} tiền mặt
                         </Button>
                       )}
 
@@ -419,21 +420,21 @@ export const MyBookingsAndShiftsPage: React.FC = () => {
                                 size="sm"
                                 onClick={() => setReplyBookingId(b.id)}
                               >
-                                ★ Đánh giá hai chiều & Phản hồi khách
+                                <Star size={20} aria-hidden="true" className="inline-block align-middle shrink-0 text-accent-label" fill="currentColor" /> Đánh giá hai chiều & Phản hồi khách
                               </Button>
                             );
                           }
                           if (rev?.guideReply) {
                             return (
-                              <span className="px-3 py-1 rounded-full bg-[#E5F8F9] text-[#1C1C28] border border-[#1EC1CB] text-[12px] font-bold">
-                                ★ Đã đánh giá hai chiều ({rev.touristRating}★)
+                              <span className="px-3 py-1 rounded-full bg-surface-soft text-ink border border-primary text-label font-bold">
+                                <Star size={20} aria-hidden="true" className="inline-block align-middle shrink-0 text-accent-label" fill="currentColor" /> Đã đánh giá hai chiều ({rev.touristRating}<Star size={20} aria-hidden="true" className="inline-block align-middle shrink-0 text-accent-label" fill="currentColor" />)
                               </span>
                             );
                           }
                           return null;
                         })()}
-                        <span className="px-3.5 py-1.5 rounded-full bg-[#E3F7EF] text-[#0F6E4B] border border-[#99E2C4] text-[13px] font-extrabold">
-                          ✓✓ Đã hoàn thành & Quyết toán vào Ví
+                        <span className="px-3.5 py-1.5 rounded-full bg-success-bg text-success border border-success-line text-caption font-extrabold">
+                          <Check size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /><Check size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Đã hoàn thành & Quyết toán vào Ví
                         </span>
                       </>
                     )}
@@ -462,9 +463,9 @@ export const MyBookingsAndShiftsPage: React.FC = () => {
         }
       >
         <div className="space-y-4">
-          <div className="p-4 bg-[#FCE8EB] border border-[#F5B2BA] rounded-[12px] text-[13px] text-[#A61B2B] space-y-1.5">
-            <strong className="block text-[14px]">
-              ⚠️ Quy tắc chế tài khi HDV hủy đơn đã xác nhận :
+          <div className="p-4 bg-danger-bg border border-danger-line rounded-[12px] text-caption text-danger space-y-1.5">
+            <strong className="block text-caption">
+              <TriangleAlert size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Quy tắc chế tài khi HDV hủy đơn đã xác nhận :
             </strong>
             <ul className="list-disc pl-5 space-y-1">
               <li>
@@ -505,7 +506,7 @@ export const MyBookingsAndShiftsPage: React.FC = () => {
         }
       >
         <div className="space-y-4">
-          <p className="text-[13px] text-[#52526B]">
+          <p className="text-body text-muted">
             Trong cửa sổ 24 giờ sau khi yêu cầu hoàn thành, nếu Du khách vi phạm thỏa thuận, bạn có thể gửi khiếu nại để Admin thẩm định và bảo vệ quyền lợi cho bạn.
           </p>
           <Textarea
@@ -535,7 +536,7 @@ export const MyBookingsAndShiftsPage: React.FC = () => {
       >
         <div className="space-y-4">
           <div>
-            <label className="text-[13px] font-bold text-[#1A0A0F] block mb-2">
+            <label className="text-caption font-bold text-ink block mb-2">
               Chấm điểm hợp tác của Du khách (1 – 5 sao):
             </label>
             <div className="flex items-center gap-2">
@@ -546,14 +547,14 @@ export const MyBookingsAndShiftsPage: React.FC = () => {
                   onClick={() => setTouristStars(s)}
                   className={`w-10 h-10 rounded-[10px] text-lg font-bold border cursor-pointer ${
                     s <= touristStars
-                      ? 'bg-[#1EC1CB] text-[#1C1C28] border-[#1C1C28]'
-                      : 'bg-[#FBF4F6] text-gray-400 border-[#E4C3CC]'
+                      ? 'bg-primary text-surface border-ink'
+                      : 'bg-surface-soft text-muted border-line'
                   }`}
                 >
-                  ★
+                  <Star size={20} aria-hidden="true" className="inline-block align-middle shrink-0 text-accent-label" fill="currentColor" />
                 </button>
               ))}
-              <span className="text-[13px] font-bold text-[#1A0A0F] ml-1">
+              <span className="text-caption font-bold text-ink ml-1">
                 {touristStars} / 5 sao
               </span>
             </div>

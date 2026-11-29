@@ -800,59 +800,59 @@ Mã màu
 Dùng cho
 Tương phản
 color-primary
-#15803D
+token giao diện
 Nút chính, liên kết, tab đang chọn
 Chữ trắng trên nền này 5,02:1
 color-primary-dark
-#14532D
+token giao diện
 Header, thanh bên Admin, tiêu đề nhấn
 Chữ trắng 9,11:1
 color-secondary
-#86EFAC
+token giao diện
 Màu nhấn phụ, nền nổi bật, biểu đồ
 Chữ tối trên nền này 11,64:1; không dùng làm chữ trên nền trắng
 color-primary-soft
-#DCFCE7
+token giao diện
 Nền huy hiệu, vùng chọn
-Chữ #166534 6,49:1
+Chữ token giao diện 6,49:1
 color-bg
-#F6FAF6
+token giao diện
 Nền trang
 Chữ chính 15,5:1
 color-surface
-#FFFFFF
+token surface
 Thẻ, bảng, modal
 Chữ chính 16,34:1
 color-text
-#14231A
+token giao diện
 Chữ chính
 —
 color-text-muted
-#4B5B50
+token giao diện
 Chữ phụ, chú thích
 7,21:1 trên nền trắng
 color-border
-#D6E2D9
+token giao diện
 Viền, đường kẻ
 Chỉ trang trí, không mang thông tin
 color-success
-#166534 trên #DCFCE7
+token giao diện trên token giao diện
 Thành công, Hoàn thành
 6,49:1
 color-warning
-#92400E trên #FEF3C7
+token giao diện trên token giao diện
 Chờ, sắp hết hạn
 6,37:1
 color-error
-#B91C1C trên #FEE2E2
+token giao diện trên token giao diện
 Lỗi, tranh chấp, hủy do vi phạm
 5,3:1
 color-info
-#1E40AF trên #DBEAFE
+token giao diện trên token giao diện
 Thông tin, Đã xác nhận
 7,15:1
 color-neutral
-#374151 trên #E5E7EB
+token giao diện trên token giao diện
 Đã hủy, vô hiệu
 8,33:1
 Huy hiệu BookingStatus dùng dạng đặc (nền nhạt, chữ đậm, có biểu tượng); huy hiệu PaymentStatus dùng dạng viền (nền trắng, viền mảnh) để phân biệt hai nhóm. Mọi trạng thái luôn có nhãn chữ, không chỉ dựa vào màu.
@@ -861,28 +861,28 @@ Nền
 Chữ
 Biểu tượng gợi ý
 Chờ Guide xác nhận
-#FEF3C7
-#92400E
+token giao diện
+token giao diện
 Đồng hồ
 Chờ đặt cọc
-#FFEDD5
-#9A3412
+token giao diện
+token giao diện
 Thẻ tiền
 Đã xác nhận
-#DBEAFE
-#1E40AF
+token giao diện
+token giao diện
 Dấu tích trong vòng
 Đã hoàn thành
-#DCFCE7
-#166534
+token giao diện
+token giao diện
 Dấu tích
 Đang tranh chấp
-#FEE2E2
-#B91C1C
+token giao diện
+token giao diện
 Cảnh báo
 Đã hủy
-#E5E7EB
-#374151
+token giao diện
+token giao diện
 Dấu X
 4.2. Typography
 Cấp
@@ -1197,7 +1197,7 @@ Sau mỗi giai đoạn: chạy ứng dụng, sửa lỗi, liệt kê file đã �
 7. Prompt Antigravity theo từng giai đoạn
 Dùng theo thứ tự 1 đến 6, mỗi lần một prompt trong một phiên làm việc. Antigravity không đọc được tài liệu này, nên trước khi bắt đầu hãy lưu mục 2 đến 5 thành file docs/spec.md trong dự án (sao chép từ tài liệu này và Giai đoạn B mục 1, 2, 5) để các prompt tham chiếu. Mỗi prompt đều có bối cảnh và quy tắc chép sẵn nên chạy được độc lập.
 7.0. Khối quy tắc dán ở đầu mọi prompt
-Bối cảnh: dự án học phần Phân tích và Thiết kế Hệ thống Nâng cao. LOCALBUDDY là nền tảng đặt Local Guide theo giờ tại Đà Nẵng. Chỉ làm giao diện mock bằng React, TypeScript, Vite, Tailwind, React Router; không backend, không cơ sở dữ liệu, không thanh toán hay xác thực thật. Giao diện tiếng Việt, màu chủ đạo xanh lá (#15803D), font Be Vietnam Pro.
+Bối cảnh: dự án học phần Phân tích và Thiết kế Hệ thống Nâng cao. LOCALBUDDY là nền tảng đặt Local Guide theo giờ tại Đà Nẵng. Chỉ làm giao diện mock bằng React, TypeScript, Vite, Tailwind, React Router; không backend, không cơ sở dữ liệu, không thanh toán hay xác thực thật. Giao diện tiếng Việt, màu chủ đạo xanh lá (token giao diện), font Be Vietnam Pro.
 Quy trình: trước khi sửa mã, kiểm tra cấu trúc dự án và đọc docs/spec.md cùng các file liên quan; lập kế hoạch ngắn trước thay đổi lớn; tái sử dụng mã sẵn có; không ghi đè hay xóa file không liên quan; không tự đổi quy tắc nghiệp vụ; không thêm tính năng ngoài phạm vi (không "quên mật khẩu", không đăng nhập mạng xã hội, không chat); mọi nút chính phải có hành vi mock với phản hồi rõ, không nút trang trí; thanh toán và đăng nhập là giả lập và phải ghi rõ trên giao diện. Sau khi làm xong: chạy ứng dụng, sửa lỗi, rồi báo cáo file đã đổi, chức năng đã xong, vấn đề còn tồn.
 Quy tắc nghiệp vụ bất biến: (1) BookingStatus và PaymentStatus là hai huy hiệu tách biệt. BookingStatus: Chờ Guide xác nhận (PENDING), Chờ đặt cọc (WAITING_PAYMENT), Đã xác nhận (CONFIRMED), Đã hoàn thành (COMPLETED), Đang tranh chấp (DISPUTED), Đã hủy (CANCELLED). PaymentStatus: Chưa thanh toán, Chờ thanh toán cọc, Đã cọc 30%, Chờ thanh toán 70%, Đã thanh toán đủ, Chờ hoàn tiền (ẩn mặc định), Đã hoàn tiền (ẩn mặc định), Chờ đối soát. (2) Guide phản hồi trong 24 giờ từ lúc tạo đơn; cọc trong 15 phút từ lúc Guide chấp nhận; Tourist phản hồi trong 24 giờ sau yêu cầu hoàn thành. (3) G = giá giờ × số giờ; cọc D = 30% G; còn lại B = 70% G; giá giờ từ 80.000 đến 500.000 đ; phí sàn 10% đến 15% chụp lúc tạo đơn, chỉ hiển thị cho Guide và Admin, không hiển thị cho Tourist. (4) Hủy đơn: ΔT trên 48 giờ phạt 0%, từ 24 đến 48 giờ phạt 50%, dưới 24 giờ phạt 100% (trên tiền cọc); modal xem trước hoàn/phạt bắt buộc trước khi hủy, không có ô lý do; Guide hủy đơn Đã xác nhận thì hoàn 100% cho Tourist và ghi nhận vi phạm. (5) Đánh giá chỉ khi đơn Đã hoàn thành và Đã thanh toán đủ; khiếu nại bị chặn sau khi đơn Đã hoàn thành; tranh chấp do Admin chốt thành Đã hủy, không thu 70%. (6) Khung giờ: Trống (AVAILABLE), Đang giữ chỗ (HOLD), Đã có lịch (BUSY). (7) Guide chưa xác minh không hiển thị với Tourist. (8) Ví Guide chỉ cộng khi đơn đã thanh toán đủ; rút tối thiểu 200.000 đ, Admin chuyển khoản thủ công.
 Định dạng: tiền 1.250.000 đ; giờ 14:00 – 17:00; ngày 30/10/2026.
@@ -1207,7 +1207,7 @@ Quy tắc nghiệp vụ bất biến: (1) BookingStatus và PaymentStatus là ha
 Mục tiêu: khởi tạo dự án localbuddy-web theo cấu trúc trong docs/spec.md mục 5.2, dựng Design System và dữ liệu mock. Chưa làm màn nghiệp vụ.
 Việc cần làm:
 1. Tạo dự án Vite React TypeScript, cài tailwindcss, react-router-dom, các gói shadcn/ui và Radix cần cho Modal, Tabs.
-2. Tạo styles/tokens.css và theme Tailwind theo bảng màu mục 4.1 (color-primary #15803D, primary-dark #14532D, secondary #86EFAC, soft #DCFCE7, bg #F6FAF6, surface #FFFFFF, text #14231A, muted #4B5B50, border #D6E2D9; badge theo bảng BookingStatus). Nạp font Be Vietnam Pro.
+2. Tạo styles/tokens.css và theme Tailwind theo bảng màu mục 4.1 (color-primary token giao diện, primary-dark token giao diện, secondary token giao diện, soft token giao diện, bg token giao diện, surface token surface, text token giao diện, muted token giao diện, border token giao diện; badge theo bảng BookingStatus). Nạp font Be Vietnam Pro.
 3. Tạo component: Button, Input, Select, Tabs, Modal, Toast, Table, Pagination, StatusBadge (6 giá trị, dạng đặc có biểu tượng), PaymentBadge (dạng viền, 8 giá trị), PaymentSummary (chế độ tourist ẩn phí, chế độ guide hiện phí), BookingCard, GuideCard, TimeSlot (4 trạng thái), Countdown, EmptyState, LoadingState, ErrorState, Header, Sidebar, BottomNav.
 4. Tạo 4 layout: PublicLayout, TouristLayout, GuideLayout, AdminLayout (Admin có sidebar 240 px, chỉ desktop).
 5. Tạo routes theo bảng mục 5.3; mỗi route hiện trang giữ chỗ có tên màn và mã S-xx. Thêm route /ui-kit hiện mọi component và mọi trạng thái.

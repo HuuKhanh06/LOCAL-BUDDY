@@ -82,7 +82,7 @@ Tài liệu này cung cấp **kịch bản kiểm thử chi tiết từng bướ
    - HDV vào `/guide/don-va-ca`, chọn đơn đã xác nhận và bấm **"Hủy nhận dẫn khách"**.
    - Modal cảnh báo chế tài hiển thị: Du khách được hoàn **$100\%$** cọc, HDV nhận $0\text{ ₫}$ và bị hệ thống tự động cộng **$+1$ lần vi phạm (`soLanViPham`)**.
 3. **Kiểm thử Hết hạn giữ chỗ 15 phút (`BR-05`):**
-   - Tại trang thanh toán cọc `/don/{id}/dat-coc`, bấm nút **"⚡ Mô phỏng hết 15 phút giữ chỗ ngay"**.
+   - Tại trang thanh toán cọc `/don/{id}/dat-coc`, bấm nút **" Mô phỏng hết 15 phút giữ chỗ ngay"**.
    - **Kết quả:** Đơn tự động hủy chuyển sang `CANCELLED`, khung giờ lập tức nhả từ `HOLD` về `AVAILABLE` cho du khách khác đặt.
 
 ---

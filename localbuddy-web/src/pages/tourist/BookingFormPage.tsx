@@ -1,10 +1,11 @@
+import { Calendar, Clock, MapPin, TriangleAlert } from 'lucide-react';
 // pages/tourist/BookingFormPage.tsx
 // Thiết kế theo Mục [9] THAM KHẢO UI:
-// Gửi yêu cầu: chọn ngày → lưới giờ rảnh → số giờ → địa điểm hẹn → số khách → ghi chú → tóm tắt tiền →
-// "Gửi yêu cầu đặt lịch (chưa tính phí cho đến khi Guide chấp nhận)"
+// Gửi yêu cầu: chọn ngày lưới giờ rảnh số giờ địa điểm hẹn số khách ghi chú tóm tắt tiền
+// "Gửi yêu cầu đặt lịch (chưa tính phí cho đến khi HDV chấp nhận)"
 // Tuân thủ:
 // - Bắt buộc nhập cả Địa điểm hẹn và Ghi chú yêu cầu + chip gợi ý điểm đón Đà Nẵng
-// - Khung giờ VẪN GIỮ LÀ AVAILABLE khi PENDING, chỉ HOLD 15 phút khi HDV Chấp nhận 
+// - Khung giờ VẪN GIỮ LÀ AVAILABLE khi PENDING, chỉ HOLD 15 phút khi HDV Chấp nhận
 // - Tourist mode: Tuyệt đối không bao giờ hiển thị phí sàn
 
 import React, { useState } from 'react';
@@ -87,7 +88,7 @@ export const BookingFormPage: React.FC = () => {
 
     if (!specialRequests.trim()) {
       setErrorMsg(
-        'Vui lòng nhập Ghi chú yêu cầu / Lịch trình mong muốn để Thổ địa chuẩn bị.'
+        'Vui lòng nhập Ghi chú yêu cầu / Lịch trình mong muốn để Hướng dẫn viên chuẩn bị.'
       );
       return;
     }
@@ -122,7 +123,7 @@ export const BookingFormPage: React.FC = () => {
     });
 
     showToast(
-      `Đã tạo yêu cầu đặt lịch ${newBooking.id}! Thổ địa có 24 giờ để phản hồi .`,
+      `Đã tạo yêu cầu đặt lịch ${newBooking.id}! Hướng dẫn viên có 24 giờ để phản hồi .`,
       'success'
     );
     navigate(`/don/${newBooking.id}`);
@@ -133,39 +134,39 @@ export const BookingFormPage: React.FC = () => {
       {/* Tiêu đề trang */}
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <span className="text-[12px] font-bold uppercase tracking-wider text-[#EB5B38] bg-orange-50 border border-orange-200 px-3 py-1 rounded-full">
+          <span className="text-label font-bold uppercase tracking-wider text-primary-dark bg-warning-bg border border-warning-line px-3 py-1 rounded-full">
             Bước xác nhận chuyến đi
           </span>
-          <h1 className="text-[24px] sm:text-[28px] font-black text-[#1C1917] mt-2">
-            Gửi yêu cầu đặt Thổ địa Đà Nẵng
+          <h1 className="  font-extrabold text-ink mt-2 text-page">
+            Gửi yêu cầu đặt Hướng dẫn viên Đà Nẵng
           </h1>
         </div>
         <Button variant="ghost" onClick={() => navigate(`/guides/${user.id}`)}>
-          ← Đổi khung giờ khác
+          Đổi khung giờ khác
         </Button>
       </div>
 
       {/* Thẻ tóm tắt HDV & Ca đã chọn */}
-      <div className="bg-white text-[#1C1917] rounded-[22px] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-[#F1DEC9] shadow-xs">
+      <div className="bg-surface text-ink rounded-[22px] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-line shadow-xs">
         <div className="flex items-center gap-4">
           <img
             src={profile.avatarUrl}
             alt={user.fullName}
-            className="w-16 h-16 rounded-full object-cover border-2 border-[#F1DEC9] shadow-xs shrink-0"
+            className="w-16 h-16 rounded-full object-cover border-2 border-line shadow-xs shrink-0"
           />
           <div>
-            <span className="text-[11px] font-bold text-[#D12B79] uppercase tracking-wider">
-              Thổ địa đồng hành
+            <span className="text-label font-bold text-primary-dark uppercase tracking-wider">
+              Hướng dẫn viên đồng hành
             </span>
-            <h3 className="text-[20px] font-black text-[#1C1917]">{user.fullName}</h3>
-            <p className="text-[13px] text-[#6E6259] mt-0.5">
-              📅 Ngày {formatDate(date)} • ⏰ Khung {startTime} – {endTime} ({hours} giờ)
+            <h3 className=" font-extrabold text-ink text-card">{user.fullName}</h3>
+            <p className="text-body text-muted mt-0.5">
+              <Calendar size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Ngày {formatDate(date)} • <Clock size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Khung {startTime} – {endTime} ({hours} giờ)
             </p>
           </div>
         </div>
-        <div className="sm:text-right bg-[#FEEDDC] px-4 py-2.5 rounded-2xl border border-[#F1DEC9]">
-          <span className="text-[11px] text-[#78716C] block">Đơn giá niêm yết</span>
-          <span className="text-[18px] font-black text-[#D12B79] tabular-nums">
+        <div className="sm:text-right bg-bg px-4 py-2.5 rounded-2xl border border-line">
+          <span className="text-label text-muted block">Đơn giá niêm yết</span>
+          <span className="text-body font-extrabold text-primary-dark tabular-nums">
             {profile.hourlyRate.toLocaleString('vi-VN')} ₫ / giờ
           </span>
         </div>
@@ -174,7 +175,7 @@ export const BookingFormPage: React.FC = () => {
       {/* Form quy trình gửi yêu cầu theo Mục [9] */}
       <form
         onSubmit={handleSubmit}
-        className="bg-white border border-[#E7E5E4] rounded-[24px] p-6 sm:p-8 shadow-xs space-y-6"
+        className="bg-surface border border-line rounded-[24px] p-6 sm:p-8 shadow-xs space-y-6"
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Input
@@ -207,8 +208,8 @@ export const BookingFormPage: React.FC = () => {
             onChange={(e) => setMeetingLocation(e.target.value)}
           />
           <div>
-            <span className="text-[12px] font-semibold text-[#78716C] block mb-1.5">
-              📍 Gợi ý điểm hẹn phổ biến tại Đà Nẵng:
+            <span className="text-label font-semibold text-muted block mb-1.5">
+              <MapPin size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Gợi ý điểm hẹn phổ biến tại Đà Nẵng:
             </span>
             <div className="flex flex-wrap gap-1.5">
               {DANANG_MEETING_SPOTS.map((spot) => (
@@ -216,10 +217,10 @@ export const BookingFormPage: React.FC = () => {
                   key={spot}
                   type="button"
                   onClick={() => setMeetingLocation(spot)}
-                  className={`px-3 py-1 rounded-full text-[12px] font-medium border transition-colors cursor-pointer ${
+                  className={`px-3 py-1 rounded-full text-label font-medium border transition-colors cursor-pointer ${
                     meetingLocation === spot
-                      ? 'bg-[#D12B79] text-white border-[#D12B79]'
-                      : 'bg-white text-[#1C1917] border-[#F1DEC9] hover:border-[#D12B79]'
+                      ? 'bg-primary text-surface border-primary'
+                      : 'bg-surface text-ink border-line hover:border-primary'
                   }`}
                 >
                   {spot}
@@ -232,11 +233,11 @@ export const BookingFormPage: React.FC = () => {
         {/* Ghi chú yêu cầu bắt buộc */}
         <Textarea
           label="Ghi chú yêu cầu & Lịch trình mong muốn * (Bắt buộc)"
-          placeholder="Ví dụ: Cả đoàn muốn đi Chùa Linh Ứng Sơn Trà, ăn hải sản Bé Mặn và nhờ Thổ địa chụp ảnh gia đình..."
+          placeholder="Ví dụ: Cả đoàn muốn đi Chùa Linh Ứng Sơn Trà, ăn hải sản Bé Mặn và nhờ Hướng dẫn viên chụp ảnh gia đình..."
           value={specialRequests}
           onChange={(e) => setSpecialRequests(e.target.value)}
           rows={3}
-          hint="Thông tin này giúp Thổ địa chuẩn bị lộ trình tốt nhất cho bạn"
+          hint="Thông tin này giúp Hướng dẫn viên chuẩn bị lộ trình tốt nhất cho bạn"
         />
 
         {/* Tóm tắt thanh toán minh bạch (Mode tourist: Tuyệt đối ẩn phí sàn) */}
@@ -250,39 +251,39 @@ export const BookingFormPage: React.FC = () => {
         />
 
         {/* Hộp thông tin cam kết giữ lịch */}
-        <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-[13px] text-amber-950 space-y-1">
+        <div className="p-4 rounded-2xl bg-warning-bg border border-warning-line text-caption text-warning space-y-1">
           <p className="font-bold">
-            ℹ️ Cam kết an tâm từ LocalBuddy:
+             Cam kết an tâm từ LocalBuddy:
           </p>
           <p>
-            1. Khi gửi yêu cầu, đơn ở trạng thái <strong>Chờ Thổ địa phản hồi </strong>. <strong>Bạn hoàn toàn chưa bị tính phí.</strong>
+            1. Khi gửi yêu cầu, đơn ở trạng thái <strong>Chờ Hướng dẫn viên phản hồi </strong>. <strong>Bạn hoàn toàn chưa bị tính phí.</strong>
           </p>
           <p>
-            2. Thổ địa <strong>{user.fullName}</strong> có 24 giờ để chấp nhận. Khi chấp nhận, khung giờ được khóa giữ chỗ  trong 15 phút để bạn tiến hành đặt cọc 30%.
+            2. Hướng dẫn viên <strong>{user.fullName}</strong> có 24 giờ để chấp nhận. Khi chấp nhận, khung giờ được khóa giữ chỗ  trong 15 phút để bạn tiến hành đặt cọc 30%.
           </p>
         </div>
 
         {errorMsg && (
-          <div className="p-3.5 bg-red-50 border border-red-200 text-red-800 rounded-2xl text-[13px] font-semibold">
-            ⚠️ {errorMsg}
+          <div className="p-3.5 bg-danger-bg border border-danger-line text-danger rounded-2xl text-caption font-semibold">
+            <TriangleAlert size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> {errorMsg}
           </div>
         )}
 
-        <div className="flex flex-col sm:flex-row items-center justify-between pt-4 border-t border-[#E7E5E4] gap-4">
+        <div className="flex flex-col sm:flex-row items-center justify-between pt-4 border-t border-line gap-4">
           <Button
             type="button"
             variant="secondary"
             onClick={() => navigate(`/guides/${user.id}`)}
           >
-            ← Quay lại hồ sơ Thổ địa
+            Quay lại hồ sơ Hướng dẫn viên
           </Button>
 
-          {/* Nút hành động chính theo Mục [9]: "Gửi yêu cầu đặt lịch (chưa tính phí cho đến khi Guide chấp nhận)" */}
+          {/* Nút hành động chính theo Mục [9]: "Gửi yêu cầu đặt lịch (chưa tính phí cho đến khi HDV chấp nhận)" */}
           <button
             type="submit"
-            className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-[#EB5B38] hover:bg-[#d64f2e] text-white font-bold text-[14px] shadow-md transition-colors cursor-pointer text-center"
+            className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-primary hover:bg-primary-dark text-surface font-bold text-caption shadow-md transition-colors cursor-pointer text-center"
           >
-            Gửi yêu cầu đặt lịch (chưa tính phí cho đến khi Guide chấp nhận) →
+            Gửi yêu cầu đặt lịch (chưa tính phí cho đến khi HDV chấp nhận)
           </button>
         </div>
       </form>

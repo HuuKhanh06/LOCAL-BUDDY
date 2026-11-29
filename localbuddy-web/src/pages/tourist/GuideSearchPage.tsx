@@ -1,5 +1,6 @@
+import { X, Languages, Calendar, Clock, Star } from 'lucide-react';
 // pages/tourist/GuideSearchPage.tsx
-// Trang Tìm kiếm tối giản: 1 tông nền sáng (#FAF9F6 / #FFFFFF), rất ít chữ, lọc theo lịch rảnh thật.
+// Trang Tìm kiếm tối giản: 1 tông nền sáng (var(--surface-soft) / var(--surface)), rất ít chữ, lọc theo lịch rảnh thật.
 
 import React, { useState, useMemo, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -184,16 +185,16 @@ export const GuideSearchPage: React.FC = () => {
       {/* Tiêu đề & Chọn nhanh Khu vực trên nền sáng */}
       <div className="space-y-4">
         <div className="flex items-baseline justify-between flex-wrap gap-2">
-          <h1 className="text-[26px] sm:text-[32px] font-black text-[#1C1917] tracking-tight">
+          <h1 className="  font-extrabold text-ink tracking-tight text-page">
             Hướng dẫn viên Đà Nẵng ({filteredGuides.length})
           </h1>
           {hasActiveFilter && (
             <button
               type="button"
               onClick={handleResetFilters}
-              className="text-[13px] font-semibold text-[#78716C] hover:text-[#1C1917] cursor-pointer"
+              className="text-caption font-semibold text-muted hover:text-ink cursor-pointer"
             >
-              ✕ Đặt lại bộ lọc
+              <X size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Đặt lại bộ lọc
             </button>
           )}
         </div>
@@ -202,10 +203,10 @@ export const GuideSearchPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setSelectedArea('')}
-            className={`px-4 py-2 rounded-full text-[12px] font-semibold shrink-0 transition-all cursor-pointer border ${
+            className={`px-4 py-2 rounded-full text-label font-semibold shrink-0 transition-all cursor-pointer border ${
               selectedArea === ''
-                ? 'bg-[#1C1917] text-white border-[#1C1917]'
-                : 'bg-white text-[#57534E] border-[#E7E5E4] hover:border-[#1C1917]'
+                ? 'bg-ink text-surface border-ink'
+                : 'bg-surface text-muted border-line hover:border-ink'
             }`}
           >
             Tất cả ({verifiedGuides.length})
@@ -217,10 +218,10 @@ export const GuideSearchPage: React.FC = () => {
                 key={area}
                 type="button"
                 onClick={() => setSelectedArea(active ? '' : area)}
-                className={`px-4 py-2 rounded-full text-[12px] font-semibold shrink-0 transition-all cursor-pointer border ${
+                className={`px-4 py-2 rounded-full text-label font-semibold shrink-0 transition-all cursor-pointer border ${
                   active
-                    ? 'bg-[#1C1917] text-white border-[#1C1917]'
-                    : 'bg-white text-[#57534E] border-[#E7E5E4] hover:border-[#1C1917]'
+                    ? 'bg-ink text-surface border-ink'
+                    : 'bg-surface text-muted border-line hover:border-ink'
                 }`}
               >
                 {area}
@@ -232,7 +233,7 @@ export const GuideSearchPage: React.FC = () => {
 
       {/* Thanh bộ lọc gọn trên 1 thẻ trắng */}
       <div
-        className="bg-white border border-[#E7E5E4] rounded-[20px] p-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"
+        className="bg-surface border border-line rounded-[20px] p-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"
         role="search"
         aria-label="Bộ lọc"
       >
@@ -241,16 +242,16 @@ export const GuideSearchPage: React.FC = () => {
           placeholder="Tìm tên, kỹ năng..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="px-3.5 h-10 rounded-full bg-[#FAF9F6] border border-[#E7E5E4] text-[13px] text-[#1C1917] focus:outline-none focus:border-[#1C1917]"
+          className="px-3.5 h-10 rounded-full bg-surface-soft border border-line text-caption text-ink focus:outline-none focus:border-ink"
         />
 
         <select
           aria-label="Ngôn ngữ"
           value={selectedLang}
           onChange={(e) => setSelectedLang(e.target.value)}
-          className="px-3.5 h-10 rounded-full bg-[#FAF9F6] border border-[#E7E5E4] text-[13px] text-[#1C1917]"
+          className="px-3.5 h-10 rounded-full bg-surface-soft border border-line text-caption text-ink"
         >
-          <option value="">🗣 Ngôn ngữ</option>
+          <option value=""><Languages size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Ngôn ngữ</option>
           {GUIDE_LANGUAGES.map((l) => (
             <option key={l} value={l}>
               {l}
@@ -262,9 +263,9 @@ export const GuideSearchPage: React.FC = () => {
           aria-label="Ngày trống"
           value={selectedDate}
           onChange={(e) => setSelectedDate(e.target.value)}
-          className="px-3.5 h-10 rounded-full bg-[#FAF9F6] border border-[#E7E5E4] text-[13px] text-[#1C1917]"
+          className="px-3.5 h-10 rounded-full bg-surface-soft border border-line text-caption text-ink"
         >
-          <option value="">📅 Mọi ngày</option>
+          <option value=""><Calendar size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Mọi ngày</option>
           {realAvailableDates.map((d) => (
             <option key={d} value={d}>
               {formatDate(d)}
@@ -276,9 +277,9 @@ export const GuideSearchPage: React.FC = () => {
           aria-label="Buổi"
           value={selectedTimePeriod}
           onChange={(e) => setSelectedTimePeriod(e.target.value)}
-          className="px-3.5 h-10 rounded-full bg-[#FAF9F6] border border-[#E7E5E4] text-[13px] text-[#1C1917]"
+          className="px-3.5 h-10 rounded-full bg-surface-soft border border-line text-caption text-ink"
         >
-          <option value="">⏰ Cả ngày</option>
+          <option value=""><Clock size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Cả ngày</option>
           <option value="morning">Buổi sáng</option>
           <option value="afternoon">Buổi chiều</option>
           <option value="evening">Buổi tối</option>
@@ -288,7 +289,7 @@ export const GuideSearchPage: React.FC = () => {
           aria-label="Giá tối đa"
           value={maxPrice}
           onChange={(e) => setMaxPrice(Number(e.target.value))}
-          className="px-3.5 h-10 rounded-full bg-[#FAF9F6] border border-[#E7E5E4] text-[13px] text-[#1C1917]"
+          className="px-3.5 h-10 rounded-full bg-surface-soft border border-line text-caption text-ink"
         >
           <option value={500000}>≤ 500.000 ₫/giờ</option>
           <option value={300000}>≤ 300.000 ₫/giờ</option>
@@ -302,11 +303,11 @@ export const GuideSearchPage: React.FC = () => {
           onChange={(e) =>
             setSortBy(e.target.value as 'rating' | 'price_asc' | 'price_desc')
           }
-          className="px-3.5 h-10 rounded-full bg-[#FAF9F6] border border-[#E7E5E4] text-[13px] text-[#1C1917]"
+          className="px-3.5 h-10 rounded-full bg-surface-soft border border-line text-caption text-ink"
         >
-          <option value="rating">★ Đánh giá cao</option>
-          <option value="price_asc">Giá thấp → cao</option>
-          <option value="price_desc">Giá cao → thấp</option>
+          <option value="rating"><Star size={20} aria-hidden="true" className="inline-block align-middle shrink-0 text-accent-label" fill="currentColor" /> Đánh giá cao</option>
+          <option value="price_asc">Giá thấp cao</option>
+          <option value="price_desc">Giá cao thấp</option>
         </select>
       </div>
 
@@ -318,7 +319,7 @@ export const GuideSearchPage: React.FC = () => {
             actionText="Xem tất cả Hướng dẫn viên"
             onAction={handleResetFilters}
           />
-          <div className="flex flex-wrap items-center justify-center gap-2 text-[12px]">
+          <div className="flex flex-wrap items-center justify-center gap-2 text-label">
             {(selectedDate || selectedTimePeriod) && (
               <button
                 type="button"
@@ -326,7 +327,7 @@ export const GuideSearchPage: React.FC = () => {
                   setSelectedDate('');
                   setSelectedTimePeriod('');
                 }}
-                className="px-3.5 py-1.5 rounded-full bg-white border border-[#E7E5E4] font-semibold cursor-pointer"
+                className="px-3.5 py-1.5 rounded-full bg-surface border border-line font-semibold cursor-pointer"
               >
                 + Bỏ lọc ngày & giờ
               </button>
@@ -335,7 +336,7 @@ export const GuideSearchPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setMaxPrice(500000)}
-                className="px-3.5 py-1.5 rounded-full bg-white border border-[#E7E5E4] font-semibold cursor-pointer"
+                className="px-3.5 py-1.5 rounded-full bg-surface border border-line font-semibold cursor-pointer"
               >
                 + Mở rộng mức giá ({formatMoney(500000)})
               </button>
@@ -344,7 +345,7 @@ export const GuideSearchPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSelectedSkill('')}
-                className="px-3.5 py-1.5 rounded-full bg-white border border-[#E7E5E4] font-semibold cursor-pointer"
+                className="px-3.5 py-1.5 rounded-full bg-surface border border-line font-semibold cursor-pointer"
               >
                 + Bỏ lọc {GUIDE_SKILLS.find((s) => s === selectedSkill) || 'chuyên môn'}
               </button>
@@ -389,7 +390,7 @@ export const GuideSearchPage: React.FC = () => {
                 variant="secondary"
                 onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
               >
-                Xem thêm ({filteredGuides.length - visibleCount}) →
+                Xem thêm ({filteredGuides.length - visibleCount})
               </Button>
             </div>
           )}

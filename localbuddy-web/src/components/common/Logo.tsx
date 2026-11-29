@@ -18,12 +18,12 @@ export const Logo: React.FC<LogoProps> = ({
   brandColor,
 }) => {
   const isWhite = variant === 'white';
-  const color = brandColor || (isWhite ? '#FFFFFF' : '#D12B79');
-  const textColor = isWhite ? '#FFFFFF' : (brandColor || '#D12B79');
+  const color = brandColor || (isWhite ? 'var(--surface)' : 'var(--primary)');
+  const textColor = isWhite ? 'var(--surface)' : (brandColor || 'var(--primary)');
 
   const sizeClasses = {
     sm: 'h-7',
-    md: 'h-9',
+    md: 'h-7 sm:h-9',
     lg: 'h-12',
   }[size];
 
@@ -34,7 +34,7 @@ export const Logo: React.FC<LogoProps> = ({
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         className={`${sizeClasses} w-auto ${className}`}
-        aria-label="LocalBuddy Logo"
+        aria-label="Biểu tượng LocalBuddy"
       >
         {/* Vòng ngoài liên kết đôi mắt cười phong cách Withlocals */}
         <path
@@ -44,7 +44,7 @@ export const Logo: React.FC<LogoProps> = ({
           strokeLinejoin="round"
           fill="none"
         />
-        {/* Mặt cười bên trái (Local Guide) */}
+        {/* Mặt cười bên trái (Hướng dẫn viên) */}
         <circle cx="13.5" cy="14" r="2.2" fill={color} />
         <circle cx="22.5" cy="14" r="2.2" fill={color} />
         <path
@@ -112,7 +112,7 @@ export const Logo: React.FC<LogoProps> = ({
       {/* Typography Withlocals style */}
       <span
         style={{ color: textColor }}
-        className="font-black tracking-tight text-[20px] sm:text-[22px] leading-none"
+        className="font-extrabold tracking-tight text-name sm:text-card leading-none"
       >
         local<span className="font-extrabold">buddy</span>
       </span>

@@ -1,6 +1,6 @@
 // src/i18n/index.ts
 // Bộ từ điển Anh - Việt chuẩn hóa cho toàn bộ nền tảng LocalBuddy Đà Nẵng
-// Đảm bảo thuật ngữ tự nhiên, chuyên nghiệp và nhất quán giữa 3 vai trò: Du khách, Thổ địa, Quản trị viên
+// Đảm bảo thuật ngữ tự nhiên, chuyên nghiệp và nhất quán giữa 3 vai trò: Du khách, Hướng dẫn viên, Quản trị viên
 
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
@@ -9,19 +9,19 @@ export const resources = {
   vi: {
     translation: {
       app_name: 'LocalBuddy Đà Nẵng',
-      tagline: 'Đặt Thổ địa bản xứ theo giờ tại Đà Nẵng',
+      tagline: 'Đặt Hướng dẫn viên bản xứ theo giờ tại Đà Nẵng',
       hero_title_1: 'Trải nghiệm đầy mê hoặc,',
       hero_title_highlight: 'cùng người bản xứ tuyệt vời',
-      hero_subtitle: 'Đặt trước những trải nghiệm độc bản tại Đà Nẵng, đồng hành theo giờ cùng Thổ địa bản địa đã xác thực KYC 100%.',
+      hero_subtitle: 'Đặt trước những trải nghiệm độc bản tại Đà Nẵng, đồng hành theo giờ cùng Hướng dẫn viên bản địa đã xác thực KYC.',
       hero_search_placeholder: 'Bạn muốn đi đâu tại Đà Nẵng?',
       hero_search_btn: 'Tìm kiếm',
-      hero_trust_badge: 'Xuất sắc 4.8 trên 5 ★ Trustpilot • 100% Thổ địa duyệt KYC • Cọc 30% giữ chỗ',
+      hero_trust_badge: 'Hồ sơ Hướng dẫn viên đã xác thực',
 
       // Navigation
       nav_home: 'Trang chủ',
-      nav_guides: 'Tìm Thổ địa',
+      nav_guides: 'Tìm Hướng dẫn viên',
       nav_how_it_works: 'Giới thiệu',
-      nav_become_guide: 'Trở thành Thổ địa',
+      nav_become_guide: 'Trở thành Hướng dẫn viên',
       nav_my_bookings: 'Chuyến đi của tôi',
       nav_my_shifts: 'Lịch & Ca đồng hành',
       nav_wallet: 'Ví & Rút tiền',
@@ -29,7 +29,7 @@ export const resources = {
 
       // Roles
       role_tourist: 'Du khách',
-      role_guide: 'Thổ địa bản xứ',
+      role_guide: 'Hướng dẫn viên bản xứ',
       role_admin: 'Quản trị viên',
 
       // Core Business Terms
@@ -37,14 +37,14 @@ export const resources = {
       balance_70: 'Tất toán 70% sau tour',
       hold_15_mins: 'Giữ chỗ nguyên tử 15 phút',
       service_agreement: 'Thỏa thuận dịch vụ điện tử',
-      kyc_verified: 'Đã xác thực KYC 100%',
+      kyc_verified: 'Đã xác thực KYC',
       verified_reviews: 'Đánh giá thật đã kiểm chứng',
       free_cancellation_48h: 'Hủy trước 48h miễn phí',
       hourly_rate: 'Đơn giá theo giờ',
       group_tour_inclusive: 'Áp dụng cho cả đoàn (tối đa 20 người)',
 
       // Status Labels
-      status_pending: 'Chờ Thổ địa duyệt',
+      status_pending: 'Chờ Hướng dẫn viên duyệt',
       status_waiting_payment: 'Chờ nộp cọc 30%',
       status_confirmed: 'Đã chốt lịch',
       status_completed: 'Hoàn tất chuyến đi',
@@ -82,11 +82,11 @@ export const resources = {
       msg_complaint_completed_blocked: 'Chuyến đi đã hoàn tất quá thời hạn khiếu nại quy định.',
       msg_min_payout: 'Số dư khả dụng tối thiểu để tạo yêu cầu rút tiền là 200.000 VNĐ.',
       msg_slot_locked_or_booked: 'Khung giờ đang được giữ chỗ trong 15 phút hoặc đã chốt đơn.',
-      msg_invalid_hourly_rate: 'Đơn giá thuê Thổ địa phải nằm trong khoảng từ 80.000 đến 500.000 VNĐ/giờ.',
+      msg_invalid_hourly_rate: 'Đơn giá thuê Hướng dẫn viên phải nằm trong khoảng từ 80.000 đến 500.000 VNĐ/giờ.',
       msg_invalid_fee_rate: 'Tỷ lệ phí sàn nền tảng phải nằm trong khoảng từ 10% đến 15%.',
-      msg_no_guide_matched: 'Không tìm thấy Thổ địa phù hợp với tiêu chí tìm kiếm.',
-      msg_no_guide_filter: 'Không có Thổ địa nào thỏa mãn các điều kiện lọc hiện tại.',
-      msg_profile_unavailable: 'Hồ sơ Thổ địa hiện không còn khả dụng.',
+      msg_no_guide_matched: 'Không tìm thấy Hướng dẫn viên phù hợp với tiêu chí tìm kiếm.',
+      msg_no_guide_filter: 'Không có Hướng dẫn viên nào thỏa mãn các điều kiện lọc hiện tại.',
+      msg_profile_unavailable: 'Hồ sơ Hướng dẫn viên hiện không còn khả dụng.',
       msg_upload_doc_failed: 'Không thể tải lên tệp hồ sơ. Vui lòng thử lại với định dạng ảnh/PDF.',
       msg_update_failed: 'Cập nhật thất bại. Vui lòng thử lại sau giây lát.',
       msg_no_data_period: 'Không có dữ liệu thống kê trong khoảng thời gian đã chọn.',
@@ -97,13 +97,13 @@ export const resources = {
   en: {
     translation: {
       app_name: 'LocalBuddy Da Nang',
-      tagline: 'Book Local Guides by the Hour in Da Nang',
+      tagline: 'Book Hướng dẫn viêns by the Hour in Da Nang',
       hero_title_1: 'Enchanting experiences,',
       hero_title_highlight: 'with amazing local guides',
       hero_subtitle: 'Book unique experiences in Da Nang guided by 100% KYC-verified local insiders by the hour.',
       hero_search_placeholder: 'Where do you want to explore in Da Nang?',
       hero_search_btn: 'Search',
-      hero_trust_badge: 'Excellent 4.8 out of 5 ★ Trustpilot • 100% KYC Verified • 30% Deposit Hold',
+      hero_trust_badge: 'Hồ sơ Hướng dẫn viên đã xác thực',
 
       // Navigation
       nav_home: 'Home',
@@ -117,7 +117,7 @@ export const resources = {
 
       // Roles
       role_tourist: 'Traveler',
-      role_guide: 'Local Guide',
+      role_guide: 'Hướng dẫn viên',
       role_admin: 'Administrator',
 
       // Core Business Terms
@@ -188,7 +188,7 @@ void i18n
   .use(initReactI18next)
   .init({
     resources,
-    lng: localStorage.getItem('lb_language') || 'vi',
+    lng: 'vi',
     fallbackLng: 'vi',
     interpolation: {
       escapeValue: false,

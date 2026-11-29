@@ -1,17 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import {
-  Wallet as WalletIcon,
-  ArrowUpRight,
-  ArrowDownLeft,
-  Clock,
-  CheckCircle2,
-  XCircle,
-  Calculator,
-  Building2,
-  AlertCircle,
-  Info,
-  HelpCircle,
-} from 'lucide-react';
+import { Wallet as WalletIcon, ArrowUpRight, ArrowDownLeft, Clock, CheckCircle2, XCircle, Calculator, Building2, AlertCircle, Info, HelpCircle } from 'lucide-react';
 import { useBookingContext } from '../../context/BookingContext';
 import { formatMoney } from '../../utils/money';
 import { formatDateTimeVN } from '../../utils/time';
@@ -118,27 +106,27 @@ export const WalletPage: React.FC = () => {
       case 'SETTLEMENT_ONLINE':
         return {
           label: 'Quyết toán Online 70%',
-          cls: 'bg-[#E6F7F0] text-[#146C43] border-[#B2E5D0]',
+          cls: 'bg-success-bg text-success border-success-line',
         };
       case 'SETTLEMENT_CASH':
         return {
           label: 'Quyết toán Tiền mặt 70%: ',
-          cls: 'bg-[#E6F9FA] text-[#118B93] border-[#1EC1CB]/40',
+          cls: 'bg-surface-soft text-primary-dark border-primary/40',
         };
       case 'CANCEL_COMPENSATION':
         return {
           label: 'Bồi thường hủy muộn: +(Phạt - F)',
-          cls: 'bg-[#FFF5E5] text-[#9A5B06] border-[#F8D39A]',
+          cls: 'bg-warning-bg text-warning border-warning-line',
         };
       case 'DISPUTE_SETTLEMENT':
         return {
           label: 'Phán quyết tranh chấp: +(Cọc - F)',
-          cls: 'bg-[#F6E6EA] text-[#1A0A0F] border-[#E8CED5]',
+          cls: 'bg-bg text-ink border-line',
         };
       case 'WITHDRAWAL_PAYOUT':
         return {
           label: 'Rút tiền về ngân hàng',
-          cls: 'bg-[#F4F5F8] text-[#1C1C28] border-[#E2E4EC]',
+          cls: 'bg-surface-soft text-ink border-line',
         };
     }
   };
@@ -148,13 +136,13 @@ export const WalletPage: React.FC = () => {
   const simBalance70 = simTotalAmount - simDeposit;
   const simFee = Math.round(simTotalAmount * feeRate);
   const simOnlineWalletCredit = simTotalAmount - simFee; // +(G - F)
-  const simCashWalletCredit = simDeposit - simFee; // 
+  const simCashWalletCredit = simDeposit - simFee; //
 
   if (isLoading) {
     return (
       <div className="space-y-6 animate-pulse">
-        <div className="h-36 bg-white rounded-[12px] border border-[#E8CED5]" />
-        <div className="h-96 bg-white rounded-[12px] border border-[#E8CED5]" />
+        <div className="h-36 bg-surface rounded-[12px] border border-line" />
+        <div className="h-96 bg-surface rounded-[12px] border border-line" />
       </div>
     );
   }
@@ -164,13 +152,13 @@ export const WalletPage: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#118B93] bg-[#E6F9FA] px-3 py-1 rounded-full mb-2">
-            <WalletIcon className="w-3.5 h-3.5" /> Quản lý Ví & Đối soát 
+          <span className="inline-flex items-center gap-1.5 text-label font-bold uppercase tracking-wider text-primary-dark bg-surface-soft px-3 py-1 rounded-full mb-2">
+            <WalletIcon className="w-3.5 h-3.5" /> Quản lý Ví & Đối soát
           </span>
-          <h1 className="text-2xl font-extrabold text-[#1A0A0F]">
+          <h1 className=" font-extrabold text-ink text-page">
             Ví Hướng dẫn viên & Lịch sử quyết toán
           </h1>
-          <p className="text-sm text-[#525266] mt-0.5">
+          <p className="text-body text-muted mt-0.5">
             Theo dõi số dư khả dụng, công thức quyết toán minh bạch và gửi yêu cầu rút tiền về ngân hàng.
           </p>
         </div>
@@ -178,7 +166,7 @@ export const WalletPage: React.FC = () => {
           variant="primary"
           onClick={handleOpenWithdraw}
           disabled={wallet.availableBalance < 200000}
-          icon={<ArrowUpRight className="w-4 h-4" />}
+          icon={<ArrowUpRight className="w-5 h-5" aria-hidden="true" />}
         >
           Yêu cầu rút tiền (Tối thiểu 200.000 ₫)
         </Button>
@@ -186,67 +174,67 @@ export const WalletPage: React.FC = () => {
 
       {/* 3 Metric Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-[#1C1C28] text-white rounded-[12px] p-6 shadow-md relative overflow-hidden">
+        <div className="warm-panel bg-surface text-surface rounded-[12px] p-6 shadow-md relative overflow-hidden">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#F6E6EA]/75">
+            <span className="text-label font-semibold uppercase tracking-wider text-muted">
               Số dư khả dụng (Có thể rút)
             </span>
-            <div className="w-9 h-9 rounded-lg bg-[#1EC1CB]/20 flex items-center justify-center text-[#1EC1CB]">
+            <div className="w-9 h-9 rounded-lg bg-primary/20 flex items-center justify-center text-primary-dark">
               <WalletIcon className="w-5 h-5" />
             </div>
           </div>
-          <div className="text-3xl font-extrabold text-[#1EC1CB] tracking-tight">
+          <div className="text-3xl font-extrabold text-primary-dark tracking-tight">
             {formatMoney(wallet.availableBalance)}
           </div>
-          <p className="text-xs text-[#F6E6EA]/75 mt-2">
+          <p className="text-label text-muted mt-2">
             {wallet.availableBalance >= 200000
               ? 'Đủ điều kiện rút tiền về ngân hàng (≥ 200.000 ₫)'
               : `Cần thêm ${formatMoney(200000 - wallet.availableBalance)} để đạt mức rút tối thiểu 200.000 ₫`}
           </p>
         </div>
 
-        <div className="bg-white rounded-[12px] border border-[#E8CED5] p-6 shadow-xs">
+        <div className="bg-surface rounded-[12px] border border-line p-6 shadow-xs">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#525266]">
+            <span className="text-label font-bold uppercase tracking-wider text-muted">
               Đang chờ đối soát / Lệnh rút chờ duyệt
             </span>
-            <div className="w-9 h-9 rounded-lg bg-[#FFF5E5] flex items-center justify-center text-[#D9820B]">
-              <Clock className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-lg bg-warning-bg flex items-center justify-center text-warning">
+              <Clock className="w-5 h-5" aria-hidden="true" />
             </div>
           </div>
-          <div className="text-2xl font-extrabold text-[#1A0A0F]">
+          <div className="text-2xl font-extrabold text-ink">
             {formatMoney(wallet.pendingBalance)}
           </div>
-          <p className="text-xs text-[#525266] mt-2">
+          <p className="text-label text-muted mt-2">
             Đang có <strong>{pendingBookings.length}</strong> chuyến đi chờ tất toán &{' '}
             <strong>{myWithdrawals.filter((w) => w.status === 'PENDING').length}</strong> lệnh rút chờ Admin
           </p>
         </div>
 
-        <div className="bg-white rounded-[12px] border border-[#E8CED5] p-6 shadow-xs">
+        <div className="bg-surface rounded-[12px] border border-line p-6 shadow-xs">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#525266]">
+            <span className="text-label font-bold uppercase tracking-wider text-muted">
               Tổng tiền đã rút thành công
             </span>
-            <div className="w-9 h-9 rounded-lg bg-[#E6F7F0] flex items-center justify-center text-[#1B8A5A]">
-              <CheckCircle2 className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-lg bg-success-bg flex items-center justify-center text-success">
+              <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
             </div>
           </div>
-          <div className="text-2xl font-extrabold text-[#1B8A5A]">
+          <div className="text-2xl font-extrabold text-success">
             {formatMoney(wallet.totalWithdrawn)}
           </div>
-          <p className="text-xs text-[#525266] mt-2">
+          <p className="text-label text-muted mt-2">
             Tài khoản nhận: <strong>{bankName}</strong> ({bankAccountNumber})
           </p>
         </div>
       </div>
 
       {/* Transparent Formula Explanation Banner  */}
-      <div className="bg-[#FDF7F9] border border-[#E8CED5] rounded-[12px] p-5">
+      <div className="bg-surface-soft border border-line rounded-[12px] p-5">
         <div className="flex items-start gap-3">
-          <Info className="w-5 h-5 text-[#1A0A0F] shrink-0 mt-0.5" />
-          <div className="text-xs text-[#1C1C28] space-y-1.5 leading-relaxed">
-            <div className="font-bold text-sm text-[#1A0A0F]">
+          <Info className="w-5 h-5 text-ink shrink-0 mt-0.5" aria-hidden="true" />
+          <div className="text-label text-ink space-y-1.5 leading-relaxed">
+            <div className="font-bold text-caption text-ink">
               Quy tắc quyết toán Ví HDV minh bạch (Tỷ lệ phí sàn hiện hành: {Math.round(feeRate * 100)}%)
             </div>
             <p>
@@ -255,21 +243,21 @@ export const WalletPage: React.FC = () => {
               <strong>F = G × {Math.round(feeRate * 100)}%</strong>:
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
-              <div className="bg-white p-3 rounded-lg border border-[#E8CED5]">
-                <div className="font-bold text-[#146C43]">
-                  1. Khách trả 70% cuối qua cổng ONLINE 
+              <div className="bg-surface p-3 rounded-lg border border-line">
+                <div className="font-bold text-success">
+                  1. Khách trả 70% cuối qua cổng ONLINE
                 </div>
                 <div className="mt-1">
-                  Khách thanh toán 100% trực tuyến → Hệ thống khấu trừ phí sàn →{' '}
+                  Khách thanh toán 100% trực tuyến Hệ thống khấu trừ phí sàn{' '}
                   <strong>Cộng doanh thu vào ví HDV</strong>.
                 </div>
               </div>
-              <div className="bg-white p-3 rounded-lg border border-[#E8CED5]">
-                <div className="font-bold text-[#118B93]">
-                  2. Khách trả 70% cuối bằng TIỀN MẶT cho HDV 
+              <div className="bg-surface p-3 rounded-lg border border-line">
+                <div className="font-bold text-primary-dark">
+                  2. Khách trả 70% cuối bằng TIỀN MẶT cho HDV
                 </div>
                 <div className="mt-1">
-                  HDV đã cầm trực tiếp 70% tiền mặt → Sàn lấy cọc 30% (D) trừ phí sàn F →{' '}
+                  HDV đã cầm trực tiếp 70% tiền mặt Sàn lấy cọc 30% (D) trừ phí sàn F{' '}
                   <strong>Cộng phần dư vào ví HDV: </strong>. Tổng thực nhận vẫn đúng bằng{' '}
                   <strong>G - F</strong>!
                 </div>
@@ -280,14 +268,14 @@ export const WalletPage: React.FC = () => {
       </div>
 
       {/* Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-[#E8CED5] pb-3">
+      <div className="flex flex-wrap gap-2 border-b border-line pb-3">
         <button
           type="button"
           onClick={() => setActiveTab('ledger')}
-          className={`px-4 py-2 rounded-[10px] text-sm font-bold transition-all cursor-pointer ${
+          className={`px-4 py-2 rounded-[10px] text-caption font-bold transition-all cursor-pointer ${
             activeTab === 'ledger'
-              ? 'bg-[#1EC1CB] text-[#1C1C28] shadow-xs'
-              : 'bg-white text-[#525266] hover:bg-[#F6E6EA]/60 border border-[#E8CED5]'
+              ? 'bg-primary text-surface shadow-xs'
+              : 'bg-surface text-muted hover:bg-bg/60 border border-line'
           }`}
         >
           Sổ cái biến động số dư ({myTransactions.length})
@@ -295,10 +283,10 @@ export const WalletPage: React.FC = () => {
         <button
           type="button"
           onClick={() => setActiveTab('withdrawals')}
-          className={`px-4 py-2 rounded-[10px] text-sm font-bold transition-all cursor-pointer ${
+          className={`px-4 py-2 rounded-[10px] text-caption font-bold transition-all cursor-pointer ${
             activeTab === 'withdrawals'
-              ? 'bg-[#1EC1CB] text-[#1C1C28] shadow-xs'
-              : 'bg-white text-[#525266] hover:bg-[#F6E6EA]/60 border border-[#E8CED5]'
+              ? 'bg-primary text-surface shadow-xs'
+              : 'bg-surface text-muted hover:bg-bg/60 border border-line'
           }`}
         >
           Lịch sử yêu cầu rút tiền ({myWithdrawals.length})
@@ -306,24 +294,24 @@ export const WalletPage: React.FC = () => {
         <button
           type="button"
           onClick={() => setActiveTab('simulator')}
-          className={`px-4 py-2 rounded-[10px] text-sm font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+          className={`px-4 py-2 rounded-[10px] text-caption font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
             activeTab === 'simulator'
-              ? 'bg-[#1EC1CB] text-[#1C1C28] shadow-xs'
-              : 'bg-white text-[#525266] hover:bg-[#F6E6EA]/60 border border-[#E8CED5]'
+              ? 'bg-primary text-surface shadow-xs'
+              : 'bg-surface text-muted hover:bg-bg/60 border border-line'
           }`}
         >
-          <Calculator className="w-4 h-4" /> Bảng tính thử doanh thu HDV
+          <Calculator className="w-5 h-5" aria-hidden="true" /> Bảng tính thử doanh thu HDV
         </button>
       </div>
 
       {/* Tab 1: Ledger */}
       {activeTab === 'ledger' && (
-        <div className="bg-white rounded-[12px] border border-[#E8CED5] shadow-xs overflow-hidden">
+        <div className="bg-surface rounded-[12px] border border-line shadow-xs overflow-hidden">
           {myTransactions.length === 0 ? (
             <div className="p-12 text-center">
-              <WalletIcon className="w-10 h-10 text-[#6E7085] mx-auto mb-3" />
-              <h3 className="text-base font-bold text-[#1A0A0F]">Chưa có biến động số dư nào</h3>
-              <p className="text-sm text-[#525266] mt-1">
+              <WalletIcon className="w-10 h-10 text-muted mx-auto mb-3" />
+              <h3 className=" font-bold text-ink text-card">Chưa có biến động số dư nào</h3>
+              <p className="text-body text-muted mt-1">
                 Khi hoàn thành chuyến đi hoặc nhận tiền bồi thường hủy lịch, giao dịch sẽ hiển thị tại đây.
               </p>
             </div>
@@ -331,7 +319,7 @@ export const WalletPage: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-[#FDF7F9] border-b border-[#E8CED5] text-[11px] font-bold uppercase tracking-wider text-[#525266]">
+                  <tr className="bg-surface-soft border-b border-line text-label font-bold uppercase tracking-wider text-muted">
                     <th className="py-3.5 px-4">Mã GD / Thời gian</th>
                     <th className="py-3.5 px-4">Phân loại nghiệp vụ</th>
                     <th className="py-3.5 px-4">Nội dung & Công thức đối soát</th>
@@ -339,51 +327,51 @@ export const WalletPage: React.FC = () => {
                     <th className="py-3.5 px-4 text-right">Số dư sau GD</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E8CED5] text-sm">
+                <tbody className="divide-y divide-[var(--line)] text-caption">
                   {myTransactions.map((tx) => {
                     const badge = getTxBadge(tx.type);
                     const isPositive = tx.amount >= 0;
                     return (
-                      <tr key={tx.id} className="hover:bg-[#FDF7F9]/60 transition-colors">
+                      <tr key={tx.id} className="hover:bg-surface-soft/60 transition-colors">
                         <td className="py-4 px-4 align-top whitespace-nowrap">
-                          <div className="font-bold text-[#1C1C28]">{tx.id}</div>
-                          <div className="text-xs text-[#6E7085] mt-0.5">
+                          <div className="font-bold text-ink">{tx.id}</div>
+                          <div className="text-label text-muted mt-0.5">
                             {formatDateTimeVN(tx.createdAt)}
                           </div>
                           {tx.bookingId && (
-                            <span className="inline-block mt-1 text-[11px] font-semibold px-2 py-0.5 rounded bg-[#F4F5F8] text-[#1C1C28]">
+                            <span className="inline-block mt-1 text-label font-semibold px-2 py-0.5 rounded bg-surface-soft text-ink">
                               Đơn: {tx.bookingId}
                             </span>
                           )}
                         </td>
                         <td className="py-4 px-4 align-top">
                           <span
-                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold border ${badge.cls}`}
+                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-label font-semibold border ${badge.cls}`}
                           >
                             {isPositive ? (
-                              <ArrowDownLeft className="w-3.5 h-3.5" />
+                              <ArrowDownLeft className="w-5 h-5" aria-hidden="true" />
                             ) : (
-                              <ArrowUpRight className="w-3.5 h-3.5" />
+                              <ArrowUpRight className="w-5 h-5" aria-hidden="true" />
                             )}
                             {badge.label}
                           </span>
                         </td>
                         <td className="py-4 px-4 align-top">
-                          <div className="font-medium text-[#1C1C28]">{tx.description}</div>
+                          <div className="font-medium text-ink">{tx.description}</div>
                           {tx.formulaNote && (
-                            <div className="text-xs text-[#525266] bg-[#F6E6EA]/50 border border-[#E8CED5] rounded-lg px-2.5 py-1.5 mt-1.5 font-mono">
+                            <div className="text-label text-muted bg-bg/50 border border-line rounded-lg px-2.5 py-1.5 mt-1.5 font-mono">
                               Công thức: {tx.formulaNote}
                             </div>
                           )}
                         </td>
                         <td
                           className={`py-4 px-4 align-top text-right font-extrabold whitespace-nowrap ${
-                            isPositive ? 'text-[#146C43]' : 'text-[#C93B3B]'
+                            isPositive ? 'text-success' : 'text-danger'
                           }`}
                         >
                           {isPositive ? `+${formatMoney(tx.amount)}` : formatMoney(tx.amount)}
                         </td>
-                        <td className="py-4 px-4 align-top text-right font-bold text-[#1C1C28] whitespace-nowrap">
+                        <td className="py-4 px-4 align-top text-right font-bold text-ink whitespace-nowrap">
                           {formatMoney(tx.balanceAfter)}
                         </td>
                       </tr>
@@ -398,12 +386,12 @@ export const WalletPage: React.FC = () => {
 
       {/* Tab 2: Withdrawals */}
       {activeTab === 'withdrawals' && (
-        <div className="bg-white rounded-[12px] border border-[#E8CED5] shadow-xs overflow-hidden">
+        <div className="bg-surface rounded-[12px] border border-line shadow-xs overflow-hidden">
           {myWithdrawals.length === 0 ? (
             <div className="p-12 text-center">
-              <Building2 className="w-10 h-10 text-[#6E7085] mx-auto mb-3" />
-              <h3 className="text-base font-bold text-[#1A0A0F]">Chưa có yêu cầu rút tiền nào</h3>
-              <p className="text-sm text-[#525266] mt-1 mb-4">
+              <Building2 className="w-10 h-10 text-muted mx-auto mb-3" aria-hidden="true" />
+              <h3 className=" font-bold text-ink text-card">Chưa có yêu cầu rút tiền nào</h3>
+              <p className="text-body text-muted mt-1 mb-4">
                 Bạn có thể gửi yêu cầu rút tiền về tài khoản ngân hàng khi số dư khả dụng đạt từ 200.000 ₫.
               </p>
               <Button
@@ -418,7 +406,7 @@ export const WalletPage: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-[#FDF7F9] border-b border-[#E8CED5] text-[11px] font-bold uppercase tracking-wider text-[#525266]">
+                  <tr className="bg-surface-soft border-b border-line text-label font-bold uppercase tracking-wider text-muted">
                     <th className="py-3.5 px-4">Mã lệnh / Ngày tạo</th>
                     <th className="py-3.5 px-4">Ngân hàng thụ hưởng</th>
                     <th className="py-3.5 px-4 text-right">Số tiền rút</th>
@@ -426,50 +414,50 @@ export const WalletPage: React.FC = () => {
                     <th className="py-3.5 px-4">Mã tham chiếu / Ghi chú Admin</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E8CED5] text-sm">
+                <tbody className="divide-y divide-[var(--line)] text-caption">
                   {myWithdrawals.map((wd) => (
-                    <tr key={wd.id} className="hover:bg-[#FDF7F9]/60 transition-colors">
+                    <tr key={wd.id} className="hover:bg-surface-soft/60 transition-colors">
                       <td className="py-4 px-4 align-top">
-                        <div className="font-bold text-[#1C1C28]">{wd.id}</div>
-                        <div className="text-xs text-[#6E7085] mt-0.5">
+                        <div className="font-bold text-ink">{wd.id}</div>
+                        <div className="text-label text-muted mt-0.5">
                           {formatDateTimeVN(wd.createdAt)}
                         </div>
                       </td>
                       <td className="py-4 px-4 align-top">
-                        <div className="font-bold text-[#1A0A0F]">{wd.bankName}</div>
-                        <div className="text-xs text-[#525266]">
+                        <div className="font-bold text-ink">{wd.bankName}</div>
+                        <div className="text-label text-muted">
                           STK: <strong>{wd.bankAccountNumber}</strong> • {wd.bankAccountHolder}
                         </div>
                       </td>
-                      <td className="py-4 px-4 align-top text-right font-extrabold text-[#1A0A0F]">
+                      <td className="py-4 px-4 align-top text-right font-extrabold text-ink">
                         {formatMoney(wd.amount)}
                       </td>
                       <td className="py-4 px-4 align-top">
                         {wd.status === 'PENDING' && (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-[#FFF5E5] text-[#9A5B06] border border-[#F8D39A]">
-                            <Clock className="w-3.5 h-3.5" /> Chờ Admin duyệt
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-label font-bold bg-warning-bg text-warning border border-warning-line">
+                            <Clock className="w-5 h-5" aria-hidden="true" /> Chờ Admin duyệt
                           </span>
                         )}
                         {wd.status === 'APPROVED' && (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-[#E6F7F0] text-[#146C43] border border-[#B2E5D0]">
-                            <CheckCircle2 className="w-3.5 h-3.5" /> Đã chuyển khoản
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-label font-bold bg-success-bg text-success border border-success-line">
+                            <CheckCircle2 className="w-5 h-5" aria-hidden="true" /> Đã chuyển khoản
                           </span>
                         )}
                         {wd.status === 'REJECTED' && (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-[#FDECEC] text-[#A62626] border border-[#F5B5B5]">
-                            <XCircle className="w-3.5 h-3.5" /> Từ chối (Đã hoàn ví)
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-label font-bold bg-danger-bg text-danger border border-danger-line">
+                            <XCircle className="w-5 h-5" aria-hidden="true" /> Từ chối (Đã hoàn ví)
                           </span>
                         )}
                       </td>
-                      <td className="py-4 px-4 align-top text-xs text-[#525266]">
+                      <td className="py-4 px-4 align-top text-label text-muted">
                         {wd.transactionRef && (
-                          <div className="font-mono font-bold text-[#146C43] mb-1">
+                          <div className="font-mono font-bold text-success mb-1">
                             UNC: {wd.transactionRef}
                           </div>
                         )}
                         <div>{wd.adminNote || 'Đang trong hàng đợi đối soát ngân hàng'}</div>
                         {wd.processedAt && (
-                          <div className="text-[11px] text-[#6E7085] mt-0.5">
+                          <div className="text-label text-muted mt-0.5">
                             Xử lý lúc: {formatDateTimeVN(wd.processedAt)}
                           </div>
                         )}
@@ -485,18 +473,18 @@ export const WalletPage: React.FC = () => {
 
       {/* Tab 3: Simulator */}
       {activeTab === 'simulator' && (
-        <div className="bg-white rounded-[12px] border border-[#E8CED5] p-6 shadow-xs space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E8CED5] pb-4">
+        <div className="bg-surface rounded-[12px] border border-line p-6 shadow-xs space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-line pb-4">
             <div>
-              <h3 className="text-lg font-extrabold text-[#1A0A0F]">
-                Mô phỏng đối soát doanh thu chuyến đi 
+              <h3 className=" font-extrabold text-ink text-card">
+                Mô phỏng đối soát doanh thu chuyến đi
               </h3>
-              <p className="text-xs text-[#525266]">
+              <p className="text-label text-muted">
                 Nhập tổng giá trị đơn đặt lịch để so sánh dòng tiền giữa Thanh toán Online và Tiền mặt.
               </p>
             </div>
             <div className="w-full sm:w-64">
-              <label className="block text-xs font-bold text-[#1C1C28] mb-1">
+              <label className="block text-label font-bold text-ink mb-1">
                 Tổng giá trị đơn G (VNĐ)
               </label>
               <input
@@ -505,71 +493,71 @@ export const WalletPage: React.FC = () => {
                 step={50000}
                 value={simTotalAmount}
                 onChange={(e) => setSimTotalAmount(Math.max(0, Number(e.target.value)))}
-                className="w-full px-3.5 py-2 rounded-[10px] border border-[#D4C0C6] text-sm font-bold text-[#1C1C28] focus:outline-none focus:ring-2 focus:ring-[#1EC1CB]"
+                className="w-full px-3.5 py-2 rounded-[10px] border border-line text-caption font-bold text-ink focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {/* Case A: Online */}
-            <div className="rounded-[12px] border-2 border-[#1B8A5A]/30 bg-[#E6F7F0]/30 p-5 space-y-3">
+            <div className="rounded-[12px] border-2 border-success/30 bg-success-bg/30 p-5 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded bg-[#E6F7F0] text-[#146C43]">
-                  Phương án A: Khách trả 70% cuối ONLINE 
+                <span className="text-label font-extrabold uppercase tracking-wider px-2.5 py-1 rounded bg-success-bg text-success">
+                  Phương án A: Khách trả 70% cuối ONLINE
                 </span>
               </div>
-              <div className="space-y-2 text-sm">
+              <div className="space-y-2 text-caption">
                 <div className="flex justify-between">
-                  <span className="text-[#525266]">1. Khách đặt cọc 30%:</span>
-                  <span className="font-bold text-[#1C1C28]">{formatMoney(simDeposit)}</span>
+                  <span className="text-muted">1. Khách đặt cọc 30%:</span>
+                  <span className="font-bold text-ink">{formatMoney(simDeposit)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#525266]">2. Khách trả nốt 70% Online cho Sàn:</span>
-                  <span className="font-bold text-[#1C1C28]">{formatMoney(simBalance70)}</span>
+                  <span className="text-muted">2. Khách trả nốt 70% Online cho Sàn:</span>
+                  <span className="font-bold text-ink">{formatMoney(simBalance70)}</span>
                 </div>
-                <div className="flex justify-between text-[#C93B3B]">
+                <div className="flex justify-between text-danger">
                   <span>3. Khấu trừ phí nền tảng F ({Math.round(feeRate * 100)}% × G):</span>
                   <span className="font-bold">-{formatMoney(simFee)}</span>
                 </div>
-                <div className="pt-2 border-t border-[#B2E5D0] flex justify-between items-center">
-                  <span className="font-bold text-[#146C43]">Cộng vào Ví HDV:</span>
-                  <span className="text-lg font-extrabold text-[#146C43]">
+                <div className="pt-2 border-t border-success-line flex justify-between items-center">
+                  <span className="font-bold text-success">Cộng vào Ví HDV:</span>
+                  <span className="text-lg font-extrabold text-success">
                     +{formatMoney(simOnlineWalletCredit)}
                   </span>
                 </div>
-                <div className="text-xs text-[#525266] pt-1">
+                <div className="text-label text-muted pt-1">
                   Tổng thực nhận của HDV: <strong>{formatMoney(simOnlineWalletCredit)}</strong> (100% nằm trong Ví)
                 </div>
               </div>
             </div>
 
             {/* Case B: Cash */}
-            <div className="rounded-[12px] border-2 border-[#1EC1CB]/50 bg-[#E6F9FA]/30 p-5 space-y-3">
+            <div className="rounded-[12px] border-2 border-primary/50 bg-surface-soft/30 p-5 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded bg-[#E6F9FA] text-[#118B93]">
-                  Phương án B: Khách trả 70% cuối TIỀN MẶT 
+                <span className="text-label font-extrabold uppercase tracking-wider px-2.5 py-1 rounded bg-surface-soft text-primary-dark">
+                  Phương án B: Khách trả 70% cuối TIỀN MẶT
                 </span>
               </div>
-              <div className="space-y-2 text-sm">
+              <div className="space-y-2 text-caption">
                 <div className="flex justify-between">
-                  <span className="text-[#525266]">1. Khách đặt cọc 30%:</span>
-                  <span className="font-bold text-[#1C1C28]">{formatMoney(simDeposit)}</span>
+                  <span className="text-muted">1. Khách đặt cọc 30%:</span>
+                  <span className="font-bold text-ink">{formatMoney(simDeposit)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#525266]">2. HDV thu trực tiếp 70% Tiền mặt:</span>
-                  <span className="font-bold text-[#118B93]">+{formatMoney(simBalance70)} (Tiền mặt)</span>
+                  <span className="text-muted">2. HDV thu trực tiếp 70% Tiền mặt:</span>
+                  <span className="font-bold text-primary-dark">+{formatMoney(simBalance70)} (Tiền mặt)</span>
                 </div>
-                <div className="flex justify-between text-[#C93B3B]">
+                <div className="flex justify-between text-danger">
                   <span>3. Sàn khấu trừ phí F ({Math.round(feeRate * 100)}% × G) từ cọc D:</span>
                   <span className="font-bold">-{formatMoney(simFee)}</span>
                 </div>
-                <div className="pt-2 border-t border-[#1EC1CB]/40 flex justify-between items-center">
-                  <span className="font-bold text-[#118B93]">Cộng phần dư vào Ví HDV :</span>
-                  <span className="text-lg font-extrabold text-[#118B93]">
+                <div className="pt-2 border-t border-primary/40 flex justify-between items-center">
+                  <span className="font-bold text-primary-dark">Cộng phần dư vào Ví HDV :</span>
+                  <span className="text-lg font-extrabold text-primary-dark">
                     +{formatMoney(simCashWalletCredit)}
                   </span>
                 </div>
-                <div className="text-xs text-[#525266] pt-1">
+                <div className="text-label text-muted pt-1">
                   Tổng thực nhận của HDV: {formatMoney(simBalance70)} (tiền mặt) +{' '}
                   {formatMoney(simCashWalletCredit)} (ví) ={' '}
                   <strong>{formatMoney(simBalance70 + simCashWalletCredit)}</strong>
@@ -587,17 +575,17 @@ export const WalletPage: React.FC = () => {
         title="Tạo yêu cầu rút tiền về ngân hàng "
       >
         <form onSubmit={handleConfirmWithdraw} className="space-y-4">
-          <div className="bg-[#F6E6EA]/70 border border-[#E8CED5] rounded-[10px] p-3.5 flex items-center justify-between">
+          <div className="bg-bg/70 border border-line rounded-[10px] p-3.5 flex items-center justify-between">
             <div>
-              <div className="text-xs text-[#525266]">Số dư khả dụng hiện tại</div>
-              <div className="text-lg font-extrabold text-[#1A0A0F]">
+              <div className="text-label text-muted">Số dư khả dụng hiện tại</div>
+              <div className="text-lg font-extrabold text-ink">
                 {formatMoney(wallet.availableBalance)}
               </div>
             </div>
             <button
               type="button"
               onClick={() => setAmountInput(String(wallet.availableBalance))}
-              className="px-3 py-1.5 rounded-lg bg-[#1EC1CB] text-[#1C1C28] text-xs font-bold hover:bg-[#17A6AF] cursor-pointer"
+              className="px-3 py-1.5 rounded-lg bg-primary text-surface text-label font-bold hover:bg-primary-dark cursor-pointer"
             >
               Rút tối đa
             </button>
@@ -641,14 +629,14 @@ export const WalletPage: React.FC = () => {
           </div>
 
           {withdrawError && (
-            <div className="p-3 rounded-[10px] bg-[#FDECEC] border border-[#F5B5B5] text-xs font-semibold text-[#A62626] flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0" />
+            <div className="p-3 rounded-[10px] bg-danger-bg border border-danger-line text-label font-semibold text-danger flex items-center gap-2">
+              <AlertCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
               <span>{withdrawError}</span>
             </div>
           )}
 
-          <div className="bg-[#FFF5E5] border border-[#F8D39A] rounded-[10px] p-3 text-xs text-[#9A5B06] flex items-start gap-2">
-            <HelpCircle className="w-4 h-4 shrink-0 mt-0.5" />
+          <div className="bg-warning-bg border border-warning-line rounded-[10px] p-3 text-label text-warning flex items-start gap-2">
+            <HelpCircle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
             <span>
               Sau khi gửi yêu cầu, số tiền sẽ tạm khóa khỏi Số dư khả dụng để chờ Admin đối soát và chuyển khoản . Nếu lệnh bị từ chối, tiền sẽ được hoàn lại 100% vào ví của bạn.
             </span>

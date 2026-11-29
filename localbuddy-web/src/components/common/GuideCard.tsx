@@ -1,5 +1,6 @@
+import { Check, Star, Timer } from 'lucide-react';
 // components/common/GuideCard.tsx
-// Thẻ Guide & Slot chuẩn thiết kế tokens: #EB5B38, #272A2D, #E6E4DC, #347CCB
+// Thẻ Guide & Slot chuẩn thiết kế tokens: var(--primary), var(--ink), var(--line), var(--primary)
 
 import React, { useState, useEffect } from 'react';
 import { clsx } from 'clsx';
@@ -39,7 +40,7 @@ export const GuideCard: React.FC<GuideCardProps> = ({
   return (
     <article
       onClick={onClick}
-      className="group bg-white border border-[#EAD7C2] hover:border-[#D12B79] rounded-[22px] overflow-hidden shadow-xs hover:shadow-lg transition-all cursor-pointer flex flex-col justify-between"
+      className="group bg-surface border border-line hover:border-primary rounded-[22px] overflow-hidden shadow-xs hover:shadow-lg transition-all cursor-pointer flex flex-col justify-between"
     >
       {/* Cover Media */}
       <div className="relative h-60 w-full bg-[var(--lb-surface-2)] overflow-hidden">
@@ -53,23 +54,23 @@ export const GuideCard: React.FC<GuideCardProps> = ({
         ) : (
           <div className="w-full h-full bg-[var(--lb-surface-2)]" />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-overlay/85 via-overlay/30 to-transparent" />
 
         {isVerified && (
-          <span className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#1C1917] border border-[#EAD7C2] shadow-xs">
-            ✓ Đã xác thực KYC
+          <span className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full text-label font-bold bg-surface/95 text-ink border border-line shadow-xs">
+            <Check size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Đã xác thực KYC
           </span>
         )}
 
-        <div className="absolute top-3.5 right-3.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/95 text-[#1C1917] border border-[#EAD7C2] text-[12px] font-bold shadow-xs">
-          <span className="text-amber-500">★</span>
-          <span className="tabular-nums">{avgRating > 0 ? avgRating.toFixed(1) : '5.0'}</span>
-          <span className="text-[#6E6259] font-normal">({totalReviews})</span>
-        </div>
+        {totalReviews > 0 && avgRating > 0 && <div className="absolute top-3.5 right-3.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface/95 text-ink border border-line text-label font-bold shadow-xs">
+          <span className="text-accent-label"><Star size={20} aria-hidden="true" className="inline-block align-middle shrink-0 text-accent-label" fill="currentColor" /></span>
+          <span className="tabular-nums">{avgRating.toFixed(1)}</span>
+          <span className="text-muted font-normal">({totalReviews})</span>
+        </div>}
 
         {/* Avatar + Name on cover */}
         <div className="absolute bottom-3.5 left-4 right-4 flex items-center gap-3">
-          <div className="w-11 h-11 rounded-full border-2 border-white bg-stone-100 overflow-hidden shrink-0 shadow-md">
+          <div className="w-11 h-11 rounded-full border-2 border-surface bg-surface-soft overflow-hidden shrink-0 shadow-md">
             {avatarUrl ? (
               <img
                 src={avatarUrl}
@@ -78,16 +79,16 @@ export const GuideCard: React.FC<GuideCardProps> = ({
                 className="w-full h-full object-cover"
               />
             ) : (
-              <div className="w-full h-full flex items-center justify-center font-bold text-[#1C1917]">
+              <div className="w-full h-full flex items-center justify-center font-bold text-ink">
                 {name.charAt(0)}
               </div>
             )}
           </div>
-          <div className="min-w-0 text-white">
-            <h3 className="text-[16px] font-bold text-white truncate leading-tight drop-shadow-sm">
+          <div className="min-w-0 text-surface">
+            <h3 className="font-bold text-surface truncate leading-tight drop-shadow-sm text-name">
               {name}
             </h3>
-            <p className="text-[12px] text-stone-200 truncate">
+            <p className="text-label text-line truncate">
               {areas[0] || 'Đà Nẵng'} • {languages.slice(0, 2).join(', ')}
             </p>
           </div>
@@ -96,11 +97,11 @@ export const GuideCard: React.FC<GuideCardProps> = ({
 
       {/* Card footer */}
       <div className="px-4 py-3 bg-[var(--lb-surface)] flex items-center justify-between gap-2 border-t border-[var(--lb-border)]">
-        <span className="text-[15px] font-bold text-[var(--lb-text)] tabular-nums">
+        <span className="text-body-sm font-bold text-[var(--lb-text)] tabular-nums">
           {formatHourlyRate(hourlyRate)}
         </span>
-        <span className="px-3 py-1.5 rounded-[12px] bg-[var(--lb-surface-2)] border border-[var(--lb-border)] text-[var(--lb-text)] text-[12px] font-semibold group-hover:bg-[var(--lb-accent)] group-hover:text-[var(--lb-on-accent)] transition-colors">
-          Đặt lịch →
+        <span className="px-3 py-1.5 rounded-[12px] bg-[var(--lb-surface-2)] border border-[var(--lb-border)] text-[var(--lb-text)] text-label font-semibold group-hover:bg-[var(--lb-accent)] group-hover:text-[var(--lb-on-accent)] transition-colors">
+          Đặt lịch
         </span>
       </div>
     </article>
@@ -133,7 +134,7 @@ export const TimeSlot: React.FC<TimeSlotProps> = ({
       disabled={!isAvailable}
       onClick={isAvailable ? onClick : undefined}
       className={clsx(
-        'px-3.5 py-2.5 rounded-[12px] border text-[13px] font-semibold transition-all flex flex-col items-center justify-center min-h-[50px] cursor-pointer disabled:cursor-not-allowed',
+        'px-3.5 py-2.5 rounded-[12px] border text-caption font-semibold transition-all flex flex-col items-center justify-center min-h-[50px] cursor-pointer disabled:cursor-not-allowed',
         isSelected && 'bg-[var(--lb-accent)] text-[var(--lb-on-accent)] border-[var(--lb-accent)]',
         !isSelected &&
           isAvailable &&
@@ -146,13 +147,13 @@ export const TimeSlot: React.FC<TimeSlotProps> = ({
         {startTime} – {endTime}
       </span>
       {status === 'HOLD' && (
-        <span className="text-[10px] mt-0.5">
+        <span className="text-label mt-0.5">
           {holdSecondsLeft ? `${Math.ceil(holdSecondsLeft / 60)}p` : 'Giữ 15p'}
         </span>
       )}
-      {status === 'BUSY' && <span className="text-[10px] mt-0.5 no-underline">Đã kín</span>}
+      {status === 'BUSY' && <span className="text-label mt-0.5 no-underline">Đã kín</span>}
       {status === 'AVAILABLE' && (
-        <span className={clsx('text-[10px] mt-0.5', isSelected ? 'text-[var(--lb-on-accent)]' : 'text-[var(--lb-muted)]')}>
+        <span className={clsx('text-label mt-0.5', isSelected ? 'text-[var(--lb-on-accent)]' : 'text-[var(--lb-muted)]')}>
           {isSelected ? 'Đã chọn' : 'Trống'}
         </span>
       )}
@@ -192,8 +193,8 @@ export const Countdown: React.FC<{
   const secs = timeLeft % 60;
 
   return (
-    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[13px] font-semibold bg-[var(--lb-surface-2)] text-[var(--lb-text)] border border-[var(--lb-border)]">
-      <span>⏱</span>
+    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-caption font-semibold bg-[var(--lb-surface-2)] text-[var(--lb-text)] border border-[var(--lb-border)]">
+      <span><Timer size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /></span>
       {label && <span>{label}:</span>}
       <span className="font-mono tabular-nums">
         {hrs > 0 && `${String(hrs).padStart(2, '0')}:`}
@@ -210,15 +211,15 @@ export const EmptyState: React.FC<{
   onAction?: () => void;
 }> = ({ title, description, actionText, onAction }) => (
   <div className="flex flex-col items-center justify-center py-12 px-6 text-center border border-[var(--lb-border)] rounded-[20px] bg-[var(--lb-surface)]">
-    <h3 className="text-[16px] font-bold text-[var(--lb-text)]">{title}</h3>
+    <h3 className=" font-bold text-[var(--lb-text)] text-card">{title}</h3>
     {description && (
-      <p className="text-[13px] text-[var(--lb-muted)] mt-1 max-w-sm">{description}</p>
+      <p className="text-body text-[var(--lb-muted)] mt-1 max-w-sm">{description}</p>
     )}
     {actionText && onAction && (
       <button
         type="button"
         onClick={onAction}
-        className="mt-4 px-5 py-2 bg-[var(--lb-accent)] text-[var(--lb-on-accent)] rounded-[12px] text-[13px] font-bold hover:bg-[var(--lb-accent-hover)] cursor-pointer"
+        className="mt-4 px-5 py-2 bg-[var(--lb-accent)] text-[var(--lb-on-accent)] rounded-[12px] text-caption font-bold hover:bg-[var(--lb-accent-hover)] cursor-pointer"
       >
         {actionText}
       </button>
@@ -250,12 +251,12 @@ export const ErrorState: React.FC<{ message: string; onRetry?: () => void }> = (
   onRetry,
 }) => (
   <div className="flex flex-col items-center justify-center py-10 px-6 text-center border border-[var(--lb-border)] rounded-[20px] bg-[var(--lb-surface)]">
-    <p className="text-[14px] text-[var(--lb-text)] mb-4">{message}</p>
+    <p className="text-body text-[var(--lb-text)] mb-4">{message}</p>
     {onRetry && (
       <button
         type="button"
         onClick={onRetry}
-        className="px-5 py-2 bg-[var(--lb-accent)] text-[var(--lb-on-accent)] rounded-[12px] text-[13px] font-bold cursor-pointer"
+        className="px-5 py-2 bg-[var(--lb-accent)] text-[var(--lb-on-accent)] rounded-[12px] text-caption font-bold cursor-pointer"
       >
         Thử lại
       </button>

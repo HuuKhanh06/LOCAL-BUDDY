@@ -1,10 +1,12 @@
+import { RatingStars } from '../../components/common/RatingStars';
+import { Phone, Mail, LockKeyhole, Hourglass, Timer, CreditCard, Banknote, Calendar, Clock, Users, MapPin, FileText, Scale, TriangleAlert, Check, Upload, Star } from 'lucide-react';
 // pages/tourist/BookingDetailPage.tsx
 // Màn hình chi tiết đơn đặt lịch của Du khách theo Mục [9] THAM KHẢO UI:
 // - Timeline dọc truy vết tiến trình (BOOKING_LOG)
 // - Đồng hồ đếm ngược theo từng trạng thái (24h chờ duyệt, 15p giữ chỗ, 24h xác nhận/khiếu nại)
 // - MỘT hành động chính nổi bật cho mỗi trạng thái
 // - Hiển thị liên hệ trực tiếp SĐT/Email sau khi cọc 30% thành công (không chat nội bộ)
-// - Chuẩn tokens thương hiệu: --lb-bg (#272A2D), --lb-accent (#EB5B38), --lb-sand (#E6E4DC), --lb-blue (#347CCB)
+// - Chuẩn tokens thương hiệu: --lb-bg (var(--ink)), --lb-accent (var(--primary)), --lb-sand (var(--line)), --lb-blue (var(--primary))
 
 import React, { useState } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
@@ -105,7 +107,7 @@ export const BookingDetailPage: React.FC = () => {
   const [disputeDescription, setDisputeDescription] = useState<string>('');
   const [disputeEvidenceUrl, setDisputeEvidenceUrl] = useState<string>('');
 
-  // Review modal state (chỉ Du khách đánh giá Thổ địa, không đánh giá hai chiều)
+  // Review modal state (chỉ Du khách đánh giá Hướng dẫn viên, không đánh giá hai chiều)
   const [reviewStars, setReviewStars] = useState<number>(5);
   const [reviewComment, setReviewComment] = useState<string>('');
 
@@ -229,45 +231,45 @@ export const BookingDetailPage: React.FC = () => {
       {/* Nút điều hướng & Thẻ liên hệ trực tiếp SĐT/Email (Thay thế chat) */}
       <div className="flex items-center justify-between flex-wrap gap-3">
         <Button variant="ghost" size="sm" onClick={() => navigate('/don-cua-toi')}>
-          ← Quay lại danh sách đơn của tôi
+          Quay lại danh sách đơn của tôi
         </Button>
         <div>
           {isDepositPaid ? (
-            <div className="flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-[12px] font-semibold text-emerald-900 shadow-xs">
-              <span>📞 SĐT Thổ địa: <strong>{guideItem?.user.phone || '0905111222'}</strong></span>
+            <div className="flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-success-bg border border-success-line text-label font-semibold text-success shadow-xs">
+              <span><Phone size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> SĐT Hướng dẫn viên: <strong>{guideItem?.user.phone || '0905111222'}</strong></span>
               <span>•</span>
-              <span>✉️ {guideItem?.user.email || 'duongdanghuan.guide@gmail.com'}</span>
+              <span><Mail size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> {guideItem?.user.email || 'duongdanghuan.guide@gmail.com'}</span>
             </div>
           ) : (
-            <span className="text-[12px] text-[#78716C] bg-[#F3F1EC] px-3.5 py-1.5 rounded-full border border-[#E7E5E4]">
-              🔒 SĐT & Email Thổ địa sẽ hiển thị ngay sau khi cọc 30%
+            <span className="text-label text-muted bg-surface-soft px-3.5 py-1.5 rounded-full border border-line">
+              <LockKeyhole size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> SĐT & Email Hướng dẫn viên sẽ hiển thị ngay sau khi cọc 30%
             </span>
           )}
         </div>
       </div>
 
       {/* 1. KHỐI HEADER ĐƠN & TRẠNG THÁI SONG SONG */}
-      <div className="bg-white border border-[#E7E5E4] rounded-[22px] p-6 sm:p-8 shadow-xs space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E7E5E4] pb-5">
+      <div className="bg-surface border border-line rounded-[22px] p-6 sm:p-8 shadow-xs space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-line pb-5">
           <div className="flex items-center gap-4">
             {guideItem?.profile.avatarUrl && (
               <img
                 src={guideItem.profile.avatarUrl}
                 alt={guideItem.user.fullName}
-                className="w-16 h-16 rounded-full object-cover border-2 border-[#E7E5E4] shadow-xs shrink-0"
+                className="w-16 h-16 rounded-full object-cover border-2 border-line shadow-xs shrink-0"
               />
             )}
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="px-2.5 py-0.5 rounded bg-[#FEEDDC] text-[#1C1917] border border-[#F1DEC9] text-[12px] font-bold tracking-wider">
+                <span className="px-2.5 py-0.5 rounded bg-bg text-ink border border-line text-label font-bold tracking-wider">
                   {booking.id}
                 </span>
-                <span className="text-[12px] text-[#78716C]">
+                <span className="text-label text-muted">
                   Tạo lúc: {formatDateTime(booking.createdAt)}
                 </span>
               </div>
-              <h1 className="text-[20px] sm:text-[24px] font-black text-[#1C1917] mt-1">
-                Chuyến đi cùng Thổ địa {guideItem?.user.fullName || 'Dương Đăng Huân'}
+              <h1 className="  font-extrabold text-ink mt-1 text-page">
+                Chuyến đi cùng Hướng dẫn viên {guideItem?.user.fullName || 'Dương Đăng Huân'}
               </h1>
             </div>
           </div>
@@ -280,13 +282,13 @@ export const BookingDetailPage: React.FC = () => {
 
         {/* 2. ĐẾM NGƯỢC THEO TRẠNG THÁI THEO MỤC [9] */}
         {booking.bookingStatus === 'PENDING' && (
-          <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="p-4 rounded-2xl bg-warning-bg border border-warning-line flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-0.5">
-              <strong className="text-[14px] text-amber-900 block">
-                ⏳ Đang chờ Thổ địa phản hồi trong 24 giờ 
+              <strong className="text-caption text-warning block">
+                <Hourglass size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Đang chờ Hướng dẫn viên phản hồi trong 24 giờ
               </strong>
-              <span className="text-[13px] text-amber-800">
-                Khung giờ trên lịch vẫn mở  cho đến khi Thổ địa chấp nhận.
+              <span className="text-caption text-warning">
+                Khung giờ trên lịch vẫn mở  cho đến khi Hướng dẫn viên chấp nhận.
               </span>
             </div>
             <div className="flex items-center gap-2 shrink-0">
@@ -301,22 +303,22 @@ export const BookingDetailPage: React.FC = () => {
                   expirePendingBooking(booking.id);
                   showToast('Đã giả lập quá hạn 24h HDV không phản hồi -> Đơn tự động hủy!', 'warning');
                 }}
-                className="px-2.5 py-1.5 rounded-xl bg-[#D12B79] hover:bg-[#B51E63] text-white text-[11px] font-bold cursor-pointer transition-colors shadow-xs"
+                className="px-2.5 py-1.5 rounded-xl bg-primary hover:bg-primary-dark text-surface text-label font-bold cursor-pointer transition-colors shadow-xs"
               >
-                ⚡ Tua hết 24h
+                 Tua hết 24h
               </button>
             </div>
           </div>
         )}
 
         {booking.bookingStatus === 'WAITING_PAYMENT' && (
-          <div className="p-4 rounded-2xl bg-orange-50 border-2 border-[#EB5B38] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+          <div className="p-4 rounded-2xl bg-warning-bg border-2 border-primary flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
             <div className="space-y-0.5">
-              <strong className="text-[14px] text-[#EB5B38] block">
-                ⏱ Khung giờ đang được giữ chỗ nguyên tử  trong 15 phút!
+              <strong className="text-caption text-primary-dark block">
+                <Timer size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Khung giờ đang được giữ chỗ nguyên tử  trong 15 phút!
               </strong>
-              <span className="text-[13px] text-[#1C1917]">
-                Thổ địa đã chấp nhận. Vui lòng thanh toán cọc 30% ({formatMoney(booking.depositAmount)}) trước khi hết hạn.
+              <span className="text-caption text-ink">
+                Hướng dẫn viên đã chấp nhận. Vui lòng thanh toán cọc 30% ({formatMoney(booking.depositAmount)}) trước khi hết hạn.
               </span>
             </div>
             <div className="flex items-center gap-2 shrink-0 flex-wrap">
@@ -329,9 +331,9 @@ export const BookingDetailPage: React.FC = () => {
                 size="sm"
                 variant="primary"
                 onClick={() => navigate(`/don/${booking.id}/dat-coc`)}
-                className="bg-[#EB5B38] hover:bg-[#d64f2e] text-white font-bold"
+                className="bg-primary hover:bg-primary-dark text-surface font-bold"
               >
-                💳 Đặt cọc 30% ngay
+                <CreditCard size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Đặt cọc 30% ngay
               </Button>
             </div>
           </div>
@@ -339,16 +341,16 @@ export const BookingDetailPage: React.FC = () => {
 
         {/* Cửa sổ 24 giờ sau khi HDV bấm Yêu cầu hoàn thành */}
         {booking.bookingStatus === 'CONFIRMED' && booking.guideRequestedCompletion && (
-          <div className="p-5 rounded-2xl bg-sky-50 border-2 border-sky-300 space-y-3">
+          <div className="p-5 rounded-2xl bg-surface-soft border-2 border-line space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <span className="text-[11px] font-extrabold uppercase tracking-wider bg-[#FEEDDC] text-[#D12B79] border border-[#F1DEC9] px-2.5 py-0.5 rounded">
-                  Cửa sổ xác nhận 24 giờ 
+                <span className="text-label font-extrabold uppercase tracking-wider bg-bg text-primary-dark border border-line px-2.5 py-0.5 rounded">
+                  Cửa sổ xác nhận 24 giờ
                 </span>
-                <h3 className="text-[16px] font-bold text-[#1C1917] mt-1">
-                  Thổ địa {guideItem?.user.fullName} đã gửi yêu cầu xác nhận hoàn thành tour!
+                <h3 className=" font-bold text-ink mt-1 text-card">
+                  Hướng dẫn viên {guideItem?.user.fullName} đã gửi yêu cầu xác nhận hoàn thành tour!
                 </h3>
-                <p className="text-[13px] text-[#57534E]">
+                <p className="text-body text-muted">
                   Bạn có <strong>24 giờ</strong> để bấm <strong>Xác nhận hoàn thành</strong> (chuyển sang tất toán 70%) hoặc <strong>Gửi khiếu nại</strong> nếu có sự cố. Khi đã hoàn thành , quyền khiếu nại sẽ khóa lại.
                 </p>
               </div>
@@ -367,9 +369,9 @@ export const BookingDetailPage: React.FC = () => {
                       'success'
                     );
                   }}
-                  className="text-[11px] font-bold text-[#1C1917] underline cursor-pointer"
+                  className="text-label font-bold text-ink underline cursor-pointer"
                 >
-                  ⚡ Giả lập trôi 24h
+                   Giả lập trôi 24h
                 </button>
               </div>
             </div>
@@ -379,67 +381,67 @@ export const BookingDetailPage: React.FC = () => {
         {/* Chờ HDV xác nhận 70% tiền mặt */}
         {booking.bookingStatus === 'COMPLETED' &&
           booking.paymentStatus === 'WAITING_RECONCILE' && (
-            <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-[13px] text-amber-900">
-              💵 <strong>Đang chờ Thổ địa xác nhận thu 70% tiền mặt ({formatMoney(booking.remainingAmount)}):</strong> Bạn đã chọn thanh toán trực tiếp. Khi Thổ địa bấm xác nhận, đơn sẽ chuyển sang <strong>Đã thanh toán 100% </strong>.
+            <div className="p-4 rounded-2xl bg-warning-bg border border-warning-line text-caption text-warning">
+              <Banknote size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> <strong>Đang chờ Hướng dẫn viên xác nhận thu 70% tiền mặt ({formatMoney(booking.remainingAmount)}):</strong> Bạn đã chọn thanh toán trực tiếp. Khi Hướng dẫn viên bấm xác nhận, đơn sẽ chuyển sang <strong>Đã thanh toán 100% </strong>.
             </div>
           )}
 
         {/* Thông tin chi tiết lịch trình */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-[#F3F1EC] p-5 rounded-2xl border border-[#E7E5E4] text-[13px]">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-surface-soft p-5 rounded-2xl border border-line text-caption">
           <div className="space-y-2">
             <div>
-              <span className="text-[#78716C]">📅 Ngày khởi hành: </span>
-              <strong className="text-[#1C1917]">{formatDate(booking.date)}</strong>
+              <span className="text-muted"><Calendar size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Ngày khởi hành: </span>
+              <strong className="text-ink">{formatDate(booking.date)}</strong>
             </div>
             <div>
-              <span className="text-[#78716C]">⏰ Khung giờ: </span>
-              <strong className="text-[#1C1917]">
+              <span className="text-muted"><Clock size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Khung giờ: </span>
+              <strong className="text-ink">
                 {formatTimeRange(booking.startTime, booking.endTime)} ({booking.hours} giờ)
               </strong>
             </div>
             <div>
-              <span className="text-[#78716C]">👥 Số lượng khách: </span>
-              <strong className="text-[#1C1917]">{booking.guestCount} khách</strong>
+              <span className="text-muted"><Users size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Số lượng khách: </span>
+              <strong className="text-ink">{booking.guestCount} khách</strong>
             </div>
           </div>
 
           <div className="space-y-2">
             <div>
-              <span className="text-[#78716C]">📍 Điểm hẹn tại Đà Nẵng: </span>
-              <strong className="text-[#1C1917]">{booking.meetingLocation}</strong>
+              <span className="text-muted"><MapPin size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Điểm hẹn tại Đà Nẵng: </span>
+              <strong className="text-ink">{booking.meetingLocation}</strong>
             </div>
             <div>
-              <span className="text-[#78716C]">📝 Ghi chú yêu cầu: </span>
-              <p className="text-[#1C1917] italic mt-0.5">“{booking.specialRequests}”</p>
+              <span className="text-muted"><FileText size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Ghi chú yêu cầu: </span>
+              <p className="text-ink italic mt-0.5">“{booking.specialRequests}”</p>
             </div>
           </div>
         </div>
 
         {/* Hồ sơ tranh chấp nếu có */}
         {(booking.bookingStatus === 'DISPUTED' || disputeRecord) && (
-          <div className="p-5 rounded-2xl bg-red-50 border border-red-200 space-y-2 text-[13px]">
+          <div className="p-5 rounded-2xl bg-danger-bg border border-danger-line space-y-2 text-caption">
             <div className="flex items-center justify-between">
-              <h3 className="font-bold text-red-900">
-                ⚖️ Hồ sơ Khiếu nại ({disputeRecord?.id || 'Đang thẩm định'})
+              <h3 className="font-bold text-danger text-card">
+                <Scale size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Hồ sơ Khiếu nại ({disputeRecord?.id || 'Đang thẩm định'})
               </h3>
-              <span className="text-[12px] font-bold px-2.5 py-0.5 rounded-full bg-white text-red-800 border border-red-200">
+              <span className="text-label font-bold px-2.5 py-0.5 rounded-full bg-surface text-danger border border-danger-line">
                 {disputeRecord?.status === 'RESOLVED' ? 'Đã có phán quyết Admin' : 'Chờ Admin xử lý '}
               </span>
             </div>
             {disputeRecord && (
               <>
-                <p className="text-red-950">
+                <p className="text-danger">
                   <strong>Hạng mục:</strong> {disputeRecord.reasonCategory}
                 </p>
-                <p className="text-red-950">
+                <p className="text-danger">
                   <strong>Mô tả:</strong> {disputeRecord.description}
                 </p>
                 {disputeRecord.resolutionNote && (
-                  <div className="p-3 bg-white rounded-xl border border-red-200 mt-2">
-                    <strong className="text-[#1C1917] block">
+                  <div className="p-3 bg-surface rounded-xl border border-danger-line mt-2">
+                    <strong className="text-ink block">
                       Biên bản phán quyết của Admin:
                     </strong>
-                    <p className="text-[#57534E] mt-0.5">{disputeRecord.resolutionNote}</p>
+                    <p className="text-muted mt-0.5">{disputeRecord.resolutionNote}</p>
                   </div>
                 )}
               </>
@@ -449,36 +451,36 @@ export const BookingDetailPage: React.FC = () => {
       </div>
 
       {/* 3. KHỐI TÀI CHÍNH / QUYẾT TOÁN HỦY */}
-      <div className="bg-white border border-[#E7E5E4] rounded-[22px] p-6 sm:p-8 shadow-xs space-y-4">
+      <div className="bg-surface border border-line rounded-[22px] p-6 sm:p-8 shadow-xs space-y-4">
         {booking.bookingStatus === 'CANCELLED' ? (
           <div className="space-y-4">
-            <h2 className="text-[18px] font-bold text-red-700">
+            <h2 className=" font-bold text-danger text-section">
               Biên bản quyết toán đơn đã hủy ({booking.id})
             </h2>
-            <div className="bg-[#F3F1EC] border border-[#E7E5E4] rounded-2xl p-5 space-y-2.5 text-[13px]">
+            <div className="bg-surface-soft border border-line rounded-2xl p-5 space-y-2.5 text-caption">
               <div className="flex justify-between">
-                <span className="text-[#78716C]">Lý do hủy:</span>
-                <strong className="text-[#1C1917] text-right max-w-md">
+                <span className="text-muted">Lý do hủy:</span>
+                <strong className="text-ink text-right max-w-md">
                   {booking.cancelReason || 'Đã hủy theo yêu cầu'}
                 </strong>
               </div>
               {booking.deltaHours !== undefined && (
                 <div className="flex justify-between">
-                  <span className="text-[#78716C]">Khoảng cách trước giờ hẹn :</span>
-                  <strong className="text-[#1C1917] tabular-nums">{booking.deltaHours} giờ</strong>
+                  <span className="text-muted">Khoảng cách trước giờ hẹn :</span>
+                  <strong className="text-ink tabular-nums">{booking.deltaHours} giờ</strong>
                 </div>
               )}
               <div className="flex justify-between">
-                <span className="text-[#78716C]">Tiền cọc 30% ban đầu:</span>
-                <strong className="text-[#1C1917] tabular-nums">
+                <span className="text-muted">Tiền cọc 30% ban đầu:</span>
+                <strong className="text-ink tabular-nums">
                   {formatMoney(booking.depositAmount)}
                 </strong>
               </div>
-              <div className="flex justify-between text-red-700">
+              <div className="flex justify-between text-danger">
                 <span>Mức phạt áp dụng :</span>
                 <strong className="tabular-nums">−{formatMoney(booking.penalty || 0)}</strong>
               </div>
-              <div className="flex justify-between text-emerald-700 border-t border-[#E7E5E4] pt-2.5 text-[15px] font-bold">
+              <div className="flex justify-between text-success border-t border-line pt-2.5 text-body-sm font-bold">
                 <span>Số tiền hoàn trả về tài khoản:</span>
                 <span className="tabular-nums">+{formatMoney(booking.refund || 0)}</span>
               </div>
@@ -496,24 +498,24 @@ export const BookingDetailPage: React.FC = () => {
         )}
       </div>
 
-      {/* Đánh giá chuyến đi (chỉ Du khách đánh giá Thổ địa) */}
+      {/* Đánh giá chuyến đi (chỉ Du khách đánh giá Hướng dẫn viên) */}
       {existingReview && (
-        <div className="bg-white border border-[#E7E5E4] rounded-[22px] p-6 space-y-3 shadow-xs">
+        <div className="bg-surface border border-line rounded-[22px] p-6 space-y-3 shadow-xs">
           <div className="flex items-center justify-between">
-            <h3 className="text-[16px] font-bold text-[#1C1917]">
-              Đánh giá của bạn cho chuyến đi này 
+            <h3 className=" font-bold text-ink text-card">
+              Đánh giá của bạn cho chuyến đi này
             </h3>
-            <span className="text-amber-500 font-bold">
-              {'★'.repeat(existingReview.stars)} ({existingReview.stars}/5 sao)
+            <span className="text-accent-label font-bold">
+              <RatingStars value={existingReview.stars} /> ({existingReview.stars}/5 sao)
             </span>
           </div>
-          <p className="text-[14px] text-[#57534E] italic">“{existingReview.comment}”</p>
+          <p className="text-body text-muted italic">“{existingReview.comment}”</p>
           {existingReview.guideReply && (
-            <div className="p-3.5 rounded-2xl bg-[#F3F1EC] border-l-4 border-[#EB5B38] space-y-1">
-              <strong className="text-[12px] text-[#1C1917] block">
-                ↳ Phản hồi từ Thổ địa {guideItem?.user.fullName || 'Đà Nẵng'}:
+            <div className="p-3.5 rounded-2xl bg-surface-soft border-l-4 border-primary space-y-1">
+              <strong className="text-label text-ink block">
+                ↳ Phản hồi từ Hướng dẫn viên {guideItem?.user.fullName || 'Đà Nẵng'}:
               </strong>
-              <p className="text-[13px] text-[#57534E]">{existingReview.guideReply}</p>
+              <p className="text-body text-muted">{existingReview.guideReply}</p>
             </div>
           )}
         </div>
@@ -522,31 +524,31 @@ export const BookingDetailPage: React.FC = () => {
       {/* 4. THỎA THUẬN ĐIỆN TỬ & TIMELINE DỌC (BOOKING_LOG theo Mục [9]) */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Thỏa thuận dịch vụ điện tử */}
-        <div className="bg-white border border-[#E7E5E4] rounded-[22px] p-6 shadow-xs space-y-3">
-          <div className="flex items-center justify-between border-b border-[#E7E5E4] pb-3">
+        <div className="bg-surface border border-line rounded-[22px] p-6 shadow-xs space-y-3">
+          <div className="flex items-center justify-between border-b border-line pb-3">
             <div>
-              <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#347CCB]">
+              <span className="text-label font-extrabold uppercase tracking-wider text-primary-dark">
                 Hợp đồng dịch vụ
               </span>
-              <h3 className="text-[16px] font-bold text-[#1C1917]">
+              <h3 className=" font-bold text-ink text-card">
                 Thỏa thuận dịch vụ điện tử
               </h3>
             </div>
             <span
-              className={`px-2.5 py-1 rounded-full text-[11px] font-bold ${
+              className={`px-2.5 py-1 rounded-full text-label font-bold ${
                 isDepositPaid
-                  ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                  : 'bg-amber-50 text-amber-800 border border-amber-200'
+                  ? 'bg-success-bg text-success border border-success-line'
+                  : 'bg-warning-bg text-warning border border-warning-line'
               }`}
             >
-              {isDepositPaid ? '✓ Đã kích hoạt' : '⏳ Kích hoạt sau khi cọc'}
+              {isDepositPaid ? ' Đã kích hoạt' : ' Kích hoạt sau khi cọc'}
             </span>
           </div>
 
-          <div className="bg-[#F3F1EC] border border-[#E7E5E4] rounded-2xl p-4 text-[13px] text-[#57534E] space-y-2 leading-relaxed">
+          <div className="bg-surface-soft border border-line rounded-2xl p-4 text-caption text-muted space-y-2 leading-relaxed">
             <p>
               <strong>Bên A (Du khách):</strong> {touristUser?.fullName || 'Khách hàng'} •{' '}
-              <strong>Bên B (Thổ địa):</strong> {guideItem?.user.fullName || 'Dương Đăng Huân'}
+              <strong>Bên B (Hướng dẫn viên):</strong> {guideItem?.user.fullName || 'Dương Đăng Huân'}
             </p>
             <p>
               • <strong>Địa điểm:</strong> {booking.meetingLocation} vào ngày {formatDate(booking.date)} ({booking.startTime} – {booking.endTime}).
@@ -555,43 +557,43 @@ export const BookingDetailPage: React.FC = () => {
               • <strong>Thanh toán:</strong> Tổng giá trị {formatMoney(booking.totalAmount)} (Cọc 30%: {formatMoney(booking.depositAmount)}, Tất toán 70%: {formatMoney(booking.remainingAmount)}).
             </p>
             <p>
-              • <strong>Chính sách hủy:</strong> Hủy trước &gt;48h hoàn 100% cọc; từ 24h–48h hoàn 50% cọc; dưới 24h phạt 100% cọc. Nếu Thổ địa hủy, hoàn 100% cọc.
+              • <strong>Chính sách hủy:</strong> Hủy trước &gt;48h hoàn 100% cọc; từ 24h–48h hoàn 50% cọc; dưới 24h phạt 100% cọc. Nếu Hướng dẫn viên hủy, hoàn 100% cọc.
             </p>
           </div>
         </div>
 
         {/* TIMELINE DỌC (BOOKING_LOG THEO MỤC [9]) */}
-        <div className="bg-white border border-[#E7E5E4] rounded-[22px] p-6 shadow-xs space-y-3">
-          <div className="flex items-center justify-between border-b border-[#E7E5E4] pb-3">
+        <div className="bg-surface border border-line rounded-[22px] p-6 shadow-xs space-y-3">
+          <div className="flex items-center justify-between border-b border-line pb-3">
             <div>
-              <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#347CCB]">
+              <span className="text-label font-extrabold uppercase tracking-wider text-primary-dark">
                 BOOKING_LOG • Tiến trình đơn
               </span>
-              <h3 className="text-[16px] font-bold text-[#1C1917]">
+              <h3 className=" font-bold text-ink text-card">
                 Nhật ký truy vết thời gian thực
               </h3>
             </div>
-            <span className="text-[11px] font-bold text-[#78716C]">Audit Trail</span>
+            <span className="text-label font-bold text-muted">Audit Trail</span>
           </div>
 
-          <ol className="relative border-l-2 border-[#EB5B38] ml-3 space-y-4 text-[13px] py-1">
+          <ol className="relative border-l-2 border-primary ml-3 space-y-4 text-caption py-1">
             <li className="ml-5">
-              <div className="absolute w-3 h-3 bg-[#EB5B38] rounded-full -left-[7px] mt-1 ring-4 ring-orange-100" />
-              <div className="font-bold text-[#1C1917]">
-                Khởi tạo yêu cầu đặt lịch 
+              <div className="absolute w-3 h-3 bg-primary rounded-full -left-[7px] mt-1 ring-4 ring-warning-line" />
+              <div className="font-bold text-ink">
+                Khởi tạo yêu cầu đặt lịch
               </div>
-              <div className="text-[12px] text-[#78716C]">
-                {formatDateTime(booking.createdAt)} • Chờ Thổ địa phản hồi trong 24 giờ
+              <div className="text-label text-muted">
+                {formatDateTime(booking.createdAt)} • Chờ Hướng dẫn viên phản hồi trong 24 giờ
               </div>
             </li>
 
             {booking.acceptedAt && (
               <li className="ml-5">
-                <div className="absolute w-3 h-3 bg-[#347CCB] rounded-full -left-[7px] mt-1 ring-4 ring-sky-100" />
-                <div className="font-bold text-[#1C1917]">
-                  Thổ địa chấp nhận & Giữ chỗ nguyên tử 
+                <div className="absolute w-3 h-3 bg-primary rounded-full -left-[7px] mt-1 ring-4 ring-surface-soft" />
+                <div className="font-bold text-ink">
+                  Hướng dẫn viên chấp nhận & Giữ chỗ nguyên tử
                 </div>
-                <div className="text-[12px] text-[#78716C]">
+                <div className="text-label text-muted">
                   {formatDateTime(booking.acceptedAt)} • Khóa lịch HOLD 15 phút để cọc 30%
                 </div>
               </li>
@@ -599,11 +601,11 @@ export const BookingDetailPage: React.FC = () => {
 
             {booking.confirmedAt && (
               <li className="ml-5">
-                <div className="absolute w-3 h-3 bg-emerald-600 rounded-full -left-[7px] mt-1 ring-4 ring-emerald-100" />
-                <div className="font-bold text-emerald-800">
-                  Đặt cọc 30% thành công ({formatMoney(booking.depositAmount)}) 
+                <div className="absolute w-3 h-3 bg-success rounded-full -left-[7px] mt-1 ring-4 ring-success-bg" />
+                <div className="font-bold text-success">
+                  Đặt cọc 30% thành công ({formatMoney(booking.depositAmount)})
                 </div>
-                <div className="text-[12px] text-[#78716C]">
+                <div className="text-label text-muted">
                   {formatDateTime(booking.confirmedAt)} • Khởi tạo SERVICE_AGREEMENT điện tử
                 </div>
               </li>
@@ -611,11 +613,11 @@ export const BookingDetailPage: React.FC = () => {
 
             {booking.completionRequestedAt && (
               <li className="ml-5">
-                <div className="absolute w-3 h-3 bg-[#347CCB] rounded-full -left-[7px] mt-1 ring-4 ring-sky-100" />
-                <div className="font-bold text-[#1C1917]">
-                  Thổ địa gửi yêu cầu xác nhận hoàn thành tour 
+                <div className="absolute w-3 h-3 bg-primary rounded-full -left-[7px] mt-1 ring-4 ring-surface-soft" />
+                <div className="font-bold text-ink">
+                  Hướng dẫn viên gửi yêu cầu xác nhận hoàn thành tour
                 </div>
-                <div className="text-[12px] text-[#78716C]">
+                <div className="text-label text-muted">
                   {formatDateTime(booking.completionRequestedAt)} • Mở cửa sổ 24 giờ xác nhận hoặc khiếu nại
                 </div>
               </li>
@@ -623,11 +625,11 @@ export const BookingDetailPage: React.FC = () => {
 
             {booking.completedAt && (
               <li className="ml-5">
-                <div className="absolute w-3 h-3 bg-emerald-600 rounded-full -left-[7px] mt-1 ring-4 ring-emerald-100" />
-                <div className="font-bold text-emerald-800">
-                  Hoàn thành chuyến đi & Tất toán 70% 
+                <div className="absolute w-3 h-3 bg-success rounded-full -left-[7px] mt-1 ring-4 ring-success-bg" />
+                <div className="font-bold text-success">
+                  Hoàn thành chuyến đi & Tất toán 70%
                 </div>
-                <div className="text-[12px] text-[#78716C]">
+                <div className="text-label text-muted">
                   {formatDateTime(booking.completedAt)} • Trạng thái thanh toán: {booking.paymentStatus}
                 </div>
               </li>
@@ -635,11 +637,11 @@ export const BookingDetailPage: React.FC = () => {
 
             {booking.cancelledAt && (
               <li className="ml-5">
-                <div className="absolute w-3 h-3 bg-red-600 rounded-full -left-[7px] mt-1 ring-4 ring-red-100" />
-                <div className="font-bold text-red-800">
-                  Đơn đặt lịch đã hủy 
+                <div className="absolute w-3 h-3 bg-danger rounded-full -left-[7px] mt-1 ring-4 ring-danger-line" />
+                <div className="font-bold text-danger">
+                  Đơn đặt lịch đã hủy
                 </div>
-                <div className="text-[12px] text-[#78716C]">
+                <div className="text-label text-muted">
                   {formatDateTime(booking.cancelledAt)} • Lý do: {booking.cancelReason}
                 </div>
               </li>
@@ -650,8 +652,8 @@ export const BookingDetailPage: React.FC = () => {
 
       {/* 5. MỘT HÀNH ĐỘNG CHÍNH NỔI BẬT THEO MỤC [9] */}
       {actions.length > 0 && (
-        <div className="bg-white border-2 border-[#EB5B38] rounded-[22px] p-5 shadow-md flex flex-wrap gap-3 items-center justify-between">
-          <span className="text-[13px] font-bold text-[#1C1917]">
+        <div className="bg-surface border-2 border-primary rounded-[22px] p-5 shadow-md flex flex-wrap gap-3 items-center justify-between">
+          <span className="text-caption font-bold text-ink">
             Thao tác khả dụng cho đơn {booking.id}:
           </span>
           <div className="flex flex-wrap gap-3">
@@ -661,12 +663,12 @@ export const BookingDetailPage: React.FC = () => {
                 onClick={() => {
                   setDisputeCategory(DISPUTE_CATEGORY_PRESETS[0]);
                   setDisputeDescription(
-                    'Đã quá giờ hẹn 30 phút tại điểm đón nhưng Thổ địa không có mặt (No-show).'
+                    'Đã quá giờ hẹn 30 phút tại điểm đón nhưng Hướng dẫn viên không có mặt (No-show).'
                   );
                   setIsDisputeModalOpen(true);
                 }}
               >
-                ⚠️ Báo Thổ địa vắng mặt (No-show)
+                <TriangleAlert size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Báo Hướng dẫn viên vắng mặt (No-show)
               </Button>
             )}
             {actions.map((act) => (
@@ -676,7 +678,7 @@ export const BookingDetailPage: React.FC = () => {
                 onClick={() => handleActionClick(act.key)}
                 className={
                   act.variant === 'primary'
-                    ? 'bg-[#EB5B38] hover:bg-[#d64f2e] text-white font-bold'
+                    ? 'bg-primary hover:bg-primary-dark text-surface font-bold'
                     : ''
                 }
               >
@@ -707,10 +709,10 @@ export const BookingDetailPage: React.FC = () => {
         <div className="space-y-4">
           {isDeposited ? (
             <>
-              <div className="bg-[#F3F1EC] border border-[#E7E5E4] rounded-2xl p-3.5 space-y-2">
+              <div className="bg-surface-soft border border-line rounded-2xl p-3.5 space-y-2">
                 <div className="flex items-center justify-between flex-wrap gap-2">
-                  <span className="text-[12px] font-bold text-[#1C1917]">
-                    ⚡ Chọn mốc thời gian để xem mức hoàn hủy:
+                  <span className="text-label font-bold text-ink">
+                     Chọn mốc thời gian để xem mức hoàn hủy:
                   </span>
                   <div className="flex gap-1.5">
                     {[
@@ -722,10 +724,10 @@ export const BookingDetailPage: React.FC = () => {
                         key={opt.val}
                         type="button"
                         onClick={() => setSimulatedDelta(opt.val)}
-                        className={`px-2.5 py-1 rounded-full text-[11px] font-bold border cursor-pointer ${
+                        className={`px-2.5 py-1 rounded-full text-label font-bold border cursor-pointer ${
                           simulatedDelta === opt.val
-                            ? 'bg-[#D12B79] text-white border-[#D12B79]'
-                            : 'bg-white text-[#1C1917] border-[#F1DEC9]'
+                            ? 'bg-primary text-surface border-primary'
+                            : 'bg-surface text-ink border-line'
                         }`}
                       >
                         {opt.label}
@@ -735,18 +737,18 @@ export const BookingDetailPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="bg-orange-50/60 border border-orange-200 rounded-2xl p-4 text-[13px] space-y-2">
+              <div className="bg-warning-bg/60 border border-warning-line rounded-2xl p-4 text-caption space-y-2">
                 <div className="flex justify-between">
-                  <span className="text-[#78716C]">Khoảng cách đến giờ hẹn :</span>
-                  <strong className="text-[#1C1917] tabular-nums">{simulatedDelta} giờ</strong>
+                  <span className="text-muted">Khoảng cách đến giờ hẹn :</span>
+                  <strong className="text-ink tabular-nums">{simulatedDelta} giờ</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#78716C]">Tiền cọc 30% đã đóng:</span>
-                  <strong className="text-[#1C1917] tabular-nums">
+                  <span className="text-muted">Tiền cọc 30% đã đóng:</span>
+                  <strong className="text-ink tabular-nums">
                     {formatMoney(booking.depositAmount)}
                   </strong>
                 </div>
-                <div className="flex justify-between text-red-700">
+                <div className="flex justify-between text-danger">
                   <span>
                     Mức phạt áp dụng ({(previewSplit.penaltyRate * 100).toFixed(0)}% tiền cọc):
                   </span>
@@ -754,7 +756,7 @@ export const BookingDetailPage: React.FC = () => {
                     −{formatMoney(previewSplit.penaltyAmount)}
                   </strong>
                 </div>
-                <div className="flex justify-between text-emerald-700 border-t border-orange-200 pt-2 font-bold text-[14px]">
+                <div className="flex justify-between text-success border-t border-warning-line pt-2 font-bold text-caption">
                   <span>Số tiền hoàn trả cho bạn (Refund):</span>
                   <span className="tabular-nums">
                     +{formatMoney(previewSplit.refundToTourist)}
@@ -763,14 +765,14 @@ export const BookingDetailPage: React.FC = () => {
               </div>
             </>
           ) : (
-            <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-2xl text-[13px] text-emerald-800 font-semibold">
-              ✓ Đơn này chưa thanh toán tiền cọc nên bạn được hủy miễn phí (Phí phạt: 0 ₫).
+            <div className="p-3.5 bg-success-bg border border-success-line rounded-2xl text-caption text-success font-semibold">
+              <Check size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Đơn này chưa thanh toán tiền cọc nên bạn được hủy miễn phí (Phí phạt: 0 ₫).
             </div>
           )}
 
           {/* Lý do hủy bắt buộc */}
           <div className="space-y-2">
-            <label className="text-[13px] font-bold text-[#1C1917] block">
+            <label className="text-caption font-bold text-ink block">
               Chọn nhanh hoặc nhập Lý do hủy đơn * (Bắt buộc):
             </label>
             <div className="flex flex-wrap gap-1.5">
@@ -779,10 +781,10 @@ export const BookingDetailPage: React.FC = () => {
                   key={preset}
                   type="button"
                   onClick={() => setCancelReason(preset)}
-                  className={`px-2.5 py-1 rounded-full text-[12px] font-semibold border cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-full text-label font-semibold border cursor-pointer ${
                     cancelReason === preset
-                      ? 'bg-[#D12B79] text-white border-[#D12B79]'
-                      : 'bg-[#FEEDDC] text-[#1C1917] border-[#F1DEC9]'
+                      ? 'bg-primary text-surface border-primary'
+                      : 'bg-bg text-ink border-line'
                   }`}
                 >
                   {preset}
@@ -817,18 +819,18 @@ export const BookingDetailPage: React.FC = () => {
         }
       >
         <div className="space-y-4">
-          <p className="text-[13px] text-[#78716C]">
+          <p className="text-body text-muted">
             Khi gửi khiếu nại, đơn sẽ chuyển sang trạng thái <strong>Đang khiếu nại </strong> và tạm dừng thu 70% còn lại cho đến khi Quản trị viên đưa ra phán quyết .
           </p>
 
           <div>
-            <label className="text-[13px] font-bold text-[#1C1917] block mb-1.5">
+            <label className="text-caption font-bold text-ink block mb-1.5">
               Hạng mục sự cố *:
             </label>
             <select
               value={disputeCategory}
               onChange={(e) => setDisputeCategory(e.target.value)}
-              className="w-full px-3.5 min-h-[44px] rounded-2xl border border-[#E7E5E4] text-[13px] text-[#1C1917] bg-white focus:outline-none"
+              className="w-full px-3.5 min-h-[44px] rounded-2xl border border-line text-caption text-ink bg-surface focus:outline-none"
             >
               {DISPUTE_CATEGORY_PRESETS.map((cat) => (
                 <option key={cat} value={cat}>
@@ -847,17 +849,17 @@ export const BookingDetailPage: React.FC = () => {
           />
 
           <div className="space-y-1.5">
-            <label className="text-[13px] font-bold text-[#1C1917] block mb-1">
+            <label className="text-caption font-bold text-ink block mb-1">
               Hình ảnh / Minh chứng đính kèm:
             </label>
             <input
               type="text"
               value={disputeEvidenceUrl}
               onChange={(e) => setDisputeEvidenceUrl(e.target.value)}
-              className="w-full px-3.5 min-h-[42px] rounded-2xl border border-[#E7E5E4] text-[13px] text-[#1C1917] focus:outline-none"
+              className="w-full px-3.5 min-h-[42px] rounded-2xl border border-line text-caption text-ink focus:outline-none"
             />
-            <label className="inline-flex items-center gap-1.5 text-xs font-bold text-[#347CCB] hover:text-[#1C1917] cursor-pointer pt-1">
-              <span>📤 Tải tệp bằng chứng khiếu nại (Storage: complaint-evidences)</span>
+            <label className="inline-flex items-center gap-1.5 text-label font-bold text-primary-dark hover:text-ink cursor-pointer pt-1">
+              <span><Upload size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Tải tệp bằng chứng khiếu nại (Storage: complaint-evidences)</span>
               <input
                 type="file"
                 accept="image/*,.pdf"
@@ -873,7 +875,7 @@ export const BookingDetailPage: React.FC = () => {
       <Modal
         isOpen={isReviewModalOpen}
         onClose={() => setIsReviewModalOpen(false)}
-        title={`Đánh giá Thổ địa ${guideItem?.user.fullName || ''} `}
+        title={`Đánh giá Hướng dẫn viên ${guideItem?.user.fullName || ''} `}
         footer={
           <>
             <Button variant="ghost" onClick={() => setIsReviewModalOpen(false)}>
@@ -882,7 +884,7 @@ export const BookingDetailPage: React.FC = () => {
             <Button
               variant="primary"
               onClick={handleConfirmReview}
-              className="bg-[#EB5B38] hover:bg-[#d64f2e] text-white font-bold"
+              className="bg-primary hover:bg-primary-dark text-surface font-bold"
             >
               Gửi đánh giá xác thực
             </Button>
@@ -891,7 +893,7 @@ export const BookingDetailPage: React.FC = () => {
       >
         <div className="space-y-4">
           <div>
-            <label className="text-[14px] font-bold text-[#1C1917] block mb-2">
+            <label className="text-caption font-bold text-ink block mb-2">
               Mức độ hài lòng của bạn (1 – 5 sao):
             </label>
             <div className="flex items-center gap-2">
@@ -902,14 +904,14 @@ export const BookingDetailPage: React.FC = () => {
                   onClick={() => setReviewStars(s)}
                   className={`w-11 h-11 rounded-2xl text-xl font-bold border transition-all cursor-pointer ${
                     s <= reviewStars
-                      ? 'bg-[#EB5B38] text-white border-[#EB5B38]'
-                      : 'bg-[#F3F1EC] text-gray-400 border-[#E7E5E4]'
+                      ? 'bg-primary text-surface border-primary'
+                      : 'bg-surface-soft text-muted border-line'
                   }`}
                 >
-                  ★
+                  <Star size={20} aria-hidden="true" className="inline-block align-middle shrink-0 text-accent-label" fill="currentColor" />
                 </button>
               ))}
-              <span className="ml-2 text-[14px] font-bold text-[#1C1917]">
+              <span className="ml-2 text-caption font-bold text-ink">
                 {reviewStars} / 5 sao
               </span>
             </div>

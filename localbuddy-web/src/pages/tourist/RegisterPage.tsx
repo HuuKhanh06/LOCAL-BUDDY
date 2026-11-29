@@ -1,5 +1,6 @@
-// pages/tourist/RegisterPage.tsx (UC.01 & UC.02: Đăng ký tài khoản Tourist / Guide)
-// Chuẩn thiết kế tokens: #EB5B38, #272A2D, #E6E4DC, #347CCB
+import { Check, Mail, TriangleAlert } from 'lucide-react';
+// pages/tourist/RegisterPage.tsx (UC.01 & UC.02: Đăng ký tài khoản Tourist / HDV)
+// Chuẩn thiết kế tokens: var(--primary), var(--ink), var(--line), var(--primary)
 
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
@@ -129,24 +130,24 @@ export const RegisterPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-xl mx-auto py-10 px-4">
+    <div className="auth-page">
       <div className="bg-[var(--lb-surface)] border border-[var(--lb-border)] rounded-[24px] p-6 sm:p-8 shadow-xl space-y-6">
         <div className="text-center">
           <div className="flex justify-center mb-3">
             <Logo variant="icon" size="lg" />
           </div>
-          <h1 className="text-[22px] font-bold text-[var(--lb-text)]">
+          <h1 className=" font-bold text-[var(--lb-text)] text-page">
             Đăng ký tài khoản LocalBuddy
           </h1>
-          <p className="text-[13px] text-[var(--lb-muted)] mt-1">
+          <p className="text-body text-[var(--lb-muted)] mt-1">
             Chọn vai trò để bắt đầu hành trình tại Đà Nẵng
           </p>
         </div>
 
         <Tabs
           tabs={[
-            { id: 'tourist', label: '🧳 Du khách' },
-            { id: 'guide', label: '🧭 Hướng dẫn viên' },
+            { id: 'tourist', label: ' Du khách' },
+            { id: 'guide', label: ' Hướng dẫn viên' },
           ]}
           activeTab={roleTab}
           onChange={(id) => setRoleTab(id as 'tourist' | 'guide')}
@@ -154,8 +155,8 @@ export const RegisterPage: React.FC = () => {
         />
 
         {roleTab === 'guide' && (
-          <div className="p-3.5 bg-[var(--lb-surface-2)] border border-[var(--lb-warning)] rounded-[14px] text-[12px] text-[var(--lb-warning)]">
-            <strong>Quy định KYC:</strong> Sau khi tạo tài khoản Guide, bạn cần nộp ảnh CCCD hoặc Thẻ sinh viên để Admin thẩm định trước khi mở nhận booking.
+          <div className="p-3.5 bg-[var(--lb-surface-2)] border border-[var(--lb-warning)] rounded-[14px] text-label text-[var(--lb-warning)]">
+            <strong>Quy định KYC:</strong> Sau khi tạo tài khoản HDV, bạn cần nộp ảnh CCCD hoặc Thẻ sinh viên để Admin thẩm định trước khi mở nhận booking.
           </div>
         )}
 
@@ -207,7 +208,7 @@ export const RegisterPage: React.FC = () => {
           {roleTab === 'guide' && (
             <div className="space-y-3 pt-1">
               <div>
-                <label className="text-[12px] font-bold text-[var(--lb-text)] block mb-1.5">
+                <label className="text-label font-bold text-[var(--lb-text)] block mb-1.5">
                   Khu vực dẫn khách tại Đà Nẵng:
                 </label>
                 <div className="flex flex-wrap gap-1.5">
@@ -218,13 +219,13 @@ export const RegisterPage: React.FC = () => {
                         key={area}
                         type="button"
                         onClick={() => toggleItem(selectedAreas, area, setSelectedAreas)}
-                        className={`px-3 py-1 rounded-full text-[11px] font-semibold border transition-colors cursor-pointer ${
+                        className={`px-3 py-1 rounded-full text-label font-semibold border transition-colors cursor-pointer ${
                           active
                             ? 'bg-[var(--lb-accent)] text-[var(--lb-on-accent)] border-[var(--lb-accent)]'
                             : 'bg-[var(--lb-surface-2)] text-[var(--lb-muted)] border-[var(--lb-border)] hover:text-[var(--lb-text)]'
                         }`}
                       >
-                        {active ? '✓ ' : '+ '}
+                        {active ? <Check size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> : '+ '}
                         {area}
                       </button>
                     );
@@ -233,7 +234,7 @@ export const RegisterPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="text-[12px] font-bold text-[var(--lb-text)] block mb-1.5">
+                <label className="text-label font-bold text-[var(--lb-text)] block mb-1.5">
                   Ngôn ngữ giao tiếp:
                 </label>
                 <div className="flex flex-wrap gap-1.5">
@@ -244,13 +245,13 @@ export const RegisterPage: React.FC = () => {
                         key={lang}
                         type="button"
                         onClick={() => toggleItem(selectedLangs, lang, setSelectedLangs)}
-                        className={`px-3 py-1 rounded-full text-[11px] font-semibold border transition-colors cursor-pointer ${
+                        className={`px-3 py-1 rounded-full text-label font-semibold border transition-colors cursor-pointer ${
                           active
                             ? 'bg-[var(--lb-accent)] text-[var(--lb-on-accent)] border-[var(--lb-accent)]'
                             : 'bg-[var(--lb-surface-2)] text-[var(--lb-muted)] border-[var(--lb-border)] hover:text-[var(--lb-text)]'
                         }`}
                       >
-                        {active ? '✓ ' : '+ '}
+                        {active ? <Check size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> : '+ '}
                         {lang}
                       </button>
                     );
@@ -278,25 +279,25 @@ export const RegisterPage: React.FC = () => {
           </div>
 
           {verifySentMessage && (
-            <div className="p-3 bg-[var(--lb-surface-2)] border border-[var(--lb-success)] text-[var(--lb-success)] rounded-[12px] text-[12px] font-medium">
-              ✉️ {verifySentMessage}
+            <div className="p-3 bg-[var(--lb-surface-2)] border border-[var(--lb-success)] text-[var(--lb-success)] rounded-[12px] text-label font-medium">
+              <Mail size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> {verifySentMessage}
             </div>
           )}
 
           {errorMsg && (
-            <div className="p-3 bg-[var(--lb-surface-2)] border border-[var(--lb-error)] text-[var(--lb-error)] rounded-[12px] text-[12px] font-medium">
-              ⚠️ {errorMsg}
+            <div className="p-3 bg-[var(--lb-surface-2)] border border-[var(--lb-error)] text-[var(--lb-error)] rounded-[12px] text-label font-medium">
+              <TriangleAlert size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> {errorMsg}
             </div>
           )}
 
           <Button type="submit" variant="primary" size="lg" className="w-full" isLoading={isSubmitting}>
             {roleTab === 'guide'
-              ? 'Tạo tài khoản Guide & Tiếp tục nộp KYC →'
+              ? 'Tạo tài khoản HDV & Tiếp tục nộp KYC'
               : 'Hoàn tất đăng ký Du khách'}
           </Button>
         </form>
 
-        <div className="text-center text-[13px] text-[var(--lb-muted)] border-t border-[var(--lb-border)] pt-4">
+        <div className="text-center text-caption text-[var(--lb-muted)] border-t border-[var(--lb-border)] pt-4">
           Đã có tài khoản?{' '}
           <Link
             to="/dang-nhap"

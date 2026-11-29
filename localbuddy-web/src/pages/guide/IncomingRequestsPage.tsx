@@ -1,3 +1,4 @@
+import { Hourglass, Calendar, Clock, Users, MapPin, FileText, MessageCircle, X, Check } from 'lucide-react';
 // pages/guide/IncomingRequestsPage.tsx
 // Tuân thủ BR-04 & NB-01:
 // - Khi bấm "Chấp nhận", hệ thống kiểm tra nguyên tử (Atomic Check) xem khung giờ có đang bị HOLD/BUSY bởi đơn khác không.
@@ -13,8 +14,6 @@ import { Textarea } from '../../components/ui/Input';
 import {
   Countdown,
   EmptyState,
-  LoadingState,
-  ErrorState,
 } from '../../components/common/GuideCard';
 import { PaymentSummary } from '../../components/common/PaymentSummary';
 import { useToast } from '../../components/ui/Toast';
@@ -70,15 +69,15 @@ export const IncomingRequestsPage: React.FC = () => {
 
   return (
     <div className="space-y-6 py-2">
-      <div className="bg-[#1C1C28] text-white rounded-[16px] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="warm-panel bg-surface text-surface rounded-[16px] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#1EC1CB]">
-            Phản hồi trong 24 giờ & Khóa lịch nguyên tử 
+          <span className="text-label font-bold uppercase tracking-wider text-primary-dark">
+            Phản hồi trong 24 giờ & Khóa lịch nguyên tử
           </span>
-          <h1 className="text-[26px] sm:text-[30px] font-extrabold text-white mt-1">
+          <h1 className="  font-extrabold text-surface mt-1 text-page">
             Yêu cầu đặt lịch mới gửi đến ({incomingBookings.length})
           </h1>
-          <p className="text-[14px] text-[#F6E6EA]/85 mt-1">
+          <p className="text-body text-muted mt-1">
             Khi bạn bấm <strong>Chấp nhận</strong>, hệ thống sẽ khóa giữ chỗ khung giờ trong 15 phút để Du khách thanh toán cọc 30%
           </p>
         </div>
@@ -88,7 +87,7 @@ export const IncomingRequestsPage: React.FC = () => {
         <EmptyState
           title="Hiện không có yêu cầu đặt lịch nào đang chờ duyệt"
           description="Tất cả các yêu cầu đặt lịch gửi đến bạn đã được xử lý. Bạn có thể mở thêm khung giờ rảnh hoặc kiểm tra các ca sắp diễn ra."
-          actionText="Xem Đơn & Ca làm việc của tôi →"
+          actionText="Xem Đơn & Ca làm việc của tôi"
           onAction={() => navigate('/guide/don-va-ca')}
         />
       ) : (
@@ -101,27 +100,27 @@ export const IncomingRequestsPage: React.FC = () => {
             return (
               <div
                 key={b.id}
-                className="bg-white border-2 border-[#E4C3CC] hover:border-[#1EC1CB] rounded-[16px] p-6 sm:p-8 shadow-sm space-y-5 transition-all"
+                className="bg-surface border-2 border-line hover:border-primary rounded-[16px] p-6 sm:p-8 shadow-sm space-y-5 transition-all"
               >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E4C3CC] pb-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line pb-4">
                   <div className="flex items-center gap-3.5">
                     {tourist?.avatarUrl && (
                       <img
                         src={tourist.avatarUrl}
                         alt={tourist.fullName}
-                        className="w-14 h-14 rounded-full object-cover border-2 border-[#1EC1CB]"
+                        className="w-14 h-14 rounded-full object-cover border-2 border-primary"
                       />
                     )}
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="px-2.5 py-0.5 rounded bg-[#1A0A0F] text-[#F6E6EA] text-[12px] font-black">
+                        <span className="px-2.5 py-0.5 rounded warm-panel bg-surface text-ink text-label font-extrabold">
                           {b.id}
                         </span>
-                        <span className="px-2.5 py-0.5 rounded-full bg-[#FEF1DC] text-[#8C4A08] border border-[#F8CA84] text-[12px] font-bold">
-                          ⏳ Chờ HDV phản hồi
+                        <span className="px-2.5 py-0.5 rounded-full bg-warning-bg text-warning border border-warning-line text-label font-bold">
+                          <Hourglass size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Chờ HDV phản hồi
                         </span>
                       </div>
-                      <h3 className="text-[19px] font-extrabold text-[#1A0A0F] mt-1">
+                      <h3 className=" font-extrabold text-ink mt-1 text-card">
                         Du khách: {tourist?.fullName || 'Dương Đăng Huân'} ({tourist?.phone || '0905123456'})
                       </h3>
                     </div>
@@ -142,40 +141,40 @@ export const IncomingRequestsPage: React.FC = () => {
                           'warning'
                         );
                       }}
-                      className="text-[11px] font-bold text-[#A61B2B] underline cursor-pointer"
+                      className="text-label font-bold text-danger underline cursor-pointer"
                     >
-                      ⚡ Giả lập hết 24h không phản hồi
+                       Giả lập hết 24h không phản hồi
                     </button>
                   </div>
                 </div>
 
                 {/* Chi tiết ca & Địa điểm hẹn */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-[#FBF4F6] p-4 rounded-[12px] border border-[#E4C3CC] text-[14px]">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-surface-soft p-4 rounded-[12px] border border-line text-caption">
                   <div className="space-y-1.5">
                     <div>
-                      <span className="text-[#52526B]">📅 Ngày dẫn khách: </span>
-                      <strong className="text-[#1A0A0F]">{formatDate(b.date)}</strong>
+                      <span className="text-muted"><Calendar size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Ngày dẫn khách: </span>
+                      <strong className="text-ink">{formatDate(b.date)}</strong>
                     </div>
                     <div>
-                      <span className="text-[#52526B]">⏰ Khung giờ: </span>
-                      <strong className="text-[#1A0A0F]">
+                      <span className="text-muted"><Clock size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Khung giờ: </span>
+                      <strong className="text-ink">
                         {formatTimeRange(b.startTime, b.endTime)} ({b.hours} giờ)
                       </strong>
                     </div>
                     <div>
-                      <span className="text-[#52526B]">👥 Số lượng khách: </span>
-                      <strong className="text-[#1A0A0F]">{b.guestCount} người</strong>
+                      <span className="text-muted"><Users size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Số lượng khách: </span>
+                      <strong className="text-ink">{b.guestCount} người</strong>
                     </div>
                   </div>
 
                   <div className="space-y-1.5">
                     <div>
-                      <span className="text-[#52526B]">📍 Điểm đón tại Đà Nẵng: </span>
-                      <strong className="text-[#1A0A0F]">{b.meetingLocation}</strong>
+                      <span className="text-muted"><MapPin size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Điểm đón tại Đà Nẵng: </span>
+                      <strong className="text-ink">{b.meetingLocation}</strong>
                     </div>
                     <div>
-                      <span className="text-[#52526B]">📝 Ghi chú yêu cầu của khách: </span>
-                      <p className="text-[#1C1C28] italic mt-0.5">“{b.specialRequests}”</p>
+                      <span className="text-muted"><FileText size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Ghi chú yêu cầu của khách: </span>
+                      <p className="text-ink italic mt-0.5">“{b.specialRequests}”</p>
                     </div>
                   </div>
                 </div>
@@ -193,7 +192,7 @@ export const IncomingRequestsPage: React.FC = () => {
                   mode="guide"
                 />
 
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#E4C3CC]">
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-line">
                   <Button
                     variant="secondary"
                     size="sm"
@@ -201,7 +200,7 @@ export const IncomingRequestsPage: React.FC = () => {
                       navigate(`/guide/tin-nhan?partner=${b.touristId}&bookingId=${b.id}`)
                     }
                   >
-                    💬 Nhắn tin hỏi thêm khách
+                    <MessageCircle size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Nhắn tin hỏi thêm khách
                   </Button>
 
                   <div className="flex items-center gap-3">
@@ -209,14 +208,14 @@ export const IncomingRequestsPage: React.FC = () => {
                       variant="danger"
                       onClick={() => setRejectModalBookingId(b.id)}
                     >
-                      ✕ Từ chối yêu cầu
+                      <X size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Từ chối yêu cầu
                     </Button>
                     <Button
                       variant="primary"
                       size="lg"
                       onClick={() => handleAccept(b.id)}
                     >
-                      ✓ Chấp nhận & Khóa giữ lịch 15p
+                      <Check size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Chấp nhận & Khóa giữ lịch 15p
                     </Button>
                   </div>
                 </div>
@@ -243,11 +242,11 @@ export const IncomingRequestsPage: React.FC = () => {
         }
       >
         <div className="space-y-4">
-          <p className="text-[14px] text-[#52526B]">
+          <p className="text-body text-muted">
             Khi từ chối đơn đang chờ phản hồi (<strong>PENDING</strong>), bạn <strong>không bị tính lỗi vi phạm</strong> và khung giờ vẫn giữ trạng thái Đang trống .
           </p>
           <div className="space-y-2">
-            <label className="text-[13px] font-bold text-[#1A0A0F] block">
+            <label className="text-caption font-bold text-ink block">
               Chọn hoặc nhập lý do từ chối gửi tới Du khách *:
             </label>
             <div className="flex flex-wrap gap-1.5">
@@ -256,10 +255,10 @@ export const IncomingRequestsPage: React.FC = () => {
                   key={r}
                   type="button"
                   onClick={() => setRejectReason(r)}
-                  className={`px-2.5 py-1 rounded-full text-[12px] font-semibold border cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-full text-label font-semibold border cursor-pointer ${
                     rejectReason === r
-                      ? 'bg-[#1EC1CB] text-[#1C1C28] border-[#1C1C28]'
-                      : 'bg-[#FBF4F6] text-[#1C1C28] border-[#E4C3CC]'
+                      ? 'bg-primary text-surface border-ink'
+                      : 'bg-surface-soft text-ink border-line'
                   }`}
                 >
                   {r}

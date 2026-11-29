@@ -1,9 +1,9 @@
-// layouts/index.tsx – Hệ thống Layout chuẩn 4 phân hệ (Public, Tourist, Guide, Admin)
-// Bảng màu chuẩn: #EB5B38, #272A2D, #E6E4DC, #347CCB
+// layouts/index.tsx – Hệ thống Layout chuẩn 4 phân hệ (Public, Tourist, HDV, Admin)
+// Bảng màu chuẩn: var(--primary), var(--ink), var(--line), var(--primary)
 
 import React, { useState } from 'react';
 import { Outlet, Link, useNavigate } from 'react-router-dom';
-import { Bell, Menu, Search } from 'lucide-react';
+import { Bell, Menu, Search, ClipboardList, Calendar, Wallet, UserRound, IdCard, Megaphone, Scale, Users, ChartNoAxesCombined, Settings } from 'lucide-react';
 import {
   Header,
   TouristBottomNav,
@@ -16,40 +16,40 @@ import { Logo } from '../components/common/Logo';
 
 const CommercialFooter: React.FC = () => {
   return (
-    <footer className="bg-[#F5E5D5] text-[#6E6259] border-t border-[#EAD7C2] mt-16 py-10">
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+    <footer className="bg-bg text-muted border-t border-line mt-16 py-10">
+      <div className="lb-container flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="flex items-center gap-3">
           <Logo size="sm" />
           <div>
-            <span className="text-[14px] font-bold text-[#1C1917] block">
+            <span className="text-caption font-bold text-ink block">
               LocalBuddy Đà Nẵng
             </span>
-            <span className="text-[12px] text-[#78716C]">
-              Đặt Thổ địa bản xứ theo giờ • Cọc 30% giữ chỗ nguyên tử • Hoàn 100% trước 48h
+            <span className="text-label text-muted">
+              Đồng hành cùng Hướng dẫn viên bản địa theo giờ
             </span>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-5 text-[13px] font-semibold text-[#6E6259]">
-          <Link to="/how-it-works" className="hover:text-[#D12B79] transition-colors">
+        <div className="flex flex-wrap items-center gap-5 text-caption font-semibold text-muted">
+          <Link to="/how-it-works" className="hover:text-primary-dark transition-colors">
             Giới thiệu
           </Link>
-          <Link to="/become-a-guide" className="hover:text-[#D12B79] transition-colors">
-            Trở thành Thổ địa
+          <Link to="/become-a-guide" className="hover:text-primary-dark transition-colors">
+            Trở thành Hướng dẫn viên
           </Link>
-          <Link to="/cancellation-policy" className="hover:text-[#D12B79] transition-colors">
+          <Link to="/cancellation-policy" className="hover:text-primary-dark transition-colors">
             Chính sách hủy đơn
           </Link>
-          <Link to="/safety" className="hover:text-[#D12B79] transition-colors">
+          <Link to="/safety" className="hover:text-primary-dark transition-colors">
             An toàn & Tin cậy
           </Link>
-          <Link to="/faq" className="hover:text-[#D12B79] transition-colors">
+          <Link to="/faq" className="hover:text-primary-dark transition-colors">
             Câu hỏi thường gặp
           </Link>
         </div>
       </div>
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 mt-6 pt-4 border-t border-[#EAD7C2] text-center text-[12px] text-[#78716C]">
-        © 2026 LocalBuddy Đà Nẵng. Nền tảng kết nối Thổ địa bản xứ theo giờ hàng đầu tại Đà Nẵng.
+      <div className="lb-container mt-6 pt-4 border-t border-line text-center text-label text-muted">
+        © 2026 LocalBuddy Đà Nẵng. Nền tảng kết nối Hướng dẫn viên bản xứ theo giờ tại Đà Nẵng.
       </div>
     </footer>
   );
@@ -57,7 +57,7 @@ const CommercialFooter: React.FC = () => {
 
 export const PublicLayout: React.FC = () => {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FEEDDC] text-[#1C1917] pb-16 lg:pb-0">
+    <div className="min-h-dvh flex flex-col bg-bg text-ink pb-[calc(4.25rem+env(safe-area-inset-bottom))] lg:pb-0">
       <Header role="tourist" />
       <main className="flex-1 w-full mx-auto">
         <Outlet />
@@ -70,9 +70,9 @@ export const PublicLayout: React.FC = () => {
 
 export const TouristLayout: React.FC = () => {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FEEDDC] text-[#1C1917] pb-16 lg:pb-0">
+    <div className="min-h-dvh flex flex-col bg-bg text-ink pb-[calc(4.25rem+env(safe-area-inset-bottom))] lg:pb-0">
       <Header role="tourist" />
-      <main className="flex-1 max-w-[1320px] w-full mx-auto px-4 sm:px-6 py-6">
+      <main className="lb-container flex-1 py-8">
         <Outlet />
       </main>
       <CommercialFooter />
@@ -127,14 +127,14 @@ const DashboardShell: React.FC<{
   const displayName = currentUser?.fullName || defaultUserName;
 
   return (
-    <div className="min-h-screen flex bg-[var(--lb-bg)] text-[var(--lb-text)]">
-      <aside className="hidden lg:block w-[240px] shrink-0 min-h-screen sticky top-0 h-screen border-r border-[var(--lb-border)]">
+    <div className="dashboard-shell flex bg-[var(--lb-bg)] text-[var(--lb-text)]">
+      <aside className="hidden lg:block w-[252px] shrink-0 min-h-dvh sticky top-0 h-dvh border-r border-[var(--lb-border)]">
         <DashboardSidebarContent portalTitle={portalTitle} links={links} />
       </aside>
 
       {drawerOpen && (
         <div
-          className="lg:hidden fixed inset-0 z-50 flex bg-black/50 backdrop-blur-xs"
+          className="lg:hidden fixed inset-0 z-50 flex bg-overlay/50 backdrop-blur-xs"
           onClick={() => setDrawerOpen(false)}
         >
           <div className="h-full shadow-xl bg-[var(--lb-surface)]" onClick={(e) => e.stopPropagation()}>
@@ -147,8 +147,8 @@ const DashboardShell: React.FC<{
         </div>
       )}
 
-      <div className="flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-30 h-16 bg-[var(--lb-surface)]/95 backdrop-blur-md text-[var(--lb-text)] border-b border-[var(--lb-border)] px-4 sm:px-6 flex items-center justify-between gap-3">
+      <div className="flex-1 flex flex-col min-w-0 min-h-0">
+        <header className="sticky top-0 z-30 min-h-24 bg-[var(--lb-surface)]/95 backdrop-blur-md text-[var(--lb-text)] border-b border-[var(--lb-border)] px-4 sm:px-6 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
@@ -156,9 +156,9 @@ const DashboardShell: React.FC<{
               aria-label="Menu"
               className="lg:hidden p-2 rounded-full bg-[var(--lb-surface-2)] border border-[var(--lb-border)] text-[var(--lb-text)] cursor-pointer shrink-0"
             >
-              <Menu className="w-5 h-5" />
+              <Menu className="w-5 h-5" aria-hidden="true" />
             </button>
-            <h2 className="text-[15px] sm:text-[16px] font-bold text-[var(--lb-text)] truncate">
+            <h2 className=" font-extrabold text-[var(--lb-text)] truncate text-section">
               {headerTitle}
             </h2>
           </div>
@@ -168,14 +168,14 @@ const DashboardShell: React.FC<{
               onSubmit={handleSearch}
               className="hidden sm:flex items-center bg-[var(--lb-surface-2)] border border-[var(--lb-border)] rounded-full px-3.5 h-9 w-48 md:w-60"
             >
-              <Search className="w-3.5 h-3.5 text-[var(--lb-muted)] mr-2 shrink-0" />
+              <Search className="w-5 h-5 text-[var(--lb-muted)] mr-2 shrink-0" aria-hidden="true" />
               <input
                 type="text"
                 value={quickSearch}
                 onChange={(e) => setQuickSearch(e.target.value)}
                 placeholder={searchPlaceholder}
                 aria-label={searchPlaceholder}
-                className="bg-transparent text-xs text-[var(--lb-text)] placeholder:text-[var(--lb-muted)] w-full focus:outline-none"
+                className="bg-transparent text-label text-[var(--lb-text)] placeholder:text-[var(--lb-muted)] w-full focus:outline-none"
               />
             </form>
 
@@ -185,9 +185,9 @@ const DashboardShell: React.FC<{
               aria-label="Thông báo"
               className="relative p-2 rounded-full bg-[var(--lb-surface-2)] border border-[var(--lb-border)] text-[var(--lb-text)] cursor-pointer"
             >
-              <Bell className="w-4 h-4" />
+              <Bell className="w-5 h-5" aria-hidden="true" />
               {unreadNotifs > 0 && (
-                <span className="absolute -top-1 -right-1 min-w-[16px] h-[16px] px-1 rounded-full bg-[var(--lb-accent)] text-[var(--lb-on-accent)] text-[10px] font-bold flex items-center justify-center">
+                <span className="absolute -top-1 -right-1 min-w-[16px] h-[16px] px-1 rounded-full bg-[var(--lb-accent)] text-[var(--lb-on-accent)] text-label font-bold flex items-center justify-center">
                   {unreadNotifs}
                 </span>
               )}
@@ -203,10 +203,10 @@ const DashboardShell: React.FC<{
                 className="w-7 h-7 rounded-full object-cover"
               />
               <div className="hidden md:block text-left">
-                <span className="block text-[12px] font-bold text-[var(--lb-text)] leading-tight max-w-[120px] truncate">
+                <span className="block text-label font-bold text-[var(--lb-text)] leading-tight max-w-[120px] truncate">
                   {displayName}
                 </span>
-                <span className="block text-[10px] text-[var(--lb-muted)] font-medium">
+                <span className="block text-label text-[var(--lb-muted)] font-medium">
                   {roleBadgeText}
                 </span>
               </div>
@@ -214,7 +214,7 @@ const DashboardShell: React.FC<{
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 overflow-y-auto max-w-[1320px] w-full mx-auto">
+        <main className="dashboard-main flex-1">
           <Outlet />
         </main>
       </div>
@@ -235,20 +235,20 @@ export const GuideLayout: React.FC = () => {
   ).length;
 
   const guideLinks: DashboardNavLink[] = [
-    { to: '/guide/don-den', label: 'Yêu cầu đến', icon: '🔔', badge: pendingCount },
-    { to: '/guide/don-va-ca', label: 'Lịch & Ca dẫn', icon: '📋' },
-    { to: '/guide/lich-ranh', label: 'Lịch rảnh', icon: '📅' },
-    { to: '/guide/vi', label: 'Ví & Rút tiền', icon: '💰', sub: formatMoney(walletBalance) },
-    { to: '/guide/ho-so', label: 'Hồ sơ & Giá', icon: '👤' },
-    { to: '/guide/kyc', label: 'Định danh KYC', icon: '🪪' },
-    { to: '/guide/thong-bao', label: 'Thông báo', icon: '📣', badge: unreadGuideNotifs },
+    { to: '/guide/don-den', label: 'Yêu cầu đến', icon: <Bell size={20} aria-hidden="true" className="inline-block align-middle shrink-0" />, badge: pendingCount },
+    { to: '/guide/don-va-ca', label: 'Lịch & Ca dẫn', icon: <ClipboardList size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> },
+    { to: '/guide/lich-ranh', label: 'Lịch rảnh', icon: <Calendar size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> },
+    { to: '/guide/vi', label: 'Ví & Rút tiền', icon: <Wallet size={20} aria-hidden="true" className="inline-block align-middle shrink-0" />, sub: formatMoney(walletBalance) },
+    { to: '/guide/ho-so', label: 'Hồ sơ & Giá', icon: <UserRound size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> },
+    { to: '/guide/kyc', label: 'Định danh KYC', icon: <IdCard size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> },
+    { to: '/guide/thong-bao', label: 'Thông báo', icon: <Megaphone size={20} aria-hidden="true" className="inline-block align-middle shrink-0" />, badge: unreadGuideNotifs },
   ];
 
   return (
     <DashboardShell
-      portalTitle="Guide"
+      portalTitle="Hướng dẫn viên"
       headerTitle="Hướng dẫn viên Đà Nẵng"
-      roleBadgeText="Local Guide"
+      roleBadgeText="Hướng dẫn viên"
       notifLink="/guide/thong-bao"
       searchPlaceholder="Tìm đơn..."
       onSearchSubmit={() => navigate('/guide/don-va-ca')}
@@ -273,38 +273,38 @@ export const AdminLayout: React.FC = () => {
   ).length;
 
   const adminLinks: DashboardNavLink[] = [
-    { to: '/admin/thong-bao', label: 'Thông báo', icon: '🔔', badge: unreadAdminNotifs },
+    { to: '/admin/thong-bao', label: 'Thông báo', icon: <Bell size={20} aria-hidden="true" className="inline-block align-middle shrink-0" />, badge: unreadAdminNotifs },
     {
       to: '/admin/giam-sat',
       label: 'Giám sát đơn',
-      icon: '📋',
+      icon: <ClipboardList size={20} aria-hidden="true" className="inline-block align-middle shrink-0" />,
       badge: pendingBookingsCount,
       isActive: (pathname, search) =>
         pathname === '/admin/giam-sat' ||
         (pathname === '/admin/bao-cao' && new URLSearchParams(search).get('tab') === 'monitoring'),
     },
-    { to: '/admin/kyc', label: 'Duyệt KYC', icon: '🪪', badge: pendingKycCount },
-    { to: '/admin/tranh-chap', label: 'Tranh chấp', icon: '⚖️', badge: openDisputesCount },
-    { to: '/admin/rut-tien', label: 'Rút tiền', icon: '💰', badge: pendingWithdrawalsCount },
-    { to: '/admin/tai-khoan', label: 'Tài khoản', icon: '👥' },
+    { to: '/admin/kyc', label: 'Duyệt KYC', icon: <IdCard size={20} aria-hidden="true" className="inline-block align-middle shrink-0" />, badge: pendingKycCount },
+    { to: '/admin/tranh-chap', label: 'Tranh chấp', icon: <Scale size={20} aria-hidden="true" className="inline-block align-middle shrink-0" />, badge: openDisputesCount },
+    { to: '/admin/rut-tien', label: 'Rút tiền', icon: <Wallet size={20} aria-hidden="true" className="inline-block align-middle shrink-0" />, badge: pendingWithdrawalsCount },
+    { to: '/admin/tai-khoan', label: 'Tài khoản', icon: <Users size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> },
     {
       to: '/admin/bao-cao',
       label: 'Doanh thu',
-      icon: '📊',
+      icon: <ChartNoAxesCombined size={20} aria-hidden="true" className="inline-block align-middle shrink-0" />,
       isActive: (pathname, search) =>
         (pathname === '/admin/bao-cao' &&
           new URLSearchParams(search).get('tab') !== 'monitoring' &&
           new URLSearchParams(search).get('tab') !== 'reconcile') ||
         pathname === '/admin/doanh-thu',
     },
-    { to: '/admin/phi-san', label: 'Phí sàn', icon: '⚙️' },
+    { to: '/admin/phi-san', label: 'Phí sàn', icon: <Settings size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> },
   ];
 
   return (
     <DashboardShell
-      portalTitle="Admin"
+      portalTitle="Quản trị"
       headerTitle="Quản trị LocalBuddy"
-      roleBadgeText="Admin"
+      roleBadgeText="Quản trị viên"
       notifLink="/admin/thong-bao"
       searchPlaceholder="Tìm kiếm..."
       onSearchSubmit={(q) =>

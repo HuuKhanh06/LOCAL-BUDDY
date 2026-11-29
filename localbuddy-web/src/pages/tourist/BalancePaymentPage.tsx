@@ -1,3 +1,4 @@
+import { CircleCheck, RefreshCw, X, CreditCard, Banknote, TriangleAlert, Check, Pause } from 'lucide-react';
 // pages/tourist/BalancePaymentPage.tsx
 // Tích hợp lớp PaymentProvider (SANDBOX) hỗ trợ 2 nhánh chuẩn BR-13 + Khôi phục đóng tab + Chống thanh toán trùng:
 // 1. ONLINE (VNPay / MoMo / Thẻ): Thành công -> PaymentStatus = PAID, Ví HDV cộng +(G - F).
@@ -139,39 +140,39 @@ export const BalancePaymentPage: React.FC = () => {
 
   return (
     <div className="max-w-2xl mx-auto py-4 space-y-6">
-      <div className="bg-[#1C1C28] text-white rounded-[16px] p-6">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-[#1EC1CB]">
+      <div className="warm-panel bg-surface text-surface rounded-[16px] p-6">
+        <span className="text-label font-bold uppercase tracking-wider text-primary-dark">
           Quyết toán chuyến đi đã hoàn thành  • {paymentProvider.mode}
         </span>
-        <h1 className="text-[24px] font-extrabold text-white mt-1">
+        <h1 className=" font-extrabold text-surface mt-1 text-page">
           Tất toán 70% còn lại • Đơn {booking.id}
         </h1>
-        <p className="text-[14px] text-[#F6E6EA]/85 mt-1">
+        <p className="text-body text-muted mt-1">
           Hướng dẫn viên: <strong>{guideItem?.user.fullName || 'Dương Đăng Huân'}</strong> • Ngày{' '}
           {formatDate(booking.date)} ({formatTimeRange(booking.startTime, booking.endTime)})
         </p>
       </div>
 
       {booking.paymentStatus === 'PAID' ? (
-        <div className="bg-[#E3F7EF] border border-[#9FE0C6] rounded-[16px] p-8 text-center space-y-4">
-          <span className="text-4xl block">✅</span>
-          <h2 className="text-[22px] font-extrabold text-[#0F6E4B]">
+        <div className="bg-success-bg border border-success-line rounded-[16px] p-8 text-center space-y-4">
+          <span className="text-4xl block"><CircleCheck size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /></span>
+          <h2 className=" font-extrabold text-success text-section">
             Đơn {booking.id} đã tất toán đầy đủ 100%
           </h2>
-          <p className="text-[14px] text-[#1C1C28] max-w-md mx-auto">
+          <p className="text-body text-ink max-w-md mx-auto">
             Hệ thống đã ghi nhận đầy đủ khoản thanh toán 70% cuối cùng và khóa chống thu tiền trùng lặp.
           </p>
           <Button variant="primary" onClick={() => navigate(`/don/${booking.id}`)}>
-            Quay về chi tiết đơn & Đánh giá HDV →
+            Quay về chi tiết đơn & Đánh giá HDV
           </Button>
         </div>
       ) : (
-        <div className="bg-white border border-[#E4C3CC] rounded-[16px] p-6 sm:p-8 shadow-xs space-y-6">
+        <div className="bg-surface border border-line rounded-[16px] p-6 sm:p-8 shadow-xs space-y-6">
           {recoveredBanner && (
-            <div className="p-4 rounded-[12px] bg-[#E5F8F9] border border-[#1EC1CB] text-[13px] text-[#1C1C28] flex items-start justify-between gap-3">
+            <div className="p-4 rounded-[12px] bg-surface-soft border border-primary text-caption text-ink flex items-start justify-between gap-3">
               <div>
-                <strong className="block text-[#1A0A0F] mb-0.5">
-                  🔄 Khôi phục phiên tất toán an toàn
+                <strong className="block text-ink mb-0.5">
+                  <RefreshCw size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Khôi phục phiên tất toán an toàn
                 </strong>
                 <span>{recoveredBanner}</span>
               </div>
@@ -179,9 +180,9 @@ export const BalancePaymentPage: React.FC = () => {
                 type="button"
                 aria-label="Đóng thông báo khôi phục"
                 onClick={() => setRecoveredBanner('')}
-                className="text-[#52526B] hover:text-[#1A0A0F] font-bold cursor-pointer"
+                className="text-muted hover:text-ink font-bold cursor-pointer"
               >
-                ✕
+                <X size={20} aria-hidden="true" className="inline-block align-middle shrink-0" />
               </button>
             </div>
           )}
@@ -195,23 +196,23 @@ export const BalancePaymentPage: React.FC = () => {
             mode="tourist"
           />
 
-          <div className="p-5 bg-[#F6E6EA] rounded-[14px] border border-[#E4C3CC] flex items-center justify-between">
+          <div className="p-5 bg-bg rounded-[14px] border border-line flex items-center justify-between">
             <div>
-              <span className="text-[12px] font-bold uppercase tracking-wider text-[#1A0A0F] block">
+              <span className="text-label font-bold uppercase tracking-wider text-ink block">
                 Khoản tiền 70% còn lại cần tất toán (B = 70% G)
               </span>
-              <span className="text-[12px] text-[#52526B]">
+              <span className="text-label text-muted">
                 Đã trừ khoản đặt cọc 30% ({formatMoney(booking.depositAmount)})
               </span>
             </div>
-            <span className="text-[28px] font-black text-[#1A0A0F] tabular-nums">
+            <span className="text-page font-extrabold text-ink tabular-nums">
               {formatMoney(booking.remainingAmount)}
             </span>
           </div>
 
           {/* Chọn phương thức: ONLINE hoặc CASH */}
           <div className="space-y-3">
-            <h3 className="text-[15px] font-bold text-[#1A0A0F]">
+            <h3 className=" font-bold text-ink text-card">
               Chọn phương thức thanh toán 70% cuối:
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -223,14 +224,14 @@ export const BalancePaymentPage: React.FC = () => {
                 }}
                 className={`p-4 rounded-[12px] border text-left transition-all cursor-pointer ${
                   method === 'ONLINE'
-                    ? 'bg-[#1EC1CB] text-[#1C1C28] border-[#1C1C28] font-bold shadow-xs'
-                    : 'bg-white text-[#1C1C28] border-[#E4C3CC] hover:border-[#1EC1CB]'
+                    ? 'bg-primary text-surface border-ink font-bold shadow-xs'
+                    : 'bg-surface text-ink border-line hover:border-primary'
                 }`}
               >
-                <span className="text-[15px] font-extrabold block">
-                  💳 Thanh toán Online qua Cổng
+                <span className="text-body-sm font-extrabold block">
+                  <CreditCard size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Thanh toán Online qua Cổng
                 </span>
-                <span className="text-[12px] opacity-85">
+                <span className="text-label opacity-85">
                   Đơn chuyển sang Đã thanh toán đủ  ngay lập tức
                 </span>
               </button>
@@ -243,24 +244,24 @@ export const BalancePaymentPage: React.FC = () => {
                 }}
                 className={`p-4 rounded-[12px] border text-left transition-all cursor-pointer ${
                   method === 'CASH'
-                    ? 'bg-[#1EC1CB] text-[#1C1C28] border-[#1C1C28] font-bold shadow-xs'
-                    : 'bg-white text-[#1C1C28] border-[#E4C3CC] hover:border-[#1EC1CB]'
+                    ? 'bg-primary text-surface border-ink font-bold shadow-xs'
+                    : 'bg-surface text-ink border-line hover:border-primary'
                 }`}
               >
-                <span className="text-[15px] font-extrabold block">
-                  💵 Trả Tiền mặt trực tiếp cho HDV
+                <span className="text-body-sm font-extrabold block">
+                  <Banknote size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Trả Tiền mặt trực tiếp cho HDV
                 </span>
-                <span className="text-[12px] opacity-85">
-                  HDV sẽ bấm xác nhận đã nhận đủ 70% tiền mặt trên ứng dụng 
+                <span className="text-label opacity-85">
+                  HDV sẽ bấm xác nhận đã nhận đủ 70% tiền mặt trên ứng dụng
                 </span>
               </button>
             </div>
           </div>
 
           {method === 'ONLINE' ? (
-            <div className="border-2 border-dashed border-[#E4C3CC] rounded-[14px] p-5 bg-[#FBF4F6] space-y-4">
+            <div className="border-2 border-dashed border-line rounded-[14px] p-5 bg-surface-soft space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-2">
-                <span className="text-[14px] font-bold text-[#1A0A0F]">
+                <span className="text-caption font-bold text-ink">
                   Chọn cổng thanh toán Online ({paymentProvider.mode}):
                 </span>
                 <div className="flex gap-2">
@@ -269,10 +270,10 @@ export const BalancePaymentPage: React.FC = () => {
                       key={gw}
                       type="button"
                       onClick={() => setGateway(gw)}
-                      className={`px-3 py-1 rounded-full text-[12px] font-bold border cursor-pointer ${
+                      className={`px-3 py-1 rounded-full text-label font-bold border cursor-pointer ${
                         gateway === gw
-                          ? 'bg-[#1C1C28] text-[#1EC1CB] border-[#1C1C28]'
-                          : 'bg-white text-[#1C1C28] border-[#E4C3CC]'
+                          ? 'warm-panel bg-surface text-primary-dark border-ink'
+                          : 'bg-surface text-ink border-line'
                       }`}
                     >
                       {gw}
@@ -282,8 +283,8 @@ export const BalancePaymentPage: React.FC = () => {
               </div>
 
               {onlineError && (
-                <div className="p-3.5 bg-[#FCE8EB] border border-[#F5B2BA] text-[#A61B2B] rounded-[12px] text-[13px] font-semibold">
-                  ⚠️ {onlineError}
+                <div className="p-3.5 bg-danger-bg border border-danger-line text-danger rounded-[12px] text-caption font-semibold">
+                  <TriangleAlert size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> {onlineError}
                 </div>
               )}
 
@@ -295,7 +296,7 @@ export const BalancePaymentPage: React.FC = () => {
                   onClick={() => handleOnlineSandbox('SUCCESS')}
                   className="w-full"
                 >
-                  ✓ Tất toán {formatMoney(booking.remainingAmount)}
+                  <Check size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Tất toán {formatMoney(booking.remainingAmount)}
                 </Button>
                 <Button
                   type="button"
@@ -304,7 +305,7 @@ export const BalancePaymentPage: React.FC = () => {
                   onClick={() => handleOnlineSandbox('CANCELLED_MIDWAY')}
                   className="w-full"
                 >
-                  ⏸ Hủy giữa chừng
+                  <Pause size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Hủy giữa chừng
                 </Button>
                 <Button
                   type="button"
@@ -313,16 +314,16 @@ export const BalancePaymentPage: React.FC = () => {
                   onClick={() => handleOnlineSandbox('FAILED_RETRYABLE')}
                   className="w-full"
                 >
-                  ✕ Giả lập Lỗi cổng
+                  <X size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Giả lập Lỗi cổng
                 </Button>
               </div>
             </div>
           ) : (
-            <div className="border border-[#F8CA84] rounded-[14px] p-5 bg-[#FEF1DC]/50 space-y-4">
-              <h4 className="text-[15px] font-bold text-[#8C4A08]">
-                💵 Hướng dẫn thanh toán Tiền mặt trực tiếp:
+            <div className="border border-warning-line rounded-[14px] p-5 bg-warning-bg/50 space-y-4">
+              <h4 className="text-body-sm font-bold text-warning">
+                <Banknote size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Hướng dẫn thanh toán Tiền mặt trực tiếp:
               </h4>
-              <p className="text-[14px] text-[#1C1C28] leading-relaxed">
+              <p className="text-body text-ink leading-relaxed">
                 Bạn sẽ trao trực tiếp số tiền <strong>{formatMoney(booking.remainingAmount)}</strong> cho Hướng dẫn viên{' '}
                 <strong>{guideItem?.user.fullName}</strong>. Sau khi bạn bấm nút xác nhận bên dưới, trạng thái thanh toán sẽ chuyển sang{' '}
                 <strong>Chờ HDV xác nhận tiền mặt </strong> cho đến khi HDV bấm xác nhận đã nhận đủ tiền.
@@ -334,14 +335,14 @@ export const BalancePaymentPage: React.FC = () => {
                 onClick={handleCashConfirm}
                 className="w-full"
               >
-                Xác nhận trả Tiền mặt {formatMoney(booking.remainingAmount)} cho HDV →
+                Xác nhận trả Tiền mặt {formatMoney(booking.remainingAmount)} cho HDV
               </Button>
             </div>
           )}
 
           <div className="pt-2">
             <Button variant="ghost" onClick={() => navigate(`/don/${booking.id}`)}>
-              ← Quay lại chi tiết đơn
+              Quay lại chi tiết đơn
             </Button>
           </div>
         </div>

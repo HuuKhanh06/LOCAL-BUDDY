@@ -1,3 +1,4 @@
+import { X } from 'lucide-react';
 // components/ui/Toast.tsx
 import React, { createContext, useContext, useState, useCallback } from 'react';
 import { clsx } from 'clsx';
@@ -35,20 +36,21 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           <div
             key={t.id}
             className={clsx(
-              'pointer-events-auto p-4 rounded-[12px] shadow-xl border text-[14px] font-semibold flex items-start justify-between gap-3 transition-all',
-              t.type === 'success' && 'bg-[#E3F7EF] text-[#0F6E4B] border-[#99E2C4]',
-              t.type === 'error' && 'bg-[#FCE8EB] text-[#A61B2B] border-[#F5B2BA]',
-              t.type === 'warning' && 'bg-[#FEF1DC] text-[#8C4A08] border-[#F8CA84]',
-              t.type === 'info' && 'bg-[#1C1C28] text-white border-[#1EC1CB]'
+              'pointer-events-auto p-4 rounded-[12px] shadow-xl border text-caption font-semibold flex items-start justify-between gap-3 transition-all',
+              t.type === 'success' && 'bg-success-bg text-success border-success-line',
+              t.type === 'error' && 'bg-danger-bg text-danger border-danger-line',
+              t.type === 'warning' && 'bg-warning-bg text-warning border-warning-line',
+              t.type === 'info' && 'warm-panel bg-surface text-surface border-primary'
             )}
           >
             <span className="leading-snug">{t.message}</span>
             <button
               type="button"
+              aria-label="Đóng thông báo"
               onClick={() => setToasts((prev) => prev.filter((item) => item.id !== t.id))}
               className="text-current opacity-70 hover:opacity-100 font-bold px-1 cursor-pointer"
             >
-              ✕
+              <X size={20} aria-hidden="true" className="inline-block align-middle shrink-0" />
             </button>
           </div>
         ))}

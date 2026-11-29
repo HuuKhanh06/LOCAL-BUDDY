@@ -1,5 +1,5 @@
 // pages/tourist/LoginPage.tsx (UC.03: Đăng nhập hệ thống)
-// Chuẩn thiết kế tokens: #EB5B38, #272A2D, #E6E4DC, #347CCB
+// Chuẩn thiết kế tokens: var(--primary), var(--ink), var(--line), var(--primary)
 
 import React, { useState } from 'react';
 import { useNavigate, Link, useSearchParams } from 'react-router-dom';
@@ -86,32 +86,32 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-md mx-auto py-12 px-4">
+    <div className="auth-page">
       <div className="bg-[var(--lb-surface)] border border-[var(--lb-border)] rounded-[24px] p-6 sm:p-8 shadow-xl space-y-6">
         <div className="text-center">
           <div className="flex justify-center mb-3">
             <Logo variant="icon" size="lg" />
           </div>
-          <h1 className="text-[22px] font-bold text-[var(--lb-text)]">
+          <h1 className=" font-bold text-[var(--lb-text)] text-page">
             Đăng nhập hệ thống
           </h1>
-          <p className="text-[13px] text-[var(--lb-muted)] mt-1">
+          <p className="text-body text-[var(--lb-muted)] mt-1">
             LocalBuddy Đà Nẵng
           </p>
         </div>
 
         {isSessionExpired && (
-          <div className="p-3 rounded-[12px] bg-[var(--lb-surface-2)] border border-[var(--lb-warning)] text-[12px] text-[var(--lb-warning)] font-medium">
+          <div className="p-3 rounded-[12px] bg-[var(--lb-surface-2)] border border-[var(--lb-warning)] text-label text-[var(--lb-warning)] font-medium">
             Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.
           </div>
         )}
         {isEmailVerified && (
-          <div className="p-3 rounded-[12px] bg-[var(--lb-surface-2)] border border-[var(--lb-success)] text-[12px] text-[var(--lb-success)] font-medium">
+          <div className="p-3 rounded-[12px] bg-[var(--lb-surface-2)] border border-[var(--lb-success)] text-label text-[var(--lb-success)] font-medium">
             Xác minh email thành công! Hãy đăng nhập ngay.
           </div>
         )}
         {isResetSuccess && (
-          <div className="p-3 rounded-[12px] bg-[var(--lb-surface-2)] border border-[var(--lb-success)] text-[12px] text-[var(--lb-success)] font-medium">
+          <div className="p-3 rounded-[12px] bg-[var(--lb-surface-2)] border border-[var(--lb-success)] text-label text-[var(--lb-success)] font-medium">
             Đã đổi mật khẩu mới thành công.
           </div>
         )}
@@ -126,12 +126,12 @@ export const LoginPage: React.FC = () => {
 
           <div className="space-y-1">
             <div className="flex items-center justify-between">
-              <label htmlFor="login-password" className="text-[13px] font-medium text-[var(--lb-text)]">
+              <label htmlFor="login-password" className="text-caption font-medium text-[var(--lb-text)]">
                 Mật khẩu
               </label>
               <Link
                 to="/quen-mat-khau"
-                className="text-[12px] text-[var(--lb-blue-text)] hover:underline"
+                className="text-label text-[var(--lb-blue-text)] hover:underline"
               >
                 Quên mật khẩu?
               </Link>
@@ -146,7 +146,7 @@ export const LoginPage: React.FC = () => {
           </div>
 
           {errorMsg && (
-            <div className="p-3 bg-[var(--lb-surface-2)] border border-[var(--lb-error)] text-[var(--lb-error)] rounded-[12px] text-[12px] font-medium">
+            <div className="p-3 bg-[var(--lb-surface-2)] border border-[var(--lb-error)] text-[var(--lb-error)] rounded-[12px] text-label font-medium">
               {errorMsg}
             </div>
           )}
@@ -156,7 +156,7 @@ export const LoginPage: React.FC = () => {
           </Button>
         </form>
 
-        <div className="text-center text-[13px] text-[var(--lb-muted)] border-t border-[var(--lb-border)] pt-4">
+        <div className="text-center text-caption text-[var(--lb-muted)] border-t border-[var(--lb-border)] pt-4">
           Chưa có tài khoản?{' '}
           <Link
             to="/dang-ky"

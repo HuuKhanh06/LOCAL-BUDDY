@@ -1,15 +1,8 @@
 // pages/admin/FeeConfigPage.tsx
-// Chuẩn thiết kế tokens: #EB5B38, #272A2D, #E6E4DC, #347CCB
+// Chuẩn thiết kế tokens: var(--primary), var(--ink), var(--line), var(--primary)
 
 import React, { useState } from 'react';
-import {
-  Percent,
-  CheckCircle2,
-  History,
-  Info,
-  AlertCircle,
-  Calculator,
-} from 'lucide-react';
+import { Percent, CheckCircle2, History, Info, AlertCircle, Calculator } from 'lucide-react';
 import { useBookingContext } from '../../context/BookingContext';
 import { formatMoney } from '../../utils/money';
 import { formatDateTimeVN } from '../../utils/time';
@@ -63,13 +56,13 @@ export const FeeConfigPage: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#347CCB] bg-sky-50 border border-sky-200 px-3 py-1 rounded-full mb-2">
-            <Percent className="w-3.5 h-3.5" /> Cấu hình Tham số Tài chính 
+          <span className="inline-flex items-center gap-1.5 text-label font-bold uppercase tracking-wider text-primary-dark bg-surface-soft border border-line px-3 py-1 rounded-full mb-2">
+            <Percent className="w-5 h-5" aria-hidden="true" /> Cấu hình Tham số Tài chính
           </span>
-          <h1 className="text-2xl font-extrabold text-[#1C1917]">
+          <h1 className=" font-extrabold text-ink text-page">
             Cấu hình Tỷ lệ Phí dịch vụ Nền tảng (10% – 15%)
           </h1>
-          <p className="text-sm text-[#78716C] mt-0.5">
+          <p className="text-body text-muted mt-0.5">
             Thiết lập mức phí hoa hồng nền tảng. Mức phí mới chỉ áp dụng cho đơn tạo mới, các đơn cũ giữ nguyên tỷ lệ phí đã lưu khi đặt lịch.
           </p>
         </div>
@@ -79,19 +72,19 @@ export const FeeConfigPage: React.FC = () => {
         {/* Form Card */}
         <form
           onSubmit={handleSave}
-          className="lg:col-span-2 bg-white rounded-2xl border border-[#E7E5E4] p-6 shadow-xs space-y-6"
+          className="lg:col-span-2 bg-surface rounded-2xl border border-line p-6 shadow-xs space-y-6"
         >
-          <div className="flex items-center justify-between bg-[#FEEDDC] text-[#1C1917] border border-[#F1DEC9] p-5 rounded-2xl">
+          <div className="flex items-center justify-between bg-bg text-ink border border-line p-5 rounded-2xl">
             <div>
-              <div className="text-xs uppercase tracking-wider text-[#6E6259] font-bold">
-                Tỷ lệ phí dịch vụ hiện hành 
+              <div className="text-label uppercase tracking-wider text-muted font-bold">
+                Tỷ lệ phí dịch vụ hiện hành
               </div>
-              <div className="text-3xl font-black text-[#D12B79] mt-1">
+              <div className="text-3xl font-extrabold text-primary-dark mt-1">
                 {Math.round(feeRate * 100)}% / đơn hoàn thành
               </div>
             </div>
             <div className="text-right">
-              <span className="px-3 py-1 rounded-full bg-white text-[#D12B79] border border-[#F1DEC9] text-xs font-bold shadow-xs">
+              <span className="px-3 py-1 rounded-full bg-surface text-primary-dark border border-line text-label font-bold shadow-xs">
                 Khung chuẩn 10% – 15%
               </span>
             </div>
@@ -99,7 +92,7 @@ export const FeeConfigPage: React.FC = () => {
 
           {/* Quick Select Buttons 10%..15% */}
           <div className="space-y-2.5">
-            <label className="block text-sm font-extrabold text-[#1C1917]">
+            <label className="block text-caption font-extrabold text-ink">
               Chọn mức phí dịch vụ nền tảng mới (Từ 10% đến 15%) *
             </label>
             <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
@@ -113,8 +106,8 @@ export const FeeConfigPage: React.FC = () => {
                   }}
                   className={`py-3 rounded-xl font-extrabold text-base transition-all cursor-pointer border-2 ${
                     percentValue === pct
-                      ? 'bg-[#EB5B38] text-white border-[#EB5B38] shadow-sm'
-                      : 'bg-white text-[#1C1917] border-[#E7E5E4] hover:bg-[#F3F1EC]'
+                      ? 'bg-primary text-surface border-primary shadow-sm'
+                      : 'bg-surface text-ink border-line hover:bg-surface-soft'
                   }`}
                 >
                   {pct}%
@@ -125,7 +118,7 @@ export const FeeConfigPage: React.FC = () => {
 
           {/* Note Input */}
           <div>
-            <label className="block text-xs font-bold text-[#1C1917] mb-1.5">
+            <label className="block text-label font-bold text-ink mb-1.5">
               Lý do điều chỉnh / Ghi chú nghị quyết vận hành *
             </label>
             <textarea
@@ -133,19 +126,19 @@ export const FeeConfigPage: React.FC = () => {
               value={effectiveNote}
               onChange={(e) => setEffectiveNote(e.target.value)}
               placeholder="Nhập ghi chú lý do thay đổi tỷ lệ phí dịch vụ..."
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E7E5E4] text-sm text-[#1C1917] focus:outline-none focus:ring-2 focus:ring-[#347CCB]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-line text-caption text-ink focus:outline-none focus:ring-2 focus:ring-primary"
               required
             />
           </div>
 
           {error && (
-            <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700 flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0" /> {error}
+            <div className="p-3 rounded-xl bg-danger-bg border border-danger-line text-label font-semibold text-danger flex items-center gap-2">
+              <AlertCircle className="w-5 h-5 shrink-0" aria-hidden="true" /> {error}
             </div>
           )}
 
-          <div className="bg-[#F3F1EC] border border-[#E7E5E4] rounded-xl p-4 text-xs text-[#78716C] flex items-start gap-2.5">
-            <Info className="w-4 h-4 text-[#347CCB] shrink-0 mt-0.5" />
+          <div className="bg-surface-soft border border-line rounded-xl p-4 text-label text-muted flex items-start gap-2.5">
+            <Info className="w-5 h-5 text-primary-dark shrink-0 mt-0.5" aria-hidden="true" />
             <span>
               <strong>Bảo toàn dữ liệu lịch sử :</strong> Mọi đơn đặt lịch đã khởi tạo trước thời điểm cập nhật sẽ tiếp tục được quyết toán theo tỷ lệ phí đã lưu cứng trên đơn đó.
             </span>
@@ -155,7 +148,7 @@ export const FeeConfigPage: React.FC = () => {
             <Button
               type="submit"
               variant="primary"
-              icon={<CheckCircle2 className="w-4 h-4" />}
+              icon={<CheckCircle2 className="w-5 h-5" aria-hidden="true" />}
             >
               Lưu cấu hình Phí nền tảng ({percentValue}%)
             </Button>
@@ -163,44 +156,44 @@ export const FeeConfigPage: React.FC = () => {
         </form>
 
         {/* Preview Impact Card */}
-        <div className="bg-white rounded-2xl border border-[#E7E5E4] p-6 shadow-xs space-y-4">
-          <div className="flex items-center gap-2 border-b border-[#E7E5E4] pb-3">
-            <Calculator className="w-5 h-5 text-[#347CCB]" />
-            <h2 className="text-base font-extrabold text-[#1C1917]">
+        <div className="bg-surface rounded-2xl border border-line p-6 shadow-xs space-y-4">
+          <div className="flex items-center gap-2 border-b border-line pb-3">
+            <Calculator className="w-5 h-5 text-primary-dark" aria-hidden="true" />
+            <h2 className=" font-extrabold text-ink text-section">
               Mô phỏng tác động với mức phí {percentValue}%
             </h2>
           </div>
 
-          <p className="text-xs text-[#78716C]">
+          <p className="text-label text-muted">
             Ví dụ đơn đặt lịch 4 giờ tại Đà Nẵng có tổng giá trị <strong>G = 1.000.000 ₫</strong> (Cọc 30%{' '}
             <strong>D = 300.000 ₫</strong>):
           </p>
 
-          <div className="space-y-3 text-xs">
-            <div className="p-3.5 rounded-xl bg-[#F3F1EC] space-y-1.5">
-              <div className="font-bold text-[#1C1917]">Phí nền tảng thu về:</div>
-              <div className="text-lg font-extrabold text-[#347CCB]">
+          <div className="space-y-3 text-label">
+            <div className="p-3.5 rounded-xl bg-surface-soft space-y-1.5">
+              <div className="font-bold text-ink">Phí nền tảng thu về:</div>
+              <div className="text-lg font-extrabold text-primary-dark">
                 {formatMoney(sampleF)} ({percentValue}% × G)
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
-              <div className="font-bold text-emerald-700">
+            <div className="p-3.5 rounded-xl bg-success-bg border border-success-line space-y-1">
+              <div className="font-bold text-success">
                 Nếu khách trả 70% cuối ONLINE :
               </div>
-              <div className="text-[#1C1917]">
+              <div className="text-ink">
                 Cộng vào Ví HDV {' '}
-                <strong className="text-sm">{formatMoney(sampleG - sampleF)}</strong>
+                <strong className="text-caption">{formatMoney(sampleG - sampleF)}</strong>
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-sky-50 border border-sky-200 space-y-1">
-              <div className="font-bold text-[#347CCB]">
+            <div className="p-3.5 rounded-xl bg-surface-soft border border-line space-y-1">
+              <div className="font-bold text-primary-dark">
                 Nếu khách trả 70% cuối TIỀN MẶT :
               </div>
-              <div className="text-[#1C1917]">
+              <div className="text-ink">
                 HDV cầm 700.000 ₫ tiền mặt + Cộng thêm vào Ví HDV {' '}
-                <strong className="text-sm">{formatMoney(sampleD - sampleF)}</strong>
+                <strong className="text-caption">{formatMoney(sampleD - sampleF)}</strong>
               </div>
             </div>
           </div>
@@ -208,15 +201,15 @@ export const FeeConfigPage: React.FC = () => {
       </div>
 
       {/* History Table */}
-      <div className="bg-white rounded-2xl border border-[#E7E5E4] p-6 shadow-xs space-y-4">
-        <h2 className="text-base font-extrabold text-[#1C1917] flex items-center gap-2">
-          <History className="w-5 h-5 text-[#1C1917]" /> Lịch sử điều chỉnh Tỷ lệ Phí dịch vụ 
+      <div className="bg-surface rounded-2xl border border-line p-6 shadow-xs space-y-4">
+        <h2 className=" font-extrabold text-ink flex items-center gap-2 text-section">
+          <History className="w-5 h-5 text-ink" aria-hidden="true" /> Lịch sử điều chỉnh Tỷ lệ Phí dịch vụ
         </h2>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[#F3F1EC] border-b border-[#E7E5E4] text-[11px] font-bold uppercase tracking-wider text-[#78716C]">
+              <tr className="bg-surface-soft border-b border-line text-label font-bold uppercase tracking-wider text-muted">
                 <th className="py-3 px-4">Mã phiên bản</th>
                 <th className="py-3 px-4">Tỷ lệ phí</th>
                 <th className="py-3 px-4">Ghi chú áp dụng</th>
@@ -224,22 +217,22 @@ export const FeeConfigPage: React.FC = () => {
                 <th className="py-3 px-4">Thời gian hiệu lực</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E7E5E4] text-sm">
+            <tbody className="divide-y divide-[var(--line)] text-caption">
               {feeHistory.map((item) => {
                 const admin = getUserById(item.updatedByAdminId);
                 return (
-                  <tr key={item.id} className="hover:bg-[#F3F1EC]/50">
-                    <td className="py-3.5 px-4 font-mono font-bold text-[#1C1917]">{item.id}</td>
+                  <tr key={item.id} className="hover:bg-surface-soft/50">
+                    <td className="py-3.5 px-4 font-mono font-bold text-ink">{item.id}</td>
                     <td className="py-3.5 px-4">
-                      <span className="px-2.5 py-1 rounded-full text-xs font-extrabold bg-sky-50 text-[#347CCB] border border-sky-200">
+                      <span className="px-2.5 py-1 rounded-full text-label font-extrabold bg-surface-soft text-primary-dark border border-line">
                         {Math.round(item.feeRate * 100)}%
                       </span>
                     </td>
-                    <td className="py-3.5 px-4 text-xs text-[#1C1917]">{item.effectiveNote}</td>
-                    <td className="py-3.5 px-4 text-xs font-semibold text-[#78716C]">
+                    <td className="py-3.5 px-4 text-label text-ink">{item.effectiveNote}</td>
+                    <td className="py-3.5 px-4 text-label font-semibold text-muted">
                       {admin?.fullName || item.updatedByAdminId}
                     </td>
-                    <td className="py-3.5 px-4 text-xs text-[#78716C]">
+                    <td className="py-3.5 px-4 text-label text-muted">
                       {formatDateTimeVN(item.updatedAt)}
                     </td>
                   </tr>
@@ -251,49 +244,49 @@ export const FeeConfigPage: React.FC = () => {
       </div>
 
       {/* Bảng Quy tắc Đặt cọc & Chính sách Hủy/Hoàn cọc theo thời gian hủy */}
-      <div className="bg-white rounded-2xl border border-[#E7E5E4] p-6 shadow-xs space-y-4">
-        <h2 className="text-base font-extrabold text-[#1C1917]">
+      <div className="bg-surface rounded-2xl border border-line p-6 shadow-xs space-y-4">
+        <h2 className=" font-extrabold text-ink text-section">
           Chính sách Đặt cọc, Giữ khung giờ & Bậc Phạt/Hoàn theo thời gian hủy
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-          <div className="p-4 rounded-xl bg-[#F3F1EC] border border-[#E7E5E4] space-y-1">
-            <span className="font-bold uppercase tracking-wider text-[#78716C] block">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-label">
+          <div className="p-4 rounded-xl bg-surface-soft border border-line space-y-1">
+            <span className="font-bold uppercase tracking-wider text-muted block">
               Tỷ lệ Đặt cọc & Tất toán
             </span>
-            <strong className="text-base text-[#1C1917] block">30% Cọc • 70% Sau tour</strong>
-            <p className="text-[#78716C]">Giữ khung giờ nguyên tử  đúng 15 phút khi thanh toán cọc.</p>
+            <strong className="text-base text-ink block">30% Cọc • 70% Sau tour</strong>
+            <p className="text-muted">Giữ khung giờ nguyên tử  đúng 15 phút khi thanh toán cọc.</p>
           </div>
-          <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
-            <span className="font-bold uppercase tracking-wider text-emerald-700 block">
+          <div className="p-4 rounded-xl bg-success-bg border border-success-line space-y-1">
+            <span className="font-bold uppercase tracking-wider text-success block">
               Bậc 1: Hủy trước 48 giờ
             </span>
-            <strong className="text-base text-emerald-700 block">Phạt 0% • Hoàn 100% cọc</strong>
-            <p className="text-[#1C1917]">Hủy sớm trước hơn 48 giờ so với giờ hẹn khởi hành.</p>
+            <strong className="text-base text-success block">Phạt 0% • Hoàn 100% cọc</strong>
+            <p className="text-ink">Hủy sớm trước hơn 48 giờ so với giờ hẹn khởi hành.</p>
           </div>
-          <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-1">
-            <span className="font-bold uppercase tracking-wider text-amber-700 block">
+          <div className="p-4 rounded-xl bg-warning-bg border border-warning-line space-y-1">
+            <span className="font-bold uppercase tracking-wider text-warning block">
               Từ 24h đến 48h
             </span>
-            <strong className="text-base text-amber-700 block">Phạt 50% • Hoàn 50% cọc</strong>
-            <p className="text-[#1C1917]">Phần phạt 50% khấu trừ phí sàn rồi cộng bồi thường ví HDV.</p>
+            <strong className="text-base text-warning block">Phạt 50% • Hoàn 50% cọc</strong>
+            <p className="text-ink">Phần phạt 50% khấu trừ phí sàn rồi cộng bồi thường ví HDV.</p>
           </div>
-          <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 space-y-1">
-            <span className="font-bold uppercase tracking-wider text-rose-700 block">
+          <div className="p-4 rounded-xl bg-danger-bg border border-danger-line space-y-1">
+            <span className="font-bold uppercase tracking-wider text-danger block">
               Bậc 3: Hủy dưới 24 giờ
             </span>
-            <strong className="text-base text-rose-700 block">Phạt 100% • Hoàn 0% cọc</strong>
-            <p className="text-[#1C1917]">Nếu lỗi hủy từ phía HDV: Khách luôn được hoàn 100% cọc + HDV bị +1 vi phạm.</p>
+            <strong className="text-base text-danger block">Phạt 100% • Hoàn 0% cọc</strong>
+            <p className="text-ink">Nếu lỗi hủy từ phía HDV: Khách luôn được hoàn 100% cọc + HDV bị +1 vi phạm.</p>
           </div>
         </div>
       </div>
 
       {/* Nhật ký hoạt động quản trị & kiểm toán hệ thống (System Activity Audit Log) */}
-      <div className="bg-white rounded-2xl border border-[#E7E5E4] p-6 shadow-xs space-y-4">
+      <div className="bg-surface rounded-2xl border border-line p-6 shadow-xs space-y-4">
         <div className="flex items-center justify-between flex-wrap gap-2">
-          <h2 className="text-base font-extrabold text-[#1C1917]">
+          <h2 className=" font-extrabold text-ink text-section">
             Nhật ký Hoạt động & Truy vết Hệ thống (Audit Log)
           </h2>
-          <span className="text-xs font-bold text-[#347CCB] bg-sky-50 border border-sky-200 px-2.5 py-1 rounded-full">
+          <span className="text-label font-bold text-primary-dark bg-surface-soft border border-line px-2.5 py-1 rounded-full">
             Tự động ghi nhận mọi thay đổi trạng thái nhạy cảm
           </span>
         </div>
@@ -301,14 +294,14 @@ export const FeeConfigPage: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[#F3F1EC] border-b border-[#E7E5E4] text-[11px] font-bold uppercase tracking-wider text-[#78716C]">
+              <tr className="bg-surface-soft border-b border-line text-label font-bold uppercase tracking-wider text-muted">
                 <th className="py-3 px-4">Thời gian</th>
                 <th className="py-3 px-4">Phân loại</th>
                 <th className="py-3 px-4">Đối tượng</th>
                 <th className="py-3 px-4">Chi tiết sự kiện kiểm toán</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E7E5E4] text-xs">
+            <tbody className="divide-y divide-[var(--line)] text-label">
               {[
                 ...feeHistory.map((f) => ({
                   id: `audit-fee-${f.id}`,
@@ -355,17 +348,17 @@ export const FeeConfigPage: React.FC = () => {
                 .sort((a, b) => b.time.localeCompare(a.time))
                 .slice(0, 12)
                 .map((log) => (
-                  <tr key={log.id} className="hover:bg-[#F3F1EC]/50">
-                    <td className="py-3 px-4 font-mono text-[#78716C] whitespace-nowrap">
+                  <tr key={log.id} className="hover:bg-surface-soft/50">
+                    <td className="py-3 px-4 font-mono text-muted whitespace-nowrap">
                       {formatDateTimeVN(log.time)}
                     </td>
                     <td className="py-3 px-4">
-                      <span className="px-2 py-0.5 rounded bg-[#FEEDDC] text-[#1C1917] border border-[#F1DEC9] font-bold text-[10px]">
+                      <span className="px-2 py-0.5 rounded bg-bg text-ink border border-line font-bold text-label">
                         {log.category}
                       </span>
                     </td>
-                    <td className="py-3 px-4 font-bold text-[#1C1917]">{log.ref}</td>
-                    <td className="py-3 px-4 text-[#1C1917]">{log.detail}</td>
+                    <td className="py-3 px-4 font-bold text-ink">{log.ref}</td>
+                    <td className="py-3 px-4 text-ink">{log.detail}</td>
                   </tr>
                 ))}
             </tbody>

@@ -1,4 +1,5 @@
-// components/ui/Modal.tsx – Modal chuẩn thiết kế tokens: #EB5B38, #272A2D, #E6E4DC, #347CCB
+import { X } from 'lucide-react';
+// components/ui/Modal.tsx – Modal chuẩn thiết kế tokens: var(--primary), var(--ink), var(--line), var(--primary)
 import React, { useEffect } from 'react';
 import { clsx } from 'clsx';
 
@@ -41,13 +42,16 @@ export const Modal: React.FC<ModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-black/50 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-overlay/50 backdrop-blur-xs"
       onClick={onClose}
     >
       <div
         onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
         className={clsx(
-          'w-full bg-[var(--lb-surface)] rounded-t-[20px] sm:rounded-[20px] shadow-2xl border border-[var(--lb-border)] overflow-hidden flex flex-col max-h-[90vh]',
+          'w-full bg-[var(--lb-surface)] rounded-t-[24px] sm:rounded-[24px] shadow-2xl border border-[var(--lb-border)] overflow-hidden flex flex-col max-h-[90dvh] safe-bottom',
           maxWClass
         )}
       >
@@ -56,18 +60,18 @@ export const Modal: React.FC<ModalProps> = ({
         </div>
 
         <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--lb-border)] bg-[var(--lb-surface-2)]">
-          <h3 className="text-[17px] font-bold text-[var(--lb-text)]">{title}</h3>
+          <h3 className=" font-bold text-[var(--lb-text)] text-card">{title}</h3>
           <button
             type="button"
             onClick={onClose}
-            className="text-[var(--lb-muted)] hover:text-[var(--lb-text)] hover:bg-[var(--lb-surface)] w-8 h-8 rounded-full flex items-center justify-center text-[15px] font-bold transition-colors cursor-pointer"
+            className="text-[var(--lb-muted)] hover:text-[var(--lb-text)] hover:bg-[var(--lb-surface)] w-8 h-8 rounded-full flex items-center justify-center text-body-sm font-bold transition-colors cursor-pointer"
             aria-label="Đóng"
           >
-            ✕
+            <X size={20} aria-hidden="true" className="inline-block align-middle shrink-0" />
           </button>
         </div>
 
-        <div className="p-6 overflow-y-auto flex-1 text-[14px] text-[var(--lb-text)]">
+        <div className="p-6 overflow-y-auto flex-1 text-caption text-[var(--lb-text)]">
           {children}
         </div>
 
