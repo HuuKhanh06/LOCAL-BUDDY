@@ -57,31 +57,31 @@ export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role:
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-surface backdrop-blur-md border-b border-line text-ink transition-colors">
-      <div className="lb-container min-h-[var(--header-height)] py-3 flex items-center justify-between gap-3">
-        {/* Logo Withlocals style */}
-        <Link to="/" className="flex items-center shrink-0">
-          <Logo size="md" />
-        </Link>
+    <header className="sticky top-0 z-40 w-full border-b border-line bg-surface font-sans leading-normal text-ink">
+      <div className="flex min-h-[var(--header-height)] w-full items-center justify-between gap-3 px-3 py-3 sm:px-5 xl:grid xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+        <div className="flex min-w-0 items-center gap-3">
+          <Link to="/" aria-label="LocalBuddy – Trang chủ" className="flex shrink-0 items-center">
+            <Logo size="md" className="max-[399px]:[&>span]:hidden" />
+          </Link>
 
-        {/* Ô tìm nhanh */}
-        <form
-          onSubmit={handleQuickSearchSubmit}
-          className="hidden xl:flex items-center bg-surface border border-control-line focus-within:border-primary rounded-full px-3.5 min-h-12 w-48 min-w-0 transition-all shadow-xs"
-        >
-          <Search className="w-5 h-5 text-muted shrink-0 mr-2" aria-hidden="true" />
-          <input
-            type="text"
-            value={quickQuery}
-            onChange={(e) => setQuickQuery(e.target.value)}
-            placeholder="Sơn Trà, Hội An..."
-            aria-label="Tìm nhanh"
-            className="bg-transparent text-body-sm text-ink placeholder:text-muted w-full focus:outline-none"
-          />
-        </form>
+          <form
+            onSubmit={handleQuickSearchSubmit}
+            className="hidden min-h-12 w-56 min-w-0 items-center gap-2 rounded-full border border-control-line bg-surface px-3.5 shadow-xs transition-colors focus-within:border-primary xl:flex"
+          >
+            <Search className="size-5 shrink-0 text-muted" aria-hidden="true" />
+            <input
+              type="text"
+              value={quickQuery}
+              onChange={(e) => setQuickQuery(e.target.value)}
+              placeholder="Sơn Trà, Hội An..."
+              aria-label="Tìm nhanh"
+              className="w-full min-w-0 bg-transparent text-body-sm text-ink placeholder:text-muted focus:outline-none"
+            />
+          </form>
+        </div>
 
         {/* Điều hướng chính */}
-        <nav className="hidden xl:flex shrink-0 items-center gap-1 whitespace-nowrap text-nav font-semibold">
+        <nav aria-label="Điều hướng chính" className="hidden items-center gap-1 whitespace-nowrap text-nav font-semibold xl:flex">
           <Link
             to="/"
             className={clsx(
@@ -129,7 +129,7 @@ export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role:
         </nav>
 
         {/* Actions: Đổi ngôn ngữ + Vai trò + Thông báo + Tài khoản */}
-        <div className="flex items-center gap-2 xl:shrink-0 xl:whitespace-nowrap">
+        <div className="flex shrink-0 items-center gap-2 whitespace-nowrap xl:justify-self-end">
           {/* Nút chuyển ngôn ngữ VI / EN */}
           <button
             type="button"
