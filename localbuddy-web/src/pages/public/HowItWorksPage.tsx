@@ -57,7 +57,7 @@ export const HowItWorksPage: React.FC = () => {
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link
                 to="/guides"
-                className="px-7 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-surface font-extrabold text-body-sm shadow-md transition-all hover:scale-[1.02] active:scale-[0.98] inline-flex items-center gap-2"
+                className="px-7 py-3.5 rounded-full bg-accent hover:bg-accent-hover text-surface font-extrabold text-body-sm shadow-md transition-all hover:scale-[1.02] active:scale-[0.98] inline-flex items-center gap-2"
               >
                 <span>Tìm Hướng dẫn viên Đà Nẵng ngay</span>
                 <ArrowRight className="w-5 h-5" aria-hidden="true" />
@@ -432,7 +432,7 @@ export const HowItWorksPage: React.FC = () => {
           </div>
           <Link
             to="/become-a-guide"
-            className="px-7 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-surface font-extrabold text-body-sm shadow-sm transition-all shrink-0"
+            className="px-7 py-3.5 rounded-full bg-accent hover:bg-accent-hover text-surface font-extrabold text-body-sm shadow-sm transition-all shrink-0"
           >
             Đăng ký làm Hướng dẫn viên ngay
           </Link>

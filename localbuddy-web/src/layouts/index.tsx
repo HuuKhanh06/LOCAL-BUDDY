@@ -16,39 +16,39 @@ import { Logo } from '../components/common/Logo';
 
 const CommercialFooter: React.FC = () => {
   return (
-    <footer className="bg-bg text-muted border-t border-line mt-16 py-10">
+    <footer className="bg-footer-bg text-footer-text border-t border-footer-line mt-16 py-10">
       <div className="lb-container flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="flex items-center gap-3">
-          <Logo size="sm" />
+          <Logo size="sm" variant="white" />
           <div>
-            <span className="text-caption font-bold text-ink block">
+            <span className="text-caption font-bold text-surface block">
               LocalBuddy Đà Nẵng
             </span>
-            <span className="text-label text-muted">
+            <span className="text-label text-footer-text">
               Đồng hành cùng Hướng dẫn viên bản địa theo giờ
             </span>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-5 text-caption font-semibold text-muted">
-          <Link to="/how-it-works" className="hover:text-primary-dark transition-colors">
+        <div className="flex flex-wrap items-center gap-5 text-caption font-semibold text-footer-text">
+          <Link to="/how-it-works" className="hover:text-surface transition-colors">
             Giới thiệu
           </Link>
-          <Link to="/become-a-guide" className="hover:text-primary-dark transition-colors">
+          <Link to="/become-a-guide" className="hover:text-surface transition-colors">
             Trở thành Hướng dẫn viên
           </Link>
-          <Link to="/cancellation-policy" className="hover:text-primary-dark transition-colors">
+          <Link to="/cancellation-policy" className="hover:text-surface transition-colors">
             Chính sách hủy đơn
           </Link>
-          <Link to="/safety" className="hover:text-primary-dark transition-colors">
+          <Link to="/safety" className="hover:text-surface transition-colors">
             An toàn & Tin cậy
           </Link>
-          <Link to="/faq" className="hover:text-primary-dark transition-colors">
+          <Link to="/faq" className="hover:text-surface transition-colors">
             Câu hỏi thường gặp
           </Link>
         </div>
       </div>
-      <div className="lb-container mt-6 pt-4 border-t border-line text-center text-label text-muted">
+      <div className="lb-container mt-6 pt-4 border-t border-footer-line text-center text-label text-footer-muted">
         © 2026 LocalBuddy Đà Nẵng. Nền tảng kết nối Hướng dẫn viên bản xứ theo giờ tại Đà Nẵng.
       </div>
     </footer>

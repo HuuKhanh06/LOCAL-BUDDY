@@ -18,8 +18,8 @@ export const Logo: React.FC<LogoProps> = ({
   brandColor,
 }) => {
   const isWhite = variant === 'white';
-  const color = brandColor || (isWhite ? 'var(--surface)' : 'var(--primary)');
-  const textColor = isWhite ? 'var(--surface)' : (brandColor || 'var(--primary)');
+  const color = brandColor || 'var(--brand-mark)';
+  const textColor = isWhite ? 'var(--surface)' : (brandColor || 'var(--heading)');
 
   const sizeClasses = {
     sm: 'h-7',

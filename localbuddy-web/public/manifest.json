@@ -4,8 +4,8 @@
   "description": "Nền tảng đặt Hướng dẫn viên du lịch bản địa theo giờ tại Đà Nẵng",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FFEEDD",
-  "theme_color": "#FFEEDD",
+  "background_color": "#FBFDF9",
+  "theme_color": "#FBFDF9",
   "orientation": "portrait-primary",
   "icons": [
     {

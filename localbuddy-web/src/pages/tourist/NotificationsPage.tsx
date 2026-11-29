@@ -100,7 +100,7 @@ export const NotificationsPage: React.FC = () => {
               </div>
 
               {!n.isRead && (
-                <span className="px-2.5 py-0.5 rounded-full bg-primary text-surface text-label font-bold shrink-0">
+                <span className="px-2.5 py-0.5 rounded-full bg-accent text-surface text-label font-bold shrink-0">
                   Mới
                 </span>
               )}

@@ -224,7 +224,7 @@ export const BalancePaymentPage: React.FC = () => {
                 }}
                 className={`p-4 rounded-[12px] border text-left transition-all cursor-pointer ${
                   method === 'ONLINE'
-                    ? 'bg-primary text-surface border-ink font-bold shadow-xs'
+                    ? 'bg-accent text-surface border-ink font-bold shadow-xs'
                     : 'bg-surface text-ink border-line hover:border-primary'
                 }`}
               >
@@ -244,7 +244,7 @@ export const BalancePaymentPage: React.FC = () => {
                 }}
                 className={`p-4 rounded-[12px] border text-left transition-all cursor-pointer ${
                   method === 'CASH'
-                    ? 'bg-primary text-surface border-ink font-bold shadow-xs'
+                    ? 'bg-accent text-surface border-ink font-bold shadow-xs'
                     : 'bg-surface text-ink border-line hover:border-primary'
                 }`}
               >

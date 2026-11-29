@@ -106,7 +106,7 @@ export const FeeConfigPage: React.FC = () => {
                   }}
                   className={`py-3 rounded-xl font-extrabold text-base transition-all cursor-pointer border-2 ${
                     percentValue === pct
-                      ? 'bg-primary text-surface border-primary shadow-sm'
+                      ? 'bg-accent text-surface border-primary shadow-sm'
                       : 'bg-surface text-ink border-line hover:bg-surface-soft'
                   }`}
                 >

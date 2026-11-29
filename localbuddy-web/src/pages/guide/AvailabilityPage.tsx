@@ -156,7 +156,7 @@ export const AvailabilityPage: React.FC = () => {
                   onClick={() => setSelectedDate(d)}
                   className={`px-4 py-2 rounded-[10px] text-caption font-bold border transition-all cursor-pointer ${
                     selectedDate === d
-                      ? 'bg-primary text-surface border-ink'
+                      ? 'bg-accent text-surface border-ink'
                       : 'bg-surface-soft text-ink border-line hover:border-primary'
                   }`}
                 >

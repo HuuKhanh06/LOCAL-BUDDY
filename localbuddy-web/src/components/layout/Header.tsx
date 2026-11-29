@@ -57,7 +57,7 @@ export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role:
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-bg/95 backdrop-blur-md border-b border-line text-ink transition-colors">
+    <header className="sticky top-0 z-40 bg-surface backdrop-blur-md border-b border-line text-ink transition-colors">
       <div className="lb-container min-h-[var(--header-height)] py-3 flex items-center justify-between gap-3">
         {/* Logo Withlocals style */}
         <Link to="/" className="flex items-center shrink-0">
@@ -67,7 +67,7 @@ export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role:
         {/* Ô tìm nhanh */}
         <form
           onSubmit={handleQuickSearchSubmit}
-          className="hidden xl:flex items-center bg-surface/90 border border-line focus-within:border-primary rounded-full px-3.5 min-h-12 w-48 min-w-0 transition-all shadow-xs"
+          className="hidden xl:flex items-center bg-surface border border-control-line focus-within:border-primary rounded-full px-3.5 min-h-12 w-48 min-w-0 transition-all shadow-xs"
         >
           <Search className="w-5 h-5 text-muted shrink-0 mr-2" aria-hidden="true" />
           <input
@@ -87,7 +87,7 @@ export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role:
             className={clsx(
               'px-3.5 py-1.5 rounded-full transition-colors',
               location.pathname === '/'
-                ? 'bg-primary text-surface font-semibold shadow-xs'
+                ? 'bg-surface-soft text-heading font-semibold shadow-xs'
                 : 'text-muted hover:text-ink hover:bg-bg'
             )}
           >
@@ -98,7 +98,7 @@ export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role:
             className={clsx(
               'px-3.5 py-1.5 rounded-full transition-colors',
               location.pathname.startsWith('/how-it-works')
-                ? 'bg-primary text-surface font-semibold shadow-xs'
+                ? 'bg-surface-soft text-heading font-semibold shadow-xs'
                 : 'text-muted hover:text-ink hover:bg-bg'
             )}
           >
@@ -109,7 +109,7 @@ export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role:
             className={clsx(
               'px-3.5 py-1.5 rounded-full transition-colors',
               location.pathname.startsWith('/guides')
-                ? 'bg-primary text-surface font-semibold shadow-xs'
+                ? 'bg-surface-soft text-heading font-semibold shadow-xs'
                 : 'text-muted hover:text-ink hover:bg-bg'
             )}
           >
@@ -120,7 +120,7 @@ export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role:
             className={clsx(
               'px-3.5 py-1.5 rounded-full transition-colors',
               location.pathname.startsWith('/don')
-                ? 'bg-primary text-surface font-semibold shadow-xs'
+                ? 'bg-surface-soft text-heading font-semibold shadow-xs'
                 : 'text-muted hover:text-ink hover:bg-bg'
             )}
           >
@@ -156,7 +156,7 @@ export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role:
           >
             <Bell className="w-5 h-5" aria-hidden="true" />
             {unreadNotifsCount > 0 && (
-              <span className="absolute -top-1 -right-1 min-w-5 min-h-5 px-1 rounded-full bg-primary text-surface text-label font-bold flex items-center justify-center">
+              <span className="absolute -top-1 -right-1 min-w-5 min-h-5 px-1 rounded-full bg-accent text-surface text-label font-bold flex items-center justify-center">
                 {unreadNotifsCount}
               </span>
             )}
@@ -204,7 +204,7 @@ export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role:
               </Link>
               <Link
                 to="/dang-ky"
-                className="px-4 py-1.5 rounded-full bg-primary text-surface text-caption font-bold hover:bg-primary-dark shadow-xs transition-colors"
+                className="px-4 py-1.5 rounded-full bg-accent text-surface text-caption font-bold hover:bg-accent-hover shadow-xs transition-colors"
               >
                 {t('common_register')}
               </Link>
@@ -261,7 +261,7 @@ export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role:
               <Link
                 to="/dang-ky"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex-1 py-2 text-center rounded-full bg-primary text-surface text-caption font-bold shadow-xs"
+                className="flex-1 py-2 text-center rounded-full bg-accent text-surface text-caption font-bold shadow-xs"
               >
                 {t('common_register')}
               </Link>
@@ -340,7 +340,7 @@ export const DashboardSidebarContent: React.FC<{
   const { logout } = useBookingContext();
 
   return (
-    <div className="w-[252px] overflow-y-auto bg-[var(--lb-surface)] text-[var(--lb-text)] h-full flex flex-col justify-between p-4 border-r border-[var(--lb-border)] select-none">
+    <div className="w-[252px] overflow-y-auto bg-[var(--sidebar)] text-[var(--lb-text)] h-full flex flex-col justify-between p-4 border-r border-[var(--lb-border)] select-none">
       <div>
         <div className="flex items-center justify-between px-1 pb-4 border-b border-[var(--lb-border)] mb-4">
           <Link

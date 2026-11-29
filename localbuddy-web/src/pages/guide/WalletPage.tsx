@@ -179,7 +179,7 @@ export const WalletPage: React.FC = () => {
             <span className="text-label font-semibold uppercase tracking-wider text-muted">
               Số dư khả dụng (Có thể rút)
             </span>
-            <div className="w-9 h-9 rounded-lg bg-primary/20 flex items-center justify-center text-primary-dark">
+            <div className="w-9 h-9 rounded-lg bg-primary-dark/20 flex items-center justify-center text-primary-dark">
               <WalletIcon className="w-5 h-5" />
             </div>
           </div>
@@ -274,7 +274,7 @@ export const WalletPage: React.FC = () => {
           onClick={() => setActiveTab('ledger')}
           className={`px-4 py-2 rounded-[10px] text-caption font-bold transition-all cursor-pointer ${
             activeTab === 'ledger'
-              ? 'bg-primary text-surface shadow-xs'
+              ? 'bg-accent text-surface shadow-xs'
               : 'bg-surface text-muted hover:bg-bg/60 border border-line'
           }`}
         >
@@ -285,7 +285,7 @@ export const WalletPage: React.FC = () => {
           onClick={() => setActiveTab('withdrawals')}
           className={`px-4 py-2 rounded-[10px] text-caption font-bold transition-all cursor-pointer ${
             activeTab === 'withdrawals'
-              ? 'bg-primary text-surface shadow-xs'
+              ? 'bg-accent text-surface shadow-xs'
               : 'bg-surface text-muted hover:bg-bg/60 border border-line'
           }`}
         >
@@ -296,7 +296,7 @@ export const WalletPage: React.FC = () => {
           onClick={() => setActiveTab('simulator')}
           className={`px-4 py-2 rounded-[10px] text-caption font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
             activeTab === 'simulator'
-              ? 'bg-primary text-surface shadow-xs'
+              ? 'bg-accent text-surface shadow-xs'
               : 'bg-surface text-muted hover:bg-bg/60 border border-line'
           }`}
         >
@@ -585,7 +585,7 @@ export const WalletPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setAmountInput(String(wallet.availableBalance))}
-              className="px-3 py-1.5 rounded-lg bg-primary text-surface text-label font-bold hover:bg-primary-dark cursor-pointer"
+              className="px-3 py-1.5 rounded-lg bg-accent text-surface text-label font-bold hover:bg-accent-hover cursor-pointer"
             >
               Rút tối đa
             </button>

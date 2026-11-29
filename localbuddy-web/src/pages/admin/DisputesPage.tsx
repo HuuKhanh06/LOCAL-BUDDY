@@ -120,7 +120,7 @@ export const DisputesPage: React.FC = () => {
             onClick={() => setFilterStatus(tab.key)}
             className={`px-4 py-2 rounded-xl text-label font-bold transition-all cursor-pointer ${
               filterStatus === tab.key
-                ? 'bg-primary text-surface shadow-xs'
+                ? 'bg-accent text-surface shadow-xs'
                 : 'bg-surface text-muted hover:bg-surface-soft border border-line'
             }`}
           >

@@ -420,14 +420,14 @@ export const MyBookingsAndShiftsPage: React.FC = () => {
                                 size="sm"
                                 onClick={() => setReplyBookingId(b.id)}
                               >
-                                <Star size={20} aria-hidden="true" className="inline-block align-middle shrink-0 text-accent-label" fill="currentColor" /> Đánh giá hai chiều & Phản hồi khách
+                                <Star size={20} aria-hidden="true" className="inline-block align-middle shrink-0 text-rating" fill="currentColor" /> Đánh giá hai chiều & Phản hồi khách
                               </Button>
                             );
                           }
                           if (rev?.guideReply) {
                             return (
                               <span className="px-3 py-1 rounded-full bg-surface-soft text-ink border border-primary text-label font-bold">
-                                <Star size={20} aria-hidden="true" className="inline-block align-middle shrink-0 text-accent-label" fill="currentColor" /> Đã đánh giá hai chiều ({rev.touristRating}<Star size={20} aria-hidden="true" className="inline-block align-middle shrink-0 text-accent-label" fill="currentColor" />)
+                                <Star size={20} aria-hidden="true" className="inline-block align-middle shrink-0 text-rating" fill="currentColor" /> Đã đánh giá hai chiều ({rev.touristRating}<Star size={20} aria-hidden="true" className="inline-block align-middle shrink-0 text-rating" fill="currentColor" />)
                               </span>
                             );
                           }
@@ -547,11 +547,11 @@ export const MyBookingsAndShiftsPage: React.FC = () => {
                   onClick={() => setTouristStars(s)}
                   className={`w-10 h-10 rounded-[10px] text-lg font-bold border cursor-pointer ${
                     s <= touristStars
-                      ? 'bg-primary text-surface border-ink'
+                      ? 'bg-accent text-surface border-ink'
                       : 'bg-surface-soft text-muted border-line'
                   }`}
                 >
-                  <Star size={20} aria-hidden="true" className="inline-block align-middle shrink-0 text-accent-label" fill="currentColor" />
+                  <Star size={20} aria-hidden="true" className="inline-block align-middle shrink-0 text-rating" fill="currentColor" />
                 </button>
               ))}
               <span className="text-caption font-bold text-ink ml-1">

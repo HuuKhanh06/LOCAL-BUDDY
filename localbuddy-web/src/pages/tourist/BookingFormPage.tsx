@@ -219,7 +219,7 @@ export const BookingFormPage: React.FC = () => {
                   onClick={() => setMeetingLocation(spot)}
                   className={`px-3 py-1 rounded-full text-label font-medium border transition-colors cursor-pointer ${
                     meetingLocation === spot
-                      ? 'bg-primary text-surface border-primary'
+                      ? 'bg-accent text-surface border-primary'
                       : 'bg-surface text-ink border-line hover:border-primary'
                   }`}
                 >
@@ -281,7 +281,7 @@ export const BookingFormPage: React.FC = () => {
           {/* Nút hành động chính theo Mục [9]: "Gửi yêu cầu đặt lịch (chưa tính phí cho đến khi HDV chấp nhận)" */}
           <button
             type="submit"
-            className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-primary hover:bg-primary-dark text-surface font-bold text-caption shadow-md transition-colors cursor-pointer text-center"
+            className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-accent hover:bg-accent-hover text-surface font-bold text-caption shadow-md transition-colors cursor-pointer text-center"
           >
             Gửi yêu cầu đặt lịch (chưa tính phí cho đến khi HDV chấp nhận)
           </button>

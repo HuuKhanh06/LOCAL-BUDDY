@@ -87,7 +87,7 @@ export const ForgotPasswordPage: React.FC = () => {
     <div className="auth-page">
       <div className="bg-surface border border-line rounded-[16px] p-6 sm:p-8 shadow-md space-y-6">
         <div className="text-center space-y-2">
-          <div className="w-12 h-12 rounded-[12px] bg-primary text-surface flex items-center justify-center mx-auto">
+          <div className="w-12 h-12 rounded-[12px] bg-accent text-surface flex items-center justify-center mx-auto">
             {step === 'sent' ? <MailCheck className="w-6 h-6" aria-hidden="true" /> : <KeyRound className="w-6 h-6" aria-hidden="true" />}
           </div>
           <h1 className=" font-extrabold text-ink text-page">

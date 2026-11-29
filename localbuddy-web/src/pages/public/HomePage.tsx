@@ -214,71 +214,73 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="home-page bg-bg text-ink">
-      <section className="lb-container home-hero">
-        <div className="hero-copy">
-          <Link to="/how-it-works" className="hero-eyebrow">
-            <Logo variant="icon" size="sm" />
-            <span>Khám phá Đà Nẵng cùng Hướng dẫn viên bản địa</span>
-          </Link>
-          <h1 className="hero-title">
-            Trải nghiệm đầy mê hoặc,
-            <span>cùng người bản xứ tuyệt vời</span>
-          </h1>
-          <p className="hero-description">
-            Khám phá những góc nhìn mới tại Đà Nẵng, đồng hành theo giờ cùng Hướng dẫn viên am hiểu địa phương.
-          </p>
-          <form onSubmit={handleSearch} aria-label="Tìm Hướng dẫn viên tại Đà Nẵng" className="hero-search">
-            <div className="hero-search-field hero-search-area">
-              <MapPin aria-hidden="true" size={20} />
-              <div>
-                <label htmlFor="hp-search-area">Bạn muốn đi đâu?</label>
-                <select id="hp-search-area" value={selectedArea} onChange={(e) => setSelectedArea(e.target.value)}>
-                  <option value="">Toàn Đà Nẵng</option>
-                  {DANANG_AREAS.map((area) => <option key={area} value={area}>{area}</option>)}
-                </select>
-              </div>
-            </div>
-            <div className="hero-search-field">
-              <Calendar aria-hidden="true" size={20} />
-              <div>
-                <label htmlFor="hp-search-date">Ngày khởi hành</label>
-                <select id="hp-search-date" value={selectedDate} onChange={(e) => setSelectedDate(e.target.value)}>
-                  <option value="">Mọi ngày</option>
-                  {availableDates.map((d) => <option key={d} value={d}>{d.split('-').reverse().join('/')}</option>)}
-                </select>
-              </div>
-            </div>
-            <div className="hero-search-field">
-              <Clock aria-hidden="true" size={20} />
-              <div>
-                <label htmlFor="hp-search-hours">Thời lượng</label>
-                <select id="hp-search-hours" value={selectedHours} onChange={(e) => setSelectedHours(e.target.value)}>
-                  {[1, 2, 3, 4, 6, 8].map((h) => <option key={h} value={h}>{h} giờ</option>)}
-                </select>
-              </div>
-            </div>
-            <button type="submit" className="hero-search-submit">
-              <Search size={20} aria-hidden="true" /> Tìm kiếm
-            </button>
-          </form>
-          <div className="hero-reassurance">
-            <span><ShieldCheck size={18} aria-hidden="true" /> Hồ sơ Hướng dẫn viên đã xác thực</span>
-            <span><Clock size={18} aria-hidden="true" /> Chủ động chọn lịch đồng hành</span>
-          </div>
-        </div>
-        <div className="hero-destinations">
-          <div className="hero-mosaic">
-            {[DESTINATION_CARDS[0], DESTINATION_CARDS[4], DESTINATION_CARDS[5], DESTINATION_CARDS[2]].map((item, index) => (
-              <Link to={`/guides?area=${encodeURIComponent(item.areaParam)}`} className={`hero-photo hero-photo-${index + 1}`} key={item.id}>
-                <img src={item.image} alt={item.destination} loading={index < 2 ? 'eager' : 'lazy'} />
-                <div className="hero-photo-caption">
-                  <span>{index < 2 ? 'Khám phá cùng HDV' : 'Góc nhìn địa phương'}</span>
-                  <h3>{item.destination}</h3>
+      <section className="home-hero-band">
+        <div className="lb-container home-hero">
+          <div className="hero-copy">
+            <Link to="/how-it-works" className="hero-eyebrow">
+              <Logo variant="icon" size="sm" />
+              <span>Khám phá Đà Nẵng cùng Hướng dẫn viên bản địa</span>
+            </Link>
+            <h1 className="hero-title">
+              Trải nghiệm đầy mê hoặc,
+              <span>cùng người bản xứ tuyệt vời</span>
+            </h1>
+            <p className="hero-description">
+              Khám phá những góc nhìn mới tại Đà Nẵng, đồng hành theo giờ cùng Hướng dẫn viên am hiểu địa phương.
+            </p>
+            <form onSubmit={handleSearch} aria-label="Tìm Hướng dẫn viên tại Đà Nẵng" className="hero-search">
+              <div className="hero-search-field hero-search-area">
+                <MapPin aria-hidden="true" size={20} />
+                <div>
+                  <label htmlFor="hp-search-area">Bạn muốn đi đâu?</label>
+                  <select id="hp-search-area" value={selectedArea} onChange={(e) => setSelectedArea(e.target.value)}>
+                    <option value="">Toàn Đà Nẵng</option>
+                    {DANANG_AREAS.map((area) => <option key={area} value={area}>{area}</option>)}
+                  </select>
                 </div>
-              </Link>
-            ))}
+              </div>
+              <div className="hero-search-field">
+                <Calendar aria-hidden="true" size={20} />
+                <div>
+                  <label htmlFor="hp-search-date">Ngày khởi hành</label>
+                  <select id="hp-search-date" value={selectedDate} onChange={(e) => setSelectedDate(e.target.value)}>
+                    <option value="">Mọi ngày</option>
+                    {availableDates.map((d) => <option key={d} value={d}>{d.split('-').reverse().join('/')}</option>)}
+                  </select>
+                </div>
+              </div>
+              <div className="hero-search-field">
+                <Clock aria-hidden="true" size={20} />
+                <div>
+                  <label htmlFor="hp-search-hours">Thời lượng</label>
+                  <select id="hp-search-hours" value={selectedHours} onChange={(e) => setSelectedHours(e.target.value)}>
+                    {[1, 2, 3, 4, 6, 8].map((h) => <option key={h} value={h}>{h} giờ</option>)}
+                  </select>
+                </div>
+              </div>
+              <button type="submit" className="hero-search-submit">
+                <Search size={20} aria-hidden="true" /> Tìm kiếm
+              </button>
+            </form>
+            <div className="hero-reassurance">
+              <span><ShieldCheck size={18} aria-hidden="true" /> Hồ sơ Hướng dẫn viên đã xác thực</span>
+              <span><Clock size={18} aria-hidden="true" /> Chủ động chọn lịch đồng hành</span>
+            </div>
           </div>
-          <Link to="/guides" className="hero-region"><MapPin size={16} aria-hidden="true" /> Đà Nẵng, Việt Nam</Link>
+          <div className="hero-destinations">
+            <div className="hero-mosaic">
+              {[DESTINATION_CARDS[0], DESTINATION_CARDS[4], DESTINATION_CARDS[5], DESTINATION_CARDS[2]].map((item, index) => (
+                <Link to={`/guides?area=${encodeURIComponent(item.areaParam)}`} className={`hero-photo hero-photo-${index + 1}`} key={item.id}>
+                  <img src={item.image} alt={item.destination} loading={index < 2 ? 'eager' : 'lazy'} />
+                  <div className="hero-photo-caption">
+                    <span>{index < 2 ? 'Khám phá cùng HDV' : 'Góc nhìn địa phương'}</span>
+                    <h3>{item.destination}</h3>
+                  </div>
+                </Link>
+              ))}
+            </div>
+            <Link to="/guides" className="hero-region"><MapPin size={16} aria-hidden="true" /> Đà Nẵng, Việt Nam</Link>
+          </div>
         </div>
       </section>
 
@@ -341,7 +343,7 @@ export const HomePage: React.FC = () => {
 
                   <button
                     type="button"
-                    className="px-4 py-2.5 rounded-xl bg-primary hover:bg-primary-dark text-surface text-label font-bold shadow-xs transition-colors cursor-pointer"
+                    className="px-4 py-2.5 rounded-xl bg-accent hover:bg-accent-hover text-surface text-label font-bold shadow-xs transition-colors cursor-pointer"
                   >
                     Khám phá điểm đến
                   </button>
@@ -400,7 +402,7 @@ export const HomePage: React.FC = () => {
 
                   <button
                     type="button"
-                    className="px-4 py-2 rounded-xl bg-surface hover:bg-bg border border-primary text-primary-dark font-bold text-label shadow-xs transition-colors cursor-pointer group-hover:bg-primary group-hover:text-surface"
+                    className="px-4 py-2 rounded-xl bg-surface hover:bg-bg border border-primary text-primary-dark font-bold text-label shadow-xs transition-colors cursor-pointer group-hover:bg-accent-hover group-hover:text-surface"
                   >
                     Khám phá trải nghiệm
                   </button>
@@ -467,7 +469,7 @@ export const HomePage: React.FC = () => {
           <div className="text-center pt-2">
             <Link
               to="/how-it-works"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary hover:bg-primary-dark text-surface font-bold text-caption shadow-xs transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent hover:bg-accent-hover text-surface font-bold text-caption shadow-xs transition-all"
             >
               <span>Xem hướng dẫn chi tiết trang giới thiệu</span>
               <ArrowRight className="w-5 h-5" aria-hidden="true" />
@@ -603,7 +605,7 @@ export const HomePage: React.FC = () => {
                   className="bg-surface border border-line rounded-[24px] p-6 space-y-4 flex flex-col justify-between shadow-xs"
                 >
                   <div className="space-y-2">
-                    <div className="flex items-center gap-1 text-accent-label text-caption">
+                    <div className="flex items-center gap-1 text-rating text-caption">
                       <RatingStars value={rev.stars} />
                     </div>
                     <p className="text-body text-muted leading-relaxed italic">
@@ -645,7 +647,7 @@ export const HomePage: React.FC = () => {
           <div className="shrink-0">
             <Link
               to="/dang-ky?role=guide"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-primary hover:bg-primary-dark text-surface text-caption font-bold shadow-md transition-all transform hover:scale-105"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-accent hover:bg-accent-hover text-surface text-caption font-bold shadow-md transition-all transform hover:scale-105"
             >
               <span>Đăng ký làm Hướng dẫn viên ngay</span>
               <ArrowRight className="w-5 h-5" aria-hidden="true" />

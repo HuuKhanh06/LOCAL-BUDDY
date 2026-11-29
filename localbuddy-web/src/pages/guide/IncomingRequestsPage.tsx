@@ -257,7 +257,7 @@ export const IncomingRequestsPage: React.FC = () => {
                   onClick={() => setRejectReason(r)}
                   className={`px-2.5 py-1 rounded-full text-label font-semibold border cursor-pointer ${
                     rejectReason === r
-                      ? 'bg-primary text-surface border-ink'
+                      ? 'bg-accent text-surface border-ink'
                       : 'bg-surface-soft text-ink border-line'
                   }`}
                 >

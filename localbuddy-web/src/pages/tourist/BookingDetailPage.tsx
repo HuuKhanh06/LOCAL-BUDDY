@@ -303,7 +303,7 @@ export const BookingDetailPage: React.FC = () => {
                   expirePendingBooking(booking.id);
                   showToast('Đã giả lập quá hạn 24h HDV không phản hồi -> Đơn tự động hủy!', 'warning');
                 }}
-                className="px-2.5 py-1.5 rounded-xl bg-primary hover:bg-primary-dark text-surface text-label font-bold cursor-pointer transition-colors shadow-xs"
+                className="px-2.5 py-1.5 rounded-xl bg-accent hover:bg-accent-hover text-surface text-label font-bold cursor-pointer transition-colors shadow-xs"
               >
                  Tua hết 24h
               </button>
@@ -331,7 +331,7 @@ export const BookingDetailPage: React.FC = () => {
                 size="sm"
                 variant="primary"
                 onClick={() => navigate(`/don/${booking.id}/dat-coc`)}
-                className="bg-primary hover:bg-primary-dark text-surface font-bold"
+                className="bg-accent hover:bg-accent-hover text-surface font-bold"
               >
                 <CreditCard size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Đặt cọc 30% ngay
               </Button>
@@ -505,7 +505,7 @@ export const BookingDetailPage: React.FC = () => {
             <h3 className=" font-bold text-ink text-card">
               Đánh giá của bạn cho chuyến đi này
             </h3>
-            <span className="text-accent-label font-bold">
+            <span className="text-ink font-bold">
               <RatingStars value={existingReview.stars} /> ({existingReview.stars}/5 sao)
             </span>
           </div>
@@ -578,7 +578,7 @@ export const BookingDetailPage: React.FC = () => {
 
           <ol className="relative border-l-2 border-primary ml-3 space-y-4 text-caption py-1">
             <li className="ml-5">
-              <div className="absolute w-3 h-3 bg-primary rounded-full -left-[7px] mt-1 ring-4 ring-warning-line" />
+              <div className="absolute w-3 h-3 bg-accent rounded-full -left-[7px] mt-1 ring-4 ring-warning-line" />
               <div className="font-bold text-ink">
                 Khởi tạo yêu cầu đặt lịch
               </div>
@@ -589,7 +589,7 @@ export const BookingDetailPage: React.FC = () => {
 
             {booking.acceptedAt && (
               <li className="ml-5">
-                <div className="absolute w-3 h-3 bg-primary rounded-full -left-[7px] mt-1 ring-4 ring-surface-soft" />
+                <div className="absolute w-3 h-3 bg-accent rounded-full -left-[7px] mt-1 ring-4 ring-surface-soft" />
                 <div className="font-bold text-ink">
                   Hướng dẫn viên chấp nhận & Giữ chỗ nguyên tử
                 </div>
@@ -613,7 +613,7 @@ export const BookingDetailPage: React.FC = () => {
 
             {booking.completionRequestedAt && (
               <li className="ml-5">
-                <div className="absolute w-3 h-3 bg-primary rounded-full -left-[7px] mt-1 ring-4 ring-surface-soft" />
+                <div className="absolute w-3 h-3 bg-accent rounded-full -left-[7px] mt-1 ring-4 ring-surface-soft" />
                 <div className="font-bold text-ink">
                   Hướng dẫn viên gửi yêu cầu xác nhận hoàn thành tour
                 </div>
@@ -678,7 +678,7 @@ export const BookingDetailPage: React.FC = () => {
                 onClick={() => handleActionClick(act.key)}
                 className={
                   act.variant === 'primary'
-                    ? 'bg-primary hover:bg-primary-dark text-surface font-bold'
+                    ? 'bg-accent hover:bg-accent-hover text-surface font-bold'
                     : ''
                 }
               >
@@ -726,7 +726,7 @@ export const BookingDetailPage: React.FC = () => {
                         onClick={() => setSimulatedDelta(opt.val)}
                         className={`px-2.5 py-1 rounded-full text-label font-bold border cursor-pointer ${
                           simulatedDelta === opt.val
-                            ? 'bg-primary text-surface border-primary'
+                            ? 'bg-accent text-surface border-primary'
                             : 'bg-surface text-ink border-line'
                         }`}
                       >
@@ -783,7 +783,7 @@ export const BookingDetailPage: React.FC = () => {
                   onClick={() => setCancelReason(preset)}
                   className={`px-2.5 py-1 rounded-full text-label font-semibold border cursor-pointer ${
                     cancelReason === preset
-                      ? 'bg-primary text-surface border-primary'
+                      ? 'bg-accent text-surface border-primary'
                       : 'bg-bg text-ink border-line'
                   }`}
                 >
@@ -884,7 +884,7 @@ export const BookingDetailPage: React.FC = () => {
             <Button
               variant="primary"
               onClick={handleConfirmReview}
-              className="bg-primary hover:bg-primary-dark text-surface font-bold"
+              className="bg-accent hover:bg-accent-hover text-surface font-bold"
             >
               Gửi đánh giá xác thực
             </Button>
@@ -904,11 +904,11 @@ export const BookingDetailPage: React.FC = () => {
                   onClick={() => setReviewStars(s)}
                   className={`w-11 h-11 rounded-2xl text-xl font-bold border transition-all cursor-pointer ${
                     s <= reviewStars
-                      ? 'bg-primary text-surface border-primary'
+                      ? 'bg-accent text-surface border-primary'
                       : 'bg-surface-soft text-muted border-line'
                   }`}
                 >
-                  <Star size={20} aria-hidden="true" className="inline-block align-middle shrink-0 text-accent-label" fill="currentColor" />
+                  <Star size={20} aria-hidden="true" className="inline-block align-middle shrink-0 text-rating" fill="currentColor" />
                 </button>
               ))}
               <span className="ml-2 text-caption font-bold text-ink">

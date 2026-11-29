@@ -63,7 +63,7 @@ export const GuideCard: React.FC<GuideCardProps> = ({
         )}
 
         {totalReviews > 0 && avgRating > 0 && <div className="absolute top-3.5 right-3.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface/95 text-ink border border-line text-label font-bold shadow-xs">
-          <span className="text-accent-label"><Star size={20} aria-hidden="true" className="inline-block align-middle shrink-0 text-accent-label" fill="currentColor" /></span>
+          <span className="text-rating"><Star size={20} aria-hidden="true" className="inline-block align-middle shrink-0 text-rating" fill="currentColor" /></span>
           <span className="tabular-nums">{avgRating.toFixed(1)}</span>
           <span className="text-muted font-normal">({totalReviews})</span>
         </div>}

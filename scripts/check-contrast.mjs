@@ -12,10 +12,11 @@ const luminance = hex => {
 };
 const pairs = [
   ['ink', 'bg'], ['ink', 'surface'], ['muted', 'bg'], ['muted', 'surface'],
-  ['primary-dark', 'bg'], ['primary-dark', 'surface-soft'], ['surface', 'primary'],
-  ['surface', 'primary-dark'], ['ink', 'accent'], ['ink', 'accent-hover'],
+  ['primary-dark', 'bg'], ['primary-dark', 'surface-soft'], ['heading', 'surface-soft'],
+  ['surface', 'primary-dark'], ['surface', 'accent'], ['surface', 'accent-hover'],
   ['success', 'success-bg'], ['warning', 'warning-bg'], ['danger', 'danger-bg'],
-  ['surface', 'danger'], ['primary', 'bg', 3],
+  ['surface', 'danger'], ['primary', 'hero-bg', 3], ['hero-text', 'hero-bg'],
+  ['surface', 'footer-bg'], ['footer-text', 'footer-bg'], ['footer-muted', 'footer-bg'],
 ];
 let failed = false;
 for (const [foreground, background, minimum = 4.5] of pairs) {

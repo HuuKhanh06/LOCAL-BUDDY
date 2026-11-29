@@ -285,7 +285,7 @@ export const ReportsPage: React.FC = () => {
           >
             <span><Scale size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Hàng đợi đối soát</span>
             {pendingReconcileBookings.length > 0 && (
-              <span className="px-1.5 py-0.5 rounded-full bg-primary text-surface text-label font-extrabold">
+              <span className="px-1.5 py-0.5 rounded-full bg-accent text-surface text-label font-extrabold">
                 {pendingReconcileBookings.length}
               </span>
             )}
@@ -318,7 +318,7 @@ export const ReportsPage: React.FC = () => {
                   onClick={() => setPeriodFilter(p)}
                   className={`px-3 py-1.5 rounded-xl text-label font-bold transition-all cursor-pointer border ${
                     periodFilter === p
-                      ? 'bg-primary text-surface border-primary'
+                      ? 'bg-accent text-surface border-primary'
                       : 'bg-surface text-ink border-line hover:border-primary'
                   }`}
                 >
@@ -410,7 +410,7 @@ export const ReportsPage: React.FC = () => {
                   {
                     label: 'Đã xác nhận / Đang tour ',
                     count: bookings.filter((b) => b.bookingStatus === 'CONFIRMED').length,
-                    color: 'bg-primary',
+                    color: 'bg-accent',
                   },
                   {
                     label: 'Chờ duyệt / Giữ cọc 15p',
@@ -507,7 +507,7 @@ export const ReportsPage: React.FC = () => {
                         </td>
                         <td className="py-3.5 px-3 text-center">
                           <span className="inline-flex items-center gap-1 font-bold text-ink text-label">
-                            <Star className="w-5 h-5 fill-accent-label text-accent-label" aria-hidden="true" />
+                            <Star className="w-5 h-5 fill-current text-rating" aria-hidden="true" />
                             {item.profile.avgRating > 0 ? item.profile.avgRating.toFixed(1) : 'Mới'}
                           </span>
                         </td>
@@ -660,7 +660,7 @@ export const ReportsPage: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => setReconcileModalBookingId(b.id)}
-                                className="px-2.5 py-1.5 rounded-xl bg-primary hover:bg-primary-dark text-surface font-bold transition-colors cursor-pointer"
+                                className="px-2.5 py-1.5 rounded-xl bg-accent hover:bg-accent-hover text-surface font-bold transition-colors cursor-pointer"
                               >
                                 Xác nhận đối soát
                               </button>
@@ -702,7 +702,7 @@ export const ReportsPage: React.FC = () => {
                     onClick={() => setStatusFilter(st)}
                     className={`px-3 py-1.5 rounded-xl text-label font-bold shrink-0 transition-all cursor-pointer border ${
                       statusFilter === st
-                        ? 'bg-primary text-surface border-primary'
+                        ? 'bg-accent text-surface border-primary'
                         : 'bg-surface text-ink border-line hover:border-primary'
                     }`}
                   >
@@ -809,7 +809,7 @@ export const ReportsPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handleConfirmReconcile(reconcileModalBookingId)}
-                className="px-4 py-2 rounded-xl text-label font-bold bg-primary text-surface hover:bg-primary-dark"
+                className="px-4 py-2 rounded-xl text-label font-bold bg-accent text-surface hover:bg-accent-hover"
               >
                 Xác nhận hoàn tất đối soát
               </button>

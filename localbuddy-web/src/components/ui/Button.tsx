@@ -1,5 +1,5 @@
 // components/ui/Button.tsx
-// Nút bấm theo chuẩn thiết kế [10]: Cam var(--primary), Nền var(--ink), Bo góc 12px
+// Nút xanh và chữ trắng theo bảng màu Flower Lantern Spa.
 
 import React from 'react';
 import { clsx } from 'clsx';
@@ -17,7 +17,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-accent text-ink font-bold hover:bg-accent-hover active:scale-[0.98] shadow-sm focus-visible:ring-[var(--lb-blue)] disabled:opacity-50 disabled:cursor-not-allowed',
+    'bg-accent text-surface font-bold hover:bg-accent-hover active:scale-[0.98] shadow-sm focus-visible:ring-[var(--lb-blue)] disabled:opacity-50 disabled:cursor-not-allowed',
   secondary:
     'bg-[var(--lb-surface-2)] text-[var(--lb-text)] font-semibold border border-[var(--lb-border)] hover:bg-[var(--lb-surface)] active:scale-[0.98] focus-visible:ring-[var(--lb-blue)]',
   outline:

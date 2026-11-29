@@ -200,7 +200,7 @@ export const GuideProfilePage: React.FC = () => {
             <div className="grid grid-cols-4 gap-2 pt-4 border-t border-line text-center">
               <div>
                 <strong className="block text-body font-extrabold text-ink">
-                  <Star size={20} aria-hidden="true" className="inline-block align-middle shrink-0 text-accent-label" fill="currentColor" /> {profile.avgRating.toFixed(1)}
+                  <Star size={20} aria-hidden="true" className="inline-block align-middle shrink-0 text-rating" fill="currentColor" /> {profile.avgRating.toFixed(1)}
                 </strong>
                 <span className="text-label text-muted">{profile.totalReviews} đánh giá</span>
               </div>
@@ -321,7 +321,7 @@ export const GuideProfilePage: React.FC = () => {
                 Đánh giá từ du khách ({guideReviews.length})
               </h2>
               <span className="text-caption font-bold text-ink">
-                <Star size={20} aria-hidden="true" className="inline-block align-middle shrink-0 text-accent-label" fill="currentColor" /> {profile.avgRating.toFixed(1)} / 5.0
+                <Star size={20} aria-hidden="true" className="inline-block align-middle shrink-0 text-rating" fill="currentColor" /> {profile.avgRating.toFixed(1)} / 5.0
               </span>
             </div>
 
@@ -339,7 +339,7 @@ export const GuideProfilePage: React.FC = () => {
                         <strong className="text-ink">
                           {reviewer?.fullName || 'Du khách'}
                         </strong>
-                        <span className="font-bold text-accent-label">
+                        <span className="font-bold text-rating">
                           <RatingStars value={rev.stars} />
                         </span>
                       </div>
@@ -422,7 +422,7 @@ export const GuideProfilePage: React.FC = () => {
               size="lg"
               disabled={!selectedSlot}
               onClick={handleProceedBooking}
-              className="w-full bg-primary hover:bg-primary-dark text-surface py-3.5 rounded-2xl font-bold shadow-md cursor-pointer"
+              className="w-full bg-accent hover:bg-accent-hover text-surface py-3.5 rounded-2xl font-bold shadow-md cursor-pointer"
             >
               {selectedSlot
                 ? `Tiếp tục đặt khung ${selectedSlot.startTime} – ${selectedSlot.endTime}`
@@ -471,7 +471,7 @@ export const GuideProfilePage: React.FC = () => {
           type="button"
           variant="primary"
           size="md"
-          className="bg-primary hover:bg-primary-dark text-surface font-bold px-5"
+          className="bg-accent hover:bg-accent-hover text-surface font-bold px-5"
           onClick={() => {
             if (selectedSlot) {
               handleProceedBooking();

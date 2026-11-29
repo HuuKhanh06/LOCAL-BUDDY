@@ -197,7 +197,7 @@ export const ProfileAndPricePage: React.FC = () => {
                   onClick={() => toggleChip(areas, area, setAreas)}
                   className={`px-3 py-1.5 rounded-full text-caption font-bold border transition-all cursor-pointer ${
                     active
-                      ? 'bg-primary text-surface border-ink'
+                      ? 'bg-accent text-surface border-ink'
                       : 'bg-surface-soft text-muted border-line'
                   }`}
                 >
@@ -224,7 +224,7 @@ export const ProfileAndPricePage: React.FC = () => {
                   onClick={() => toggleChip(languages, lang, setLanguages)}
                   className={`px-3 py-1.5 rounded-full text-caption font-bold border transition-all cursor-pointer ${
                     active
-                      ? 'bg-primary text-surface border-ink'
+                      ? 'bg-accent text-surface border-ink'
                       : 'bg-surface-soft text-muted border-line'
                   }`}
                 >
@@ -251,7 +251,7 @@ export const ProfileAndPricePage: React.FC = () => {
                   onClick={() => toggleChip(skills, skill, setSkills)}
                   className={`px-3 py-1.5 rounded-full text-caption font-bold border transition-all cursor-pointer ${
                     active
-                      ? 'bg-primary text-surface border-ink'
+                      ? 'bg-accent text-surface border-ink'
                       : 'bg-surface-soft text-muted border-line'
                   }`}
                 >

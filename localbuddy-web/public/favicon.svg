@@ -8,28 +8,28 @@
 
         <path
           d="M 18 3 C 9.716 3 3 9.716 3 18 C 3 26.284 9.716 33 18 33 C 24.3 33 29.6 29.1 31.8 23.5 C 33.2 20 34.8 20 36.2 23.5 C 38.4 29.1 43.7 33 50 33 C 58.284 33 65 26.284 65 18 C 65 9.716 58.284 3 50 3 C 43.7 3 38.4 6.9 36.2 12.5 C 34.8 16 33.2 16 31.8 12.5 C 29.6 6.9 24.3 3 18 3 Z"
-          stroke="#DB2777"
+          stroke="#1F4B33"
           stroke-width="4"
           stroke-linejoin="round"
           fill="none"
         />
 
-        <circle cx="13.5" cy="14" r="2.2" fill="#DB2777" />
-        <circle cx="22.5" cy="14" r="2.2" fill="#DB2777" />
+        <circle cx="13.5" cy="14" r="2.2" fill="#1F4B33" />
+        <circle cx="22.5" cy="14" r="2.2" fill="#1F4B33" />
         <path
           d="M 11.5 19 C 11.5 19 14 25 18 25 C 22 25 24.5 19 24.5 19"
-          stroke="#DB2777"
+          stroke="#1F4B33"
           stroke-width="2.4"
           stroke-linecap="round"
           fill="none"
         />
 
 
-        <circle cx="45.5" cy="14" r="2.2" fill="#DB2777" />
-        <circle cx="54.5" cy="14" r="2.2" fill="#DB2777" />
+        <circle cx="45.5" cy="14" r="2.2" fill="#1F4B33" />
+        <circle cx="54.5" cy="14" r="2.2" fill="#1F4B33" />
         <path
           d="M 43.5 19 C 43.5 19 46 25 50 25 C 54 25 56.5 19 56.5 19"
-          stroke="#DB2777"
+          stroke="#1F4B33"
           stroke-width="2.4"
           stroke-linecap="round"
           fill="none"

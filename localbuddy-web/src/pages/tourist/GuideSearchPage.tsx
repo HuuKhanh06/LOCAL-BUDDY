@@ -305,7 +305,7 @@ export const GuideSearchPage: React.FC = () => {
           }
           className="px-3.5 h-10 rounded-full bg-surface-soft border border-line text-caption text-ink"
         >
-          <option value="rating"><Star size={20} aria-hidden="true" className="inline-block align-middle shrink-0 text-accent-label" fill="currentColor" /> Đánh giá cao</option>
+          <option value="rating"><Star size={20} aria-hidden="true" className="inline-block align-middle shrink-0 text-rating" fill="currentColor" /> Đánh giá cao</option>
           <option value="price_asc">Giá thấp cao</option>
           <option value="price_desc">Giá cao thấp</option>
         </select>

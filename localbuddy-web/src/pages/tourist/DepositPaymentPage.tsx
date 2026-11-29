@@ -302,7 +302,7 @@ export const DepositPaymentPage: React.FC = () => {
                   onClick={() => setGateway(item.id)}
                   className={`p-3.5 rounded-[12px] border text-left transition-all cursor-pointer ${
                     gateway === item.id
-                      ? 'bg-primary text-surface border-ink font-bold shadow-xs'
+                      ? 'bg-accent text-surface border-ink font-bold shadow-xs'
                       : 'bg-surface text-ink border-line hover:border-primary'
                   }`}
                 >
