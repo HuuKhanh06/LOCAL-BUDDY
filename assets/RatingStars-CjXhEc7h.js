@@ -1,0 +1,1 @@
+import{r as e,t}from"./jsx-runtime-CK4DonMK.js";import{j as n}from"./index-C5FFC9Nz.js";e();var r=t(),i=({value:e})=>(0,r.jsx)(`span`,{className:`inline-flex items-center gap-1 text-rating`,"aria-label":`${e} trên 5 sao`,children:Array.from({length:Math.max(0,Math.min(5,Math.round(e)))},(e,t)=>(0,r.jsx)(n,{size:18,fill:`currentColor`,"aria-hidden":`true`},t))});export{i as t};
