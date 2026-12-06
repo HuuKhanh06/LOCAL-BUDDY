@@ -1,13 +1,14 @@
 // pages/tourist/ForgotPasswordPage.tsx
 // Luồng Quên mật khẩu, Đặt lại mật khẩu & Xác minh Email bằng Supabase Auth (Giai đoạn 3.1)
-import React, { useState } from 'react';
+import React, { useState, useSyncExternalStore } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { KeyRound, MailCheck, ArrowLeft, ShieldAlert, Check, TriangleAlert } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
 import { useBookingContext } from '../../context/BookingContext';
 import { useToast } from '../../components/ui/Toast';
-import { supabaseAuthApi } from '../../lib/supabase';
+import { hasRecoverySession, subscribeRecovery, supabase, supabaseAuthApi } from '../../lib/supabase';
+import { isDemoMode } from '../../lib/runtimeMode';
 
 export const ForgotPasswordPage: React.FC = () => {
   const navigate = useNavigate();
@@ -15,10 +16,12 @@ export const ForgotPasswordPage: React.FC = () => {
   const { allUsers } = useBookingContext();
   const { showToast } = useToast();
 
-  const initialMode = searchParams.get('mode') === 'reset' ? 'reset' : 'request';
-  const [step, setStep] = useState<'request' | 'sent' | 'reset'>(initialMode);
+  const recovery = useSyncExternalStore(subscribeRecovery, hasRecoverySession);
+  const initialMode = isDemoMode && searchParams.get('mode') === 'reset' ? 'reset' : 'request';
+  const [formStep, setStep] = useState<'request' | 'sent' | 'reset'>(initialMode);
+  const step = recovery ? 'reset' : formStep;
 
-  const [email, setEmail] = useState('huan.duong@gmail.com');
+  const [email, setEmail] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -34,7 +37,7 @@ export const ForgotPasswordPage: React.FC = () => {
       return;
     }
 
-    const matchedUser = allUsers.find((u) => u.email.toLowerCase() === trimmed);
+    const matchedUser = isDemoMode ? allUsers.find((u) => u.email.toLowerCase() === trimmed) : undefined;
     if (matchedUser?.isLocked) {
       setErrorMsg(
         `Tài khoản "${matchedUser.fullName}" đang bị tạm khóa do vi phạm chính sách (${matchedUser.violationCount} lần). Vui lòng liên hệ Quản trị viên Đà Nẵng.`
@@ -77,6 +80,7 @@ export const ForgotPasswordPage: React.FC = () => {
         return;
       }
       showToast(res.message, 'success');
+      if (!isDemoMode && supabase) await supabase.auth.signOut({ scope: 'local' });
       navigate('/dang-nhap?reset_success=1');
     } finally {
       setIsSubmitting(false);
@@ -101,13 +105,16 @@ export const ForgotPasswordPage: React.FC = () => {
             {step === 'reset'
               ? 'Nhập mật khẩu mới an toàn cho tài khoản của bạn.'
               : step === 'sent'
-                ? `Chúng tôi đã gửi liên kết đặt lại mật khẩu tới ${email}.`
+                ? 'Vui lòng mở liên kết trong email khôi phục.'
                 : 'Nhập email đã đăng ký để nhận liên kết đặt lại mật khẩu qua Supabase Auth.'}
           </p>
         </div>
 
         {step === 'request' && (
           <form onSubmit={(e) => void handleRequestReset(e)} className="space-y-4">
+            {searchParams.get('mode') === 'reset' && !isDemoMode && (
+              <p role="status">Nếu liên kết đã hết hạn, hãy yêu cầu một email mới.</p>
+            )}
             <Input
               label="Địa chỉ Email đã đăng ký *"
               type="email"
@@ -133,11 +140,11 @@ export const ForgotPasswordPage: React.FC = () => {
         {step === 'sent' && (
           <div className="space-y-4">
             <div className="p-4 rounded-[12px] bg-success-bg border border-success-line text-label text-success leading-relaxed">
-              <Check size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Liên kết khôi phục có hiệu lực trong <strong>15 phút</strong>. Nếu chưa thấy email, hãy kiểm tra thư mục Quảng cáo / Spam hoặc bấm nút bên dưới để mở ngay bước đặt lại mật khẩu mới.
+              <Check size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Nếu chưa thấy email, hãy kiểm tra thư mục thư rác.
             </div>
-            <Button variant="primary" fullWidth onClick={() => setStep('reset')}>
+            {isDemoMode && <Button variant="primary" fullWidth onClick={() => setStep('reset')}>
               Mở biểu mẫu Đặt lại mật khẩu mới
-            </Button>
+            </Button>}
             <Button variant="secondary" fullWidth onClick={() => setStep('request')}>
               Gửi lại bằng địa chỉ email khác
             </Button>

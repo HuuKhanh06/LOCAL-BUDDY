@@ -1,4 +1,4 @@
-import { Wallet, Hourglass, Banknote, Calendar, Clock, Users, MapPin, FileText, MessageCircle, TriangleAlert, X, Check, Star } from 'lucide-react';
+import { Wallet, Hourglass, Banknote, Calendar, Clock, Users, MapPin, FileText, TriangleAlert, X, Check, Star } from 'lucide-react';
 // pages/guide/MyBookingsAndShiftsPage.tsx
 // Quản lý toàn bộ Đơn & Ca dẫn khách của Hướng dẫn viên:
 // - Bấm "Yêu cầu xác nhận hoàn thành"  -> mở cửa sổ 24 giờ cho khách xác nhận  hoặc khiếu nại
@@ -336,17 +336,7 @@ export const MyBookingsAndShiftsPage: React.FC = () => {
                 />
 
                 {/* Thanh hành động của HDV */}
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-line">
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    onClick={() =>
-                      navigate(`/guide/tin-nhan?partner=${b.touristId}&bookingId=${b.id}`)
-                    }
-                  >
-                    <MessageCircle size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Nhắn tin với khách
-                  </Button>
-
+                <div className="flex flex-wrap items-center justify-end gap-3 pt-3 border-t border-line">
                   <div className="flex flex-wrap items-center gap-3">
                     {b.bookingStatus === 'PENDING' && (
                       <Button

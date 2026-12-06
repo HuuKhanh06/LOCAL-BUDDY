@@ -2,7 +2,7 @@ import { Calendar, Clock, MapPin, TriangleAlert } from 'lucide-react';
 // pages/tourist/BookingFormPage.tsx
 // Thiết kế theo Mục [9] THAM KHẢO UI:
 // Gửi yêu cầu: chọn ngày lưới giờ rảnh số giờ địa điểm hẹn số khách ghi chú tóm tắt tiền
-// "Gửi yêu cầu đặt lịch (chưa tính phí cho đến khi HDV chấp nhận)"
+// "Gửi yêu cầu"
 // Tuân thủ:
 // - Bắt buộc nhập cả Địa điểm hẹn và Ghi chú yêu cầu + chip gợi ý điểm đón Đà Nẵng
 // - Khung giờ VẪN GIỮ LÀ AVAILABLE khi PENDING, chỉ HOLD 15 phút khi HDV Chấp nhận
@@ -16,7 +16,8 @@ import { Input, Textarea } from '../../components/ui/Input';
 import { PaymentSummary } from '../../components/common/PaymentSummary';
 import { ErrorState } from '../../components/common/GuideCard';
 import { useToast } from '../../components/ui/Toast';
-import { formatDate } from '../../utils/time';
+import { formatDate, isBookableSlot, slotHours } from '../../utils/time';
+import { formatHourlyRate } from '../../utils/money';
 import { DANANG_MEETING_SPOTS } from '../../data/mockData';
 
 export const BookingFormPage: React.FC = () => {
@@ -27,16 +28,9 @@ export const BookingFormPage: React.FC = () => {
   const { showToast } = useToast();
 
   const guideItem = getGuideById(guideId || '');
-  const date = searchParams.get('date') || '2026-11-12';
-  const startTime = searchParams.get('start') || '08:00';
-  const endTime = searchParams.get('end') || '11:00';
-  const slotId = searchParams.get('slotId') || '';
+  const slotId = searchParams.get('slotId');
+  const slot = slots.find(item => item.id === slotId && item.guideId === guideId && isBookableSlot(item));
 
-  const startHour = parseInt(startTime.split(':')[0], 10) || 8;
-  const endHour = parseInt(endTime.split(':')[0], 10) || 11;
-  const defaultHours = Math.max(1, endHour - startHour);
-
-  const [hours, setHours] = useState<number>(defaultHours);
   const [guestCount, setGuestCount] = useState<number>(2);
   const [meetingLocation, setMeetingLocation] = useState<string>(
     DANANG_MEETING_SPOTS[0]
@@ -44,11 +38,11 @@ export const BookingFormPage: React.FC = () => {
   const [specialRequests, setSpecialRequests] = useState<string>('');
   const [errorMsg, setErrorMsg] = useState<string>('');
 
-  if (!guideItem) {
+  if (!guideItem || !guideItem.profile.isVerified || guideItem.profile.kycStatus !== 'APPROVED' || guideItem.user.isLocked || !slot) {
     return (
       <div className="py-10 max-w-xl mx-auto">
         <ErrorState
-          message="Không tìm thấy thông tin Hướng dẫn viên để đặt lịch."
+          message="Chọn một khung giờ còn trống để tiếp tục."
           onRetry={() => navigate('/guides')}
         />
       </div>
@@ -56,6 +50,8 @@ export const BookingFormPage: React.FC = () => {
   }
 
   const { user, profile } = guideItem;
+  const { date, startTime, endTime } = slot;
+  const hours = slotHours(slot);
   const totalAmount = profile.hourlyRate * hours;
   const depositAmount = Math.round(totalAmount * 0.3);
   const remainingAmount = totalAmount - depositAmount;
@@ -93,23 +89,6 @@ export const BookingFormPage: React.FC = () => {
       return;
     }
 
-    // Kiểm tra xem khung giờ có đang bị HOLD hoặc BUSY không
-    const matchedSlot = slots.find(
-      (s) =>
-        s.guideId === user.id &&
-        s.date === date &&
-        s.startTime === startTime
-    );
-
-    if (matchedSlot && matchedSlot.status !== 'AVAILABLE') {
-      setErrorMsg(
-        `Khung giờ ${startTime} – ${endTime} ngày ${formatDate(
-          date
-        )} hiện đang ở trạng thái ${matchedSlot.status}, vui lòng chọn khung giờ khác.`
-      );
-      return;
-    }
-
     const newBooking = createBooking({
       guideId: user.id,
       date,
@@ -119,7 +98,7 @@ export const BookingFormPage: React.FC = () => {
       guestCount,
       meetingLocation,
       specialRequests,
-      slotIds: slotId ? [slotId] : undefined,
+      slotIds: [slot.id],
     });
 
     showToast(
@@ -131,20 +110,9 @@ export const BookingFormPage: React.FC = () => {
 
   return (
     <div className="max-w-3xl mx-auto py-6 space-y-6">
-      {/* Tiêu đề trang */}
-      <div className="flex items-center justify-between flex-wrap gap-3">
-        <div>
-          <span className="text-label font-bold uppercase tracking-wider text-primary-dark bg-warning-bg border border-warning-line px-3 py-1 rounded-full">
-            Bước xác nhận chuyến đi
-          </span>
-          <h1 className="  font-extrabold text-ink mt-2 text-page">
-            Gửi yêu cầu đặt Hướng dẫn viên Đà Nẵng
-          </h1>
-        </div>
-        <Button variant="ghost" onClick={() => navigate(`/guides/${user.id}`)}>
-          Đổi khung giờ khác
-        </Button>
-      </div>
+      <h1 className="font-extrabold text-ink text-page">
+        Gửi yêu cầu
+      </h1>
 
       {/* Thẻ tóm tắt HDV & Ca đã chọn */}
       <div className="bg-surface text-ink rounded-[22px] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-line shadow-xs">
@@ -167,7 +135,7 @@ export const BookingFormPage: React.FC = () => {
         <div className="sm:text-right bg-bg px-4 py-2.5 rounded-2xl border border-line">
           <span className="text-label text-muted block">Đơn giá niêm yết</span>
           <span className="text-body font-extrabold text-primary-dark tabular-nums">
-            {profile.hourlyRate.toLocaleString('vi-VN')} ₫ / giờ
+            {formatHourlyRate(profile.hourlyRate)}
           </span>
         </div>
       </div>
@@ -178,16 +146,6 @@ export const BookingFormPage: React.FC = () => {
         className="bg-surface border border-line rounded-[24px] p-6 sm:p-8 shadow-xs space-y-6"
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <Input
-            label="Số giờ thuê trong ca *"
-            type="number"
-            min={1}
-            max={10}
-            value={hours}
-            onChange={(e) => setHours(Math.max(1, Math.min(10, Number(e.target.value))))}
-            hint={`Khung giờ gốc: ${startTime} – ${endTime}`}
-          />
-
           <Input
             label="Số lượng khách tham gia * (1 – 20 người)"
             type="number"
@@ -250,21 +208,12 @@ export const BookingFormPage: React.FC = () => {
           mode="tourist"
         />
 
-        {/* Hộp thông tin cam kết giữ lịch */}
-        <div className="p-4 rounded-2xl bg-warning-bg border border-warning-line text-caption text-warning space-y-1">
-          <p className="font-bold">
-             Cam kết an tâm từ LocalBuddy:
-          </p>
-          <p>
-            1. Khi gửi yêu cầu, đơn ở trạng thái <strong>Chờ Hướng dẫn viên phản hồi </strong>. <strong>Bạn hoàn toàn chưa bị tính phí.</strong>
-          </p>
-          <p>
-            2. Hướng dẫn viên <strong>{user.fullName}</strong> có 24 giờ để chấp nhận. Khi chấp nhận, khung giờ được khóa giữ chỗ  trong 15 phút để bạn tiến hành đặt cọc 30%.
-          </p>
-        </div>
+        <p className="rounded-2xl border border-warning-line bg-warning-bg p-4 text-caption text-warning">
+          Chưa thu phí. Hướng dẫn viên có 24 giờ phản hồi. Khi được chấp nhận, bạn có 15 phút để đặt cọc 30%.
+        </p>
 
         {errorMsg && (
-          <div className="p-3.5 bg-danger-bg border border-danger-line text-danger rounded-2xl text-caption font-semibold">
+          <div role="alert" className="p-3.5 bg-danger-bg border border-danger-line text-danger rounded-2xl text-caption font-semibold">
             <TriangleAlert size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> {errorMsg}
           </div>
         )}
@@ -278,12 +227,12 @@ export const BookingFormPage: React.FC = () => {
             Quay lại hồ sơ Hướng dẫn viên
           </Button>
 
-          {/* Nút hành động chính theo Mục [9]: "Gửi yêu cầu đặt lịch (chưa tính phí cho đến khi HDV chấp nhận)" */}
+          {/* Nút hành động chính theo Mục [9]: "Gửi yêu cầu" */}
           <button
             type="submit"
             className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-accent hover:bg-accent-hover text-surface font-bold text-caption shadow-md transition-colors cursor-pointer text-center"
           >
-            Gửi yêu cầu đặt lịch (chưa tính phí cho đến khi HDV chấp nhận)
+            Gửi yêu cầu
           </button>
         </div>
       </form>

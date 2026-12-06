@@ -261,23 +261,19 @@ export interface WithdrawalRequest {
   processedAt?: string;
 }
 
-// ---------- Tin nhắn trao đổi (MESSAGE - UC.15, UC.16) ----------
-export interface ChatMessage {
-  id: string;
-  bookingId?: string;
-  senderId: string;
-  receiverId: string;
-  content: string;
-  isRead: boolean;
-  createdAt: string;
+// ---------- Thông báo hệ thống (NOTIFICATION - UC.05) ----------
+export type NotificationTextValue = string | number | { vnd: number } | { date: string };
+
+export interface NotificationTemplate {
+  template: string;
+  values: NotificationTextValue[];
 }
 
-// ---------- Thông báo hệ thống (NOTIFICATION - UC.05) ----------
 export interface Notification {
   id: string;
   userId: string;
-  title: string;
-  content: string;
+  title: string | NotificationTemplate;
+  content: string | NotificationTemplate;
   type: 'BOOKING' | 'PAYMENT' | 'DISPUTE' | 'WALLET' | 'KYC' | 'SYSTEM';
   bookingId?: string;
   actionUrl?: string;

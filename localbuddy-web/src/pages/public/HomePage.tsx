@@ -1,3 +1,4 @@
+import { isDemoMode } from '../../lib/runtimeMode';
 import { RatingStars } from '../../components/common/RatingStars';
 // pages/public/HomePage.tsx
 // Trang chủ: bảng màu và bố cục theo ảnh tham chiếu; giữ bộ lọc hiện có.
@@ -8,6 +9,7 @@ import { Search, MapPin, Calendar, Clock, ArrowRight, ChevronDown, ShieldCheck }
 import { useBookingContext } from '../../context/BookingContext';
 import { GuideCard } from '../../components/common/GuideCard';
 import { DANANG_AREAS } from '../../data/mockData';
+import { formatDate, isBookableSlot } from '../../utils/time';
 import { Logo } from '../../components/common/Logo';
 
 interface DestinationCardItem {
@@ -25,7 +27,7 @@ const DESTINATION_CARDS: DestinationCardItem[] = [
     destination: 'Bán đảo Sơn Trà',
     headline: 'Trekking hoang sơ & Voọc chà vá',
     desc: 'Bạn đến Sơn Trà và tự hỏi nên làm gì? Hướng dẫn viên bản xứ sẽ dẫn bạn trekking đường rừng nguyên sinh, ngắm bầy Voọc chà vá chân nâu và đón hoàng hôn Đỉnh Bàn Cờ.',
-    image: `${import.meta.env.BASE_URL}destinations/son-tra.jpg`,
+    image: `${import.meta.env.BASE_URL}destinations/son-tra.webp`,
     areaParam: 'Sơn Trà',
   },
   {
@@ -33,7 +35,7 @@ const DESTINATION_CARDS: DestinationCardItem[] = [
     destination: 'Cầu Rồng & Sông Hàn',
     headline: 'Ẩm thực đêm & Sông Hàn lung linh',
     desc: 'Bạn đến Đà Nẵng và tìm kiếm hương vị bản địa? Hướng dẫn viên sẽ cùng bạn lùng sục ngõ chợ Cồn thưởng thức mì Quảng, bánh xèo tôm nhảy và xem Rồng phun lửa.',
-    image: `${import.meta.env.BASE_URL}destinations/dragon-bridge.jpg`,
+    image: `${import.meta.env.BASE_URL}destinations/dragon-bridge.webp`,
     areaParam: 'Hải Châu',
   },
   {
@@ -41,7 +43,7 @@ const DESTINATION_CARDS: DestinationCardItem[] = [
     destination: 'Bãi biển Mỹ Khê',
     headline: 'Bình minh biển & Thúng chai Mân Thái',
     desc: 'Dạo bờ cát sớm mai cùng ngư dân kéo lưới thúng chai, chèo SUP đón ánh mặt trời vịnh biển và thưởng thức hải sản tươi rói chuẩn giá người địa phương.',
-    image: `${import.meta.env.BASE_URL}destinations/coracles.jpg`,
+    image: `${import.meta.env.BASE_URL}destinations/coracles.webp`,
     areaParam: 'Ngũ Hành Sơn',
   },
   {
@@ -57,7 +59,7 @@ const DESTINATION_CARDS: DestinationCardItem[] = [
     destination: 'Bà Nà Hills & Cầu Vàng',
     headline: 'Cầu Vàng mây phủ & Làng Pháp',
     desc: 'Trải nghiệm cáp treo kỷ lục ngắm trọn thung lũng xanh mướt, dạo bước trên Cầu Vàng giữa biển mây bồng bềnh và lắng nghe những tích truyện xứ Đà cùng Hướng dẫn viên.',
-    image: `${import.meta.env.BASE_URL}destinations/golden-bridge.jpg`,
+    image: `${import.meta.env.BASE_URL}destinations/golden-bridge.webp`,
     areaParam: 'Hải Châu',
   },
   {
@@ -65,7 +67,7 @@ const DESTINATION_CARDS: DestinationCardItem[] = [
     destination: 'Phố cổ Hội An & Rừng dừa',
     headline: 'Đèn lồng sông Hoài & Chèo thúng',
     desc: 'Thả đèn hoa đăng lung linh dòng sông Hoài, ngồi thuyền thúng len lỏi giữa rừng dừa Bảy Mẫu và thưởng thức món cao lầu, bánh bao bánh vạc trứ danh.',
-    image: `${import.meta.env.BASE_URL}destinations/hoi-an.jpg`,
+    image: `${import.meta.env.BASE_URL}destinations/hoi-an.webp`,
     areaParam: 'Ngũ Hành Sơn',
   },
 ];
@@ -101,7 +103,7 @@ const NUMBERED_TOURS: NumberedTourItem[] = [
     title: 'Bán đảo Sơn Trà & Đỉnh Bàn Cờ',
     shortTitle: 'Bán đảo Sơn Trà',
     desc: 'Trekking qua tán rừng nguyên sinh ngắm loài linh trưởng Voọc chà vá chân nâu quý hiếm. Dừng chân tại Đỉnh Bàn Cờ uống trà ngắm trọn toàn cảnh vịnh biển Đà Nẵng từ trên cao.',
-    image: `${import.meta.env.BASE_URL}destinations/son-tra.jpg`,
+    image: `${import.meta.env.BASE_URL}destinations/son-tra.webp`,
     param: 'Thiên nhiên & Trekking Sơn Trà',
   },
   {
@@ -109,7 +111,7 @@ const NUMBERED_TOURS: NumberedTourItem[] = [
     title: 'Cầu Rồng, Cầu Tình Yêu & Sông Hàn về đêm',
     shortTitle: 'Cầu Rồng & Sông Hàn',
     desc: 'Thưởng ngoạn màn trình diễn Rồng phun lửa và phun nước độc đáo vào cuối tuần. Tận hưởng gió mát trên du thuyền sông Hàn và hòa mình vào nhịp sống sôi động của phố đi bộ Bạch Đằng.',
-    image: `${import.meta.env.BASE_URL}destinations/dragon-bridge.jpg`,
+    image: `${import.meta.env.BASE_URL}destinations/dragon-bridge.webp`,
     param: 'Khám phá Đà Nẵng về đêm',
   },
   {
@@ -147,7 +149,7 @@ const EXPERIENCES: ExperienceItem[] = [
     title: 'Cầu Rồng & Sông Hàn về đêm',
     desc: 'Xem Rồng phun lửa, du thuyền sông Hàn và ngắm hoàng hôn vịnh biển.',
     icon: '',
-    image: `${import.meta.env.BASE_URL}destinations/dragon-bridge.jpg`,
+    image: `${import.meta.env.BASE_URL}destinations/dragon-bridge.webp`,
     param: 'Khám phá Đà Nẵng về đêm',
     tag: 'Phố đêm sông Hàn',
   },
@@ -156,7 +158,7 @@ const EXPERIENCES: ExperienceItem[] = [
     title: 'Sơn Trà & Bán đảo hoang sơ',
     desc: 'Trekking ngắm Voọc chà vá chân nâu, Đỉnh Bàn Cờ và Chùa Linh Ứng.',
     icon: '',
-    image: `${import.meta.env.BASE_URL}destinations/son-tra.jpg`,
+    image: `${import.meta.env.BASE_URL}destinations/son-tra.webp`,
     param: 'Thiên nhiên & Trekking Sơn Trà',
     tag: 'Rừng & Voọc chà vá',
   },
@@ -165,7 +167,7 @@ const EXPERIENCES: ExperienceItem[] = [
     title: 'Nhiếp ảnh & Check-in di sản',
     desc: 'Những góc máy tại Cầu Vàng, Làng đá Non Nước và Ngũ Hành Sơn.',
     icon: '',
-    image: `${import.meta.env.BASE_URL}destinations/golden-bridge.jpg`,
+    image: `${import.meta.env.BASE_URL}destinations/golden-bridge.webp`,
     param: 'Nhiếp ảnh & Check-in',
     tag: 'Cầu Vàng Bà Nà',
   },
@@ -192,7 +194,7 @@ const FAQ_ITEMS = [
 
 export const HomePage: React.FC = () => {
   const navigate = useNavigate();
-  const { verifiedGuides, slots, reviews, getUserById, getGuideById, isCloudConnected } = useBookingContext();
+  const { verifiedGuides, slots, reviews, getUserById, getGuideById } = useBookingContext();
 
   const [selectedArea, setSelectedArea] = useState('');
   const [selectedDate, setSelectedDate] = useState('');
@@ -200,7 +202,7 @@ export const HomePage: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const availableDates = Array.from(
-    new Set(slots.filter((s) => s.status === 'AVAILABLE').map((s) => s.date))
+    new Set(slots.filter(isBookableSlot).map((s) => s.date))
   ).sort();
 
   const handleSearch = (e: React.FormEvent) => {
@@ -245,7 +247,7 @@ export const HomePage: React.FC = () => {
                   <label htmlFor="hp-search-date">Ngày khởi hành</label>
                   <select id="hp-search-date" value={selectedDate} onChange={(e) => setSelectedDate(e.target.value)}>
                     <option value="">Mọi ngày</option>
-                    {availableDates.map((d) => <option key={d} value={d}>{d.split('-').reverse().join('/')}</option>)}
+                    {availableDates.map((d) => <option key={d} value={d}>{formatDate(d)}</option>)}
                   </select>
                 </div>
               </div>
@@ -271,7 +273,14 @@ export const HomePage: React.FC = () => {
             <div className="hero-mosaic">
               {[DESTINATION_CARDS[0], DESTINATION_CARDS[4], DESTINATION_CARDS[5], DESTINATION_CARDS[2]].map((item, index) => (
                 <Link to={`/guides?area=${encodeURIComponent(item.areaParam)}`} className={`hero-photo hero-photo-${index + 1}`} key={item.id}>
-                  <img src={item.image} alt={item.destination} loading={index < 2 ? 'eager' : 'lazy'} />
+                  <img
+                    src={item.image.replace('.webp', '-480.webp')}
+                    alt={item.destination}
+                    width={480}
+                    height={[640, 480, 360, 290][index]}
+                    loading={index < 2 ? 'eager' : 'lazy'}
+                    fetchPriority={index === 0 ? 'high' : 'auto'}
+                  />
                   <div className="hero-photo-caption">
                     <span>{index < 2 ? 'Khám phá cùng HDV' : 'Góc nhìn địa phương'}</span>
                     <h3>{item.destination}</h3>
@@ -307,9 +316,9 @@ export const HomePage: React.FC = () => {
         {/* Lưới thẻ theo phong cách thẻ thành phố Withlocals có viền ấm rõ nét */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {DESTINATION_CARDS.map((item) => (
-            <div
+            <Link
               key={item.id}
-              onClick={() => navigate(`/guides?area=${encodeURIComponent(item.areaParam)}`)}
+              to={`/guides?area=${encodeURIComponent(item.areaParam)}`}
               className="bg-surface rounded-[26px] overflow-hidden border border-line shadow-xs hover:shadow-xl hover:border-primary transition-all cursor-pointer flex flex-col justify-between group"
             >
               {/* Phần ảnh trên với tiêu đề QUE FAIRE À / TRẢI NGHIỆM TẠI */}
@@ -341,15 +350,14 @@ export const HomePage: React.FC = () => {
                 <div className="pt-4 border-t border-line flex items-center justify-between gap-3">
 
 
-                  <button
-                    type="button"
+                  <span
                     className="px-4 py-2.5 rounded-xl bg-accent hover:bg-accent-hover text-surface text-label font-bold shadow-xs transition-colors cursor-pointer"
                   >
                     Khám phá điểm đến
-                  </button>
+                  </span>
                 </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </section>
@@ -479,7 +487,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 5. HÀNG GUIDE TIÊU BIỂU (Thẻ HDV chuẩn với viền var(--line)) */}
-      <section className="lb-container space-y-6">
+      {isDemoMode && verifiedGuides.length > 0 && <section className="lb-container space-y-6">
         <div className="flex items-center justify-between">
           <div>
             <span className="text-label font-bold uppercase tracking-wider text-primary-dark">
@@ -515,11 +523,11 @@ export const HomePage: React.FC = () => {
               avatarUrl={profile.avatarUrl}
               coverUrl={profile.coverUrl}
               isVerified={profile.isVerified}
-              onClick={() => navigate(`/guides/${user.id}`)}
+              to={`/guides/${user.id}`}
             />
           ))}
         </div>
-      </section>
+      </section>}
 
       {/* 7. CHỦ ĐỀ TRẢI NGHIỆM ĐÀ NẴNG */}
       <section className="lb-container space-y-6">
@@ -584,7 +592,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 8. ĐÁNH GIÁ THỰC TẾ TỪ DU KHÁCH */}
-      {isCloudConnected && reviews.length > 0 && (
+      {isDemoMode && reviews.length > 0 && (
         <section className="lb-container space-y-6">
           <div className="text-center max-w-xl mx-auto space-y-1">
             <span className="text-label font-bold uppercase tracking-wider text-primary-dark">

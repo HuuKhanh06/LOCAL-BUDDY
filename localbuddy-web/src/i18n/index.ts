@@ -2,13 +2,9 @@
 // Bộ từ điển Anh - Việt chuẩn hóa cho toàn bộ nền tảng LocalBuddy Đà Nẵng
 // Đảm bảo thuật ngữ tự nhiên, chuyên nghiệp và nhất quán giữa 3 vai trò: Du khách, Hướng dẫn viên, Quản trị viên
 
-import i18n from 'i18next';
+import i18n, { type BackendModule } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { applyLanguage, languages, preferredLanguage } from './languages';
-import englishUi from './messages/en.json';
-import chineseUi from './messages/zh-CN.json';
-import koreanUi from './messages/ko.json';
-import japaneseUi from './messages/ja.json';
 
 export const resources = {
   vi: {
@@ -192,24 +188,39 @@ export const resources = {
 const localizeKeys = (catalog: Record<string, string>, fallback = resources.vi.translation) =>
   Object.fromEntries(Object.entries(resources.vi.translation).map(([key, text]) => [key, catalog[text] || fallback[key as keyof typeof fallback]]));
 
+const catalogs = {
+  en: () => import('./messages/en.json'),
+  'zh-CN': () => import('./messages/zh-CN.json'),
+  ko: () => import('./messages/ko.json'),
+  ja: () => import('./messages/ja.json'),
+};
+
+const catalogBackend: BackendModule = {
+  type: 'backend',
+  init() {},
+  read(language, namespace, done) {
+    const load = Object.hasOwn(catalogs, language) && catalogs[language as keyof typeof catalogs];
+    if (!load) {
+      done(null, {});
+      return;
+    }
+    void load().then(({ default: catalog }) => {
+      done(null, namespace === 'ui' ? catalog : localizeKeys(catalog, language === 'en' ? resources.en.translation : undefined));
+    }, error => done(error, false));
+  },
+};
+
 const initialLanguage = preferredLanguage();
 applyLanguage(initialLanguage);
 i18n.on('languageChanged', applyLanguage);
-i18n.on('languageChanged', (language) => {
-  if (typeof document === 'undefined') return;
-  document.title = i18n.t('app_name', { lng: language });
-});
 
-void i18n
+export const i18nReady = i18n
   .use(initReactI18next)
+  .use(catalogBackend)
   .init({
-    resources: {
-      vi: resources.vi,
-      en: { ui: englishUi, translation: localizeKeys(englishUi, resources.en.translation) },
-      'zh-CN': { ui: chineseUi, translation: localizeKeys(chineseUi) },
-      ko: { ui: koreanUi, translation: localizeKeys(koreanUi) },
-      ja: { ui: japaneseUi, translation: localizeKeys(japaneseUi) },
-    },
+    resources: { vi: { ...resources.vi, ui: {} } },
+    ns: ['translation', 'ui'],
+    partialBundledLanguages: true,
     lng: initialLanguage,
     supportedLngs: languages.map(({ code }) => code),
     defaultNS: 'translation',

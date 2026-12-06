@@ -76,7 +76,7 @@ export const AdminLoginPage: React.FC = () => {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="le3245279@gmail.com"
+                placeholder="admin@example.test"
                 className="pl-10"
                 required
               />

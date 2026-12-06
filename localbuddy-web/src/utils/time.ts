@@ -1,12 +1,16 @@
-// utils/time.ts – Định dạng ngày giờ tiếng Việt & tính toán khoảng thời gian ΔT
+import { displayLocale } from '../i18n/languages';
+import type { TimeSlotData } from '../types';
+
+const displayTimeZone = 'Asia/Ho_Chi_Minh';
+const dateOptions = { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: displayTimeZone } as const;
 
 /**
  * Định dạng ngày: "2026-11-15" → "15/11/2026"
  */
 export function formatDate(dateStr: string): string {
-  if (!dateStr || !dateStr.includes('-')) return dateStr;
-  const [y, m, d] = dateStr.split('-');
-  return `${d}/${m}/${y}`;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return dateStr;
+  const date = new Date(`${dateStr}T00:00:00+07:00`);
+  return Number.isNaN(date.getTime()) ? dateStr : new Intl.DateTimeFormat(displayLocale(), dateOptions).format(date);
 }
 
 export const formatDateVN = formatDate;
@@ -18,12 +22,9 @@ export function formatDateTime(isoStr?: string): string {
   if (!isoStr) return '—';
   const d = new Date(isoStr);
   if (Number.isNaN(d.getTime())) return isoStr;
-  const day = String(d.getDate()).padStart(2, '0');
-  const month = String(d.getMonth() + 1).padStart(2, '0');
-  const year = d.getFullYear();
-  const hours = String(d.getHours()).padStart(2, '0');
-  const mins = String(d.getMinutes()).padStart(2, '0');
-  return `${day}/${month}/${year} • ${hours}:${mins}`;
+  return new Intl.DateTimeFormat(displayLocale(), {
+    ...dateOptions, hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  }).format(d);
 }
 
 export const formatDateTimeVN = formatDateTime;
@@ -39,10 +40,24 @@ export function formatTimeRange(start: string, end: string): string {
  * Tính ΔT (giờ) từ thời điểm hiện tại đến giờ khởi hành (Start_Time - Cancel_Time)
  */
 export function calcDeltaHours(date: string, startTime: string): number {
-  const now = Date.now();
-  const startMs = new Date(`${date}T${startTime}:00`).getTime();
-  if (Number.isNaN(startMs)) return 48;
-  return Math.round(((startMs - now) / (1000 * 60 * 60)) * 10) / 10;
+  const startMs = new Date(`${date}T${startTime}:00+07:00`).getTime();
+  return (startMs - Date.now()) / 3_600_000;
+}
+
+export function slotHours(slot: TimeSlotData): number {
+  const hours = (time: string) => {
+    const [hour, minute] = time.split(':').map(Number);
+    return hour + minute / 60;
+  };
+  return hours(slot.endTime) - hours(slot.startTime);
+}
+
+export function isBookableSlot(slot: TimeSlotData): boolean {
+  const hours = slotHours(slot);
+  const operatingHour = /^(0[6-9]|1[0-9]|2[0-2]):00$/;
+  return slot.status === 'AVAILABLE' && Number.isInteger(hours) && hours >= 1 && hours <= 8 &&
+    operatingHour.test(slot.startTime) && operatingHour.test(slot.endTime) &&
+    calcDeltaHours(slot.date, slot.startTime) >= 26;
 }
 
 /**

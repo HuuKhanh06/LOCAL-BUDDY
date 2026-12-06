@@ -4,6 +4,8 @@ import { Check, Star, Timer } from 'lucide-react';
 
 import React, { useState, useEffect } from 'react';
 import { clsx } from 'clsx';
+import { Link } from 'react-router-dom';
+import { useLocalBuddyText as useCatalogText } from '../../i18n/uiText';
 import { SlotStatus } from '../../types';
 import { formatHourlyRate } from '../../utils/money';
 
@@ -22,7 +24,7 @@ export interface GuideCardProps {
   avatarUrl?: string;
   coverUrl?: string;
   isVerified: boolean;
-  onClick?: () => void;
+  to: string;
 }
 
 export const GuideCard: React.FC<GuideCardProps> = ({
@@ -35,11 +37,12 @@ export const GuideCard: React.FC<GuideCardProps> = ({
   avatarUrl,
   coverUrl,
   isVerified,
-  onClick,
+  to,
 }) => {
+  const { text } = useCatalogText();
   return (
-    <article
-      onClick={onClick}
+    <Link
+      to={to}
       className="group bg-surface border border-line hover:border-primary rounded-[22px] overflow-hidden shadow-xs hover:shadow-lg transition-all cursor-pointer flex flex-col justify-between"
     >
       {/* Cover Media */}
@@ -89,7 +92,7 @@ export const GuideCard: React.FC<GuideCardProps> = ({
               {name}
             </h3>
             <p className="text-label text-line truncate">
-              {areas[0] || 'Đà Nẵng'} • {languages.slice(0, 2).join(', ')}
+              {areas[0] || 'Đà Nẵng'} • {languages.slice(0, 2).map(language => text(language)).join(', ')}
             </p>
           </div>
         </div>
@@ -104,7 +107,7 @@ export const GuideCard: React.FC<GuideCardProps> = ({
           Đặt lịch
         </span>
       </div>
-    </article>
+    </Link>
   );
 };
 

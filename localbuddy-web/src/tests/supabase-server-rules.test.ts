@@ -36,6 +36,33 @@ describe('LocalBuddy Đà Nẵng — Kiểm thử Hạ tầng PostgreSQL, RLS, Q
     await db.close();
   });
 
+  it('revokes legacy write RPC execution from public API roles while preserving the functions', async () => {
+    // Roll back this ACL check so the historical database tests can keep using their fixtures.
+    await db.exec('begin');
+    try {
+      const migration = new URL('../../../supabase/migrations/20261129000005_restrict_legacy_rpcs.sql', import.meta.url);
+      await db.exec(fs.readFileSync(migration, 'utf8'));
+      const { rows } = await db.query(`
+        select count(*)::int as functions
+        from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+        cross join (values ('anon'), ('authenticated')) api_roles(role_name)
+        where n.nspname = 'public'
+          and p.proname = any(array[
+            'fn_get_active_fee_rate', 'fn_create_booking', 'fn_guide_respond_booking', 'fn_pay_deposit_30',
+            'fn_cancel_booking', 'fn_request_completion', 'fn_confirm_completion', 'fn_settle_final_70',
+            'fn_request_payout', 'fn_admin_process_payout', 'fn_submit_complaint', 'fn_admin_resolve_complaint',
+            'fn_submit_review', 'fn_admin_update_fee_rate', 'fn_admin_review_kyc', 'fn_job_expire_hold_15m',
+            'fn_job_expire_pending_24h', 'fn_job_auto_complete_24h'
+          ])
+          and has_function_privilege(api_roles.role_name::name, p.oid, 'EXECUTE')
+      `);
+      expect(rows).toEqual([{ functions: 0 }]);
+      expect((await db.query('select public.fn_get_active_fee_rate() as fee')).rows).toHaveLength(1);
+    } finally {
+      await db.exec('rollback');
+    }
+  });
+
   it('1. Khởi tạo đầy đủ 27 bảng theo ERD và bật Row Level Security (RLS) trên 100% bảng', async () => {
     const res = await db.query<{ tablename: string; rowsecurity: boolean }>(`
       SELECT tablename, rowsecurity

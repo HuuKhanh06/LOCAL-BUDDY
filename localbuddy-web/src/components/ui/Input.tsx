@@ -1,7 +1,7 @@
 // components/ui/Input.tsx
 // Input chuẩn thiết kế tokens: var(--primary), var(--ink), var(--line), var(--primary)
 
-import React from 'react';
+import React, { useId } from 'react';
 import { clsx } from 'clsx';
 
 export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
@@ -18,10 +18,14 @@ export const Input: React.FC<InputProps> = ({
   helperText,
   className,
   id,
+  'aria-describedby': description,
+  'aria-invalid': invalid,
   ...props
 }) => {
-  const inputId = id || label?.toLowerCase().replace(/\s/g, '-');
-  const displayHint = hint || helperText;
+  const generatedId = useId();
+  const inputId = id || generatedId;
+  const feedback = error || hint || helperText;
+  const feedbackId = feedback ? `${inputId}-feedback` : undefined;
   return (
     <div className="flex flex-col gap-1.5">
       {label && (
@@ -31,6 +35,8 @@ export const Input: React.FC<InputProps> = ({
       )}
       <input
         id={inputId}
+        aria-describedby={[description, feedbackId].filter(Boolean).join(' ') || undefined}
+        aria-invalid={error ? true : invalid}
         className={clsx(
           'w-full px-3.5 min-h-[52px] rounded-[12px] border text-body-sm text-[var(--lb-text)] bg-[var(--lb-surface-2)] transition-all placeholder:text-[var(--lb-muted)]',
           'focus:outline-none focus:ring-2 focus:ring-[var(--lb-blue)] focus:border-[var(--lb-blue)]',
@@ -40,8 +46,11 @@ export const Input: React.FC<InputProps> = ({
         )}
         {...props}
       />
-      {error && <span className="text-label font-medium text-[var(--lb-error)]">{error}</span>}
-      {displayHint && !error && <span className="text-label text-[var(--lb-muted)]">{displayHint}</span>}
+      {feedback && (
+        <span id={feedbackId} role={error ? 'alert' : undefined} className={error ? 'text-label font-medium text-[var(--lb-error)]' : 'text-label text-[var(--lb-muted)]'}>
+          {feedback}
+        </span>
+      )}
     </div>
   );
 };
@@ -60,10 +69,14 @@ export const Textarea: React.FC<TextareaProps> = ({
   helperText,
   className,
   id,
+  'aria-describedby': description,
+  'aria-invalid': invalid,
   ...props
 }) => {
-  const inputId = id || label?.toLowerCase().replace(/\s/g, '-');
-  const displayHint = hint || helperText;
+  const generatedId = useId();
+  const inputId = id || generatedId;
+  const feedback = error || hint || helperText;
+  const feedbackId = feedback ? `${inputId}-feedback` : undefined;
   return (
     <div className="flex flex-col gap-1.5">
       {label && (
@@ -73,6 +86,8 @@ export const Textarea: React.FC<TextareaProps> = ({
       )}
       <textarea
         id={inputId}
+        aria-describedby={[description, feedbackId].filter(Boolean).join(' ') || undefined}
+        aria-invalid={error ? true : invalid}
         className={clsx(
           'w-full px-3.5 py-2.5 rounded-[12px] border text-body-sm text-[var(--lb-text)] bg-[var(--lb-surface-2)] transition-all resize-none placeholder:text-[var(--lb-muted)]',
           'focus:outline-none focus:ring-2 focus:ring-[var(--lb-blue)] focus:border-[var(--lb-blue)]',
@@ -82,8 +97,11 @@ export const Textarea: React.FC<TextareaProps> = ({
         rows={3}
         {...props}
       />
-      {error && <span className="text-label font-medium text-[var(--lb-error)]">{error}</span>}
-      {displayHint && !error && <span className="text-label text-[var(--lb-muted)]">{displayHint}</span>}
+      {feedback && (
+        <span id={feedbackId} role={error ? 'alert' : undefined} className={error ? 'text-label font-medium text-[var(--lb-error)]' : 'text-label text-[var(--lb-muted)]'}>
+          {feedback}
+        </span>
+      )}
     </div>
   );
 };

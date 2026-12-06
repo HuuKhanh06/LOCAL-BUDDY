@@ -29,7 +29,7 @@ export const LoginPage: React.FC = () => {
   const returnTo = searchParams.get('returnTo') || searchParams.get('redirect');
 
   const navigateByRole = (emailOrPhone: string) => {
-    if (returnTo && returnTo.startsWith('/')) {
+    if (returnTo?.startsWith('/') && !returnTo.startsWith('//') && !returnTo.includes('\\')) {
       navigate(returnTo);
       return;
     }

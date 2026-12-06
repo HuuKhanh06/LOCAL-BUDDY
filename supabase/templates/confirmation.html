@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+  <body>
+    {{ $locale := printf "%v" .Data.locale }}
+    {{ if eq $locale "en" }}
+    <section lang="en">
+      <h1>Verify your LocalBuddy email</h1>
+      <p>Confirm this email address to activate your account.</p>
+      <p><a href="{{ .ConfirmationURL }}">Verify email</a></p>
+    </section>
+    {{ else if eq $locale "zh-CN" }}
+    <section lang="zh-CN">
+      <h1>验证您的 LocalBuddy 邮箱</h1>
+      <p>请确认此邮箱地址以激活您的账户。</p>
+      <p><a href="{{ .ConfirmationURL }}">验证邮箱</a></p>
+    </section>
+    {{ else if eq $locale "ko" }}
+    <section lang="ko">
+      <h1>LocalBuddy 이메일 인증</h1>
+      <p>계정을 활성화하려면 이메일 주소를 인증해 주세요.</p>
+      <p><a href="{{ .ConfirmationURL }}">이메일 인증</a></p>
+    </section>
+    {{ else if eq $locale "ja" }}
+    <section lang="ja">
+      <h1>LocalBuddy のメールアドレスを確認</h1>
+      <p>アカウントを有効にするには、メールアドレスを確認してください。</p>
+      <p><a href="{{ .ConfirmationURL }}">メールアドレスを確認</a></p>
+    </section>
+    {{ else }}
+    <section lang="vi">
+      <h1>Xác nhận email LocalBuddy</h1>
+      <p>Xác nhận địa chỉ email để kích hoạt tài khoản.</p>
+      <p><a href="{{ .ConfirmationURL }}">Xác nhận email</a></p>
+    </section>
+    {{ end }}
+  </body>
+</html>

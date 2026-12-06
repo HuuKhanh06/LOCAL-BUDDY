@@ -36,7 +36,7 @@ export const HowItWorksPage: React.FC = () => {
   return (
     <div className="bg-bg min-h-dvh text-ink py-6 sm:py-10 space-y-16 sm:space-y-24">
       {/* 1. HERO BANNER WITHLOCALS STYLE */}
-      <section className="max-w-[1240px] mx-auto px-4 sm:px-6">
+      <section className="w-full px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-7 space-y-6">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface border border-line text-primary-dark text-label font-bold shadow-xs">
@@ -114,7 +114,7 @@ export const HowItWorksPage: React.FC = () => {
       </section>
 
       {/* 2. COMMENT ÇA MARCHE (CÁCH THỨC HOẠT ĐỘNG 3 BƯỚC) */}
-      <section className="max-w-[1240px] mx-auto px-4 sm:px-6">
+      <section className="w-full px-4 sm:px-6 lg:px-8">
         <div className="bg-surface rounded-[32px] p-8 sm:p-14 border border-line shadow-sm space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3">
             <span className="px-3.5 py-1 rounded-full bg-bg text-primary-dark text-label font-bold uppercase tracking-wider">
@@ -181,7 +181,7 @@ export const HowItWorksPage: React.FC = () => {
       </section>
 
       {/* 3. TRIẾT LÝ WITHLOCALS: POURQUOI VOYAGER AVEC UN LOCAL GUIDE? */}
-      <section className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-10">
+      <section className="w-full px-4 sm:px-6 lg:px-8 space-y-10">
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <span className="px-3.5 py-1 rounded-full bg-surface border border-line text-primary-dark text-label font-bold uppercase tracking-wider">
             Giá trị khác biệt
@@ -234,7 +234,7 @@ export const HowItWorksPage: React.FC = () => {
       </section>
 
       {/* 4. SHOWCASE ĐỊA DANH ĐÀ NẴNG (ẢNH & VIDEO THỰC TẾ) */}
-      <section className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-8">
+      <section className="w-full px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <span className="px-3.5 py-1 rounded-full bg-surface border border-line text-primary-dark text-label font-bold uppercase tracking-wider">
@@ -335,7 +335,7 @@ export const HowItWorksPage: React.FC = () => {
       </section>
 
       {/* 5. KHỐI AN TOÀN & BẢO ĐẢM MINH BẠCH (GARANTIE & CONFIANCE) - SÁNG ẤM WITHLOCALS */}
-      <section className="max-w-[1240px] mx-auto px-4 sm:px-6">
+      <section className="w-full px-4 sm:px-6 lg:px-8">
         <div className="bg-surface text-ink rounded-[32px] p-8 sm:p-14 border border-line shadow-xs space-y-8">
           <div className="max-w-2xl space-y-3">
             <span className="px-3.5 py-1 rounded-full bg-bg text-primary-dark border border-line text-label font-bold uppercase tracking-wider">
@@ -378,7 +378,7 @@ export const HowItWorksPage: React.FC = () => {
       </section>
 
       {/* 6. FAQ ACCORDION */}
-      <section className="max-w-[960px] mx-auto px-4 sm:px-6 space-y-8">
+      <section className="w-full px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="text-center space-y-2">
           <span className="px-3.5 py-1 rounded-full bg-surface border border-line text-primary-dark text-label font-bold uppercase tracking-wider">
             Giải đáp thắc mắc
@@ -420,7 +420,7 @@ export const HowItWorksPage: React.FC = () => {
       </section>
 
       {/* 7. CTA CUỐI: TRỞ THÀNH GUIDE LOCALBUDDY */}
-      <section className="max-w-[1240px] mx-auto px-4 sm:px-6">
+      <section className="w-full px-4 sm:px-6 lg:px-8">
         <div className="bg-surface rounded-[32px] p-8 sm:p-12 border border-line shadow-xs flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="space-y-2 text-center sm:text-left">
             <h2 className="  font-extrabold text-ink text-section">

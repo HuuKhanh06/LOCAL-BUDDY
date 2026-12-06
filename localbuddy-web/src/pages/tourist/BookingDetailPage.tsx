@@ -91,11 +91,7 @@ export const BookingDetailPage: React.FC = () => {
   const [isDisputeModalOpen, setIsDisputeModalOpen] = useState(false);
   const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
 
-  // Cancel modal state (Giả lập ΔT kiểm thử đủ 3 bậc phạt BR-06)
-  const realDelta = booking
-    ? Math.max(1, calcDeltaHours(booking.date, booking.startTime))
-    : 56;
-  const [simulatedDelta, setSimulatedDelta] = useState<number>(realDelta);
+  const realDelta = booking ? calcDeltaHours(booking.date, booking.startTime) : 0;
   const [cancelReason, setCancelReason] = useState<string>(
     CANCEL_REASON_PRESETS[0]
   );
@@ -145,12 +141,12 @@ export const BookingDetailPage: React.FC = () => {
     role: 'tourist',
     guideRequestedCompletion: booking.guideRequestedCompletion,
     canReview: !existingReview,
-    deltaHours: simulatedDelta,
+    deltaHours: realDelta,
   });
 
   const isDeposited = booking.paymentStatus === 'DEPOSITED';
   const previewSplit = isDeposited
-    ? calcPenaltySplit(booking.depositAmount, simulatedDelta, booking.feeRate)
+    ? calcPenaltySplit(booking.depositAmount, realDelta, booking.feeRate)
     : {
         penaltyRate: 0,
         penaltyAmount: 0,
@@ -184,9 +180,9 @@ export const BookingDetailPage: React.FC = () => {
       );
       return;
     }
-    const res = cancelBooking(booking.id, cancelReason, simulatedDelta);
-    setIsCancelModalOpen(false);
-    showToast(res.message, 'info');
+    const res = cancelBooking(booking.id, cancelReason, previewSplit.penaltyRate);
+    if (res.ok) setIsCancelModalOpen(false);
+    showToast(res.message, res.ok ? 'info' : 'error');
   };
 
   const handleConfirmDispute = () => {
@@ -236,9 +232,9 @@ export const BookingDetailPage: React.FC = () => {
         <div>
           {isDepositPaid ? (
             <div className="flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-success-bg border border-success-line text-label font-semibold text-success shadow-xs">
-              <span><Phone size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> SĐT Hướng dẫn viên: <strong>{guideItem?.user.phone || '0905111222'}</strong></span>
+              <span><Phone size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> SĐT Hướng dẫn viên: <strong>{guideItem?.user.phone || '0000000001'}</strong></span>
               <span>•</span>
-              <span><Mail size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> {guideItem?.user.email || 'duongdanghuan.guide@gmail.com'}</span>
+              <span><Mail size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> {guideItem?.user.email || 'guide@example.test'}</span>
             </div>
           ) : (
             <span className="text-label text-muted bg-surface-soft px-3.5 py-1.5 rounded-full border border-line">
@@ -709,38 +705,10 @@ export const BookingDetailPage: React.FC = () => {
         <div className="space-y-4">
           {isDeposited ? (
             <>
-              <div className="bg-surface-soft border border-line rounded-2xl p-3.5 space-y-2">
-                <div className="flex items-center justify-between flex-wrap gap-2">
-                  <span className="text-label font-bold text-ink">
-                     Chọn mốc thời gian để xem mức hoàn hủy:
-                  </span>
-                  <div className="flex gap-1.5">
-                    {[
-                      { label: 'Thời gian hủy = 72h (>48h: 0%)', val: 72 },
-                      { label: 'Thời gian hủy = 36h (24–48h: 50%)', val: 36 },
-                      { label: 'Thời gian hủy = 12h (<24h: 100%)', val: 12 },
-                    ].map((opt) => (
-                      <button
-                        key={opt.val}
-                        type="button"
-                        onClick={() => setSimulatedDelta(opt.val)}
-                        className={`px-2.5 py-1 rounded-full text-label font-bold border cursor-pointer ${
-                          simulatedDelta === opt.val
-                            ? 'bg-accent text-surface border-primary'
-                            : 'bg-surface text-ink border-line'
-                        }`}
-                      >
-                        {opt.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
               <div className="bg-warning-bg/60 border border-warning-line rounded-2xl p-4 text-caption space-y-2">
                 <div className="flex justify-between">
                   <span className="text-muted">Khoảng cách đến giờ hẹn :</span>
-                  <strong className="text-ink tabular-nums">{simulatedDelta} giờ</strong>
+                  <strong className="text-ink tabular-nums">{realDelta.toFixed(2)} giờ</strong>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted">Tiền cọc 30% đã đóng:</span>

@@ -17,7 +17,9 @@ export function inspectUi(code, filename, rewrite = false) {
   const id = filename.replaceAll('\\', '/');
   const isLabels = id.endsWith('/src/utils/statusLabels.ts');
   const isDictionary = id.endsWith('/src/i18n/index.ts');
-  if (!uiFile.test(id) && !isLabels && !isDictionary) return { messages: [] };
+  const isCatalog = id.endsWith('/src/data/mockData.ts');
+  const isBookingContext = id.endsWith('/src/context/BookingContext.tsx');
+  if (!uiFile.test(id) && !isLabels && !isDictionary && !isCatalog && !isBookingContext) return { messages: [] };
   const ast = parse(code, { sourceType: 'module', plugins: ['typescript', 'jsx'] });
   const messages = new Set();
   const edits = [];
@@ -56,6 +58,17 @@ export function inspectUi(code, filename, rewrite = false) {
   }
   function walk(node, parent, component) {
     if (!node || typeof node.type !== 'string') return;
+    if (isBookingContext && node.type === 'CallExpression' && node.callee.name === 'notificationText') {
+      expression(node.arguments[0], null);
+    }
+    if (isCatalog && node.type === 'VariableDeclarator' &&
+        ['DANANG_AREAS', 'GUIDE_LANGUAGES', 'GUIDE_SKILLS'].includes(node.id.name)) {
+      for (const item of node.init.elements) {
+        if (item.type === 'StringLiteral') record(item.value);
+      }
+    }
+    if (isCatalog && node.type === 'ObjectProperty' && node.value.type === 'StringLiteral' &&
+        ['tagline', 'bio'].includes(node.key.name)) record(node.value.value);
     if (parent?.type === 'VariableDeclarator' && /^[A-Z]/.test(parent.id.name || '') && /^(ArrowFunctionExpression|FunctionExpression)$/.test(node.type)) component = node;
     if (node.type === 'FunctionDeclaration' && /^[A-Z]/.test(node.id?.name || '')) component = node;
     if (node.type === 'JSXText') {
@@ -77,8 +90,11 @@ export function inspectUi(code, filename, rewrite = false) {
       expression(node.expression, component, true);
       if (['StringLiteral', 'TemplateLiteral', 'MemberExpression', 'OptionalMemberExpression', 'Identifier'].includes(node.expression.type)) return;
     }
-    if (node.type === 'ObjectProperty' && node.value.type === 'StringLiteral' && (isLabels || isDictionary || visibleFields.has(node.key.name || node.key.value))) record(node.value.value);
-    if (node.type === 'CallExpression' && ['showToast', 'alert', 'confirm'].includes(node.callee.name)) expression(node.arguments[0], component);
+    if (!isCatalog && !isBookingContext && node.type === 'ObjectProperty' && node.value.type === 'StringLiteral' && (isLabels || isDictionary || visibleFields.has(node.key.name || node.key.value))) record(node.value.value);
+    if (node.type === 'CallExpression' && (
+      ['showToast', 'alert', 'confirm'].includes(node.callee.name) ||
+      (id.endsWith('/BookingFormPage.tsx') && node.callee.name === 'setErrorMsg')
+    )) expression(node.arguments[0], component);
     for (const child of Object.values(node)) {
       if (Array.isArray(child)) child.forEach(item => walk(item, node, component));
       else if (child && typeof child === 'object') walk(child, node, component);

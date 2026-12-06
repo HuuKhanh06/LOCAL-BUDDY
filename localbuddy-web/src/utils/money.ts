@@ -1,18 +1,20 @@
-// utils/money.ts – Định dạng tiền tệ VNĐ & Công thức tài chính chuẩn BR-02, BR-03, BR-06, BR-07, BR-12, BR-13
+import { displayLocale } from '../i18n/languages';
+
+const hourUnits: Record<string, string> = { vi: 'giờ', en: 'hour', 'zh-CN': '小时', ko: '시간', ja: '時間' };
 
 /**
  * Định dạng tiền VNĐ chuẩn: 250000 → "250.000 ₫"
  */
 export function formatMoney(amount: number): string {
   const safe = Number.isFinite(amount) ? Math.round(amount) : 0;
-  return safe.toLocaleString('vi-VN') + ' ₫';
+  return new Intl.NumberFormat(displayLocale(), { maximumFractionDigits: 0 }).format(safe) + ' ₫';
 }
 
 /**
  * Định dạng đơn giá theo giờ trên thẻ HDV: 250000 → "250.000 ₫ / giờ"
  */
 export function formatHourlyRate(hourlyRate: number): string {
-  return `${formatMoney(hourlyRate)} / giờ`;
+  return `${formatMoney(hourlyRate)} / ${hourUnits[displayLocale()]}`;
 }
 
 /**

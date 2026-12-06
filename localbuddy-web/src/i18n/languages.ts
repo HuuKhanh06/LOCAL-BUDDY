@@ -25,7 +25,8 @@ export function applyLanguage(language: string) {
   if (typeof document !== 'undefined') document.documentElement.lang = language;
   if (typeof window !== 'undefined') {
     const url = new URL(window.location.href);
-    if (url.searchParams.has('lang') && url.searchParams.get('lang') !== language) {
+    const linked = url.searchParams.get('lang');
+    if (languages.some(({ code }) => code === linked) && linked !== language) {
       url.searchParams.set('lang', language);
       window.history.replaceState(window.history.state, '', url);
     }
@@ -35,4 +36,9 @@ export function applyLanguage(language: string) {
   } catch {
     // The active language still works when storage is unavailable.
   }
+}
+
+export function displayLocale(): string {
+  const language = typeof document === 'undefined' ? 'vi' : document.documentElement.lang;
+  return languages.some(({ code }) => code === language) ? language : 'vi';
 }

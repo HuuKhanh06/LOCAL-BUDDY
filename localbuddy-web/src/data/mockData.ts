@@ -18,7 +18,6 @@ import {
   WithdrawalRequest,
   DisputeRecord,
   CancellationRecord,
-  ChatMessage,
   Payment,
   AppConfig,
 } from '../types';
@@ -71,8 +70,8 @@ export const initialUsers: User[] = [
     id: 'u-guide-1',
     role: 'guide',
     fullName: 'Dương Đăng Huân',
-    email: 'duongdanghuan.guide@gmail.com',
-    phone: '0905111222',
+    email: 'guide@example.test',
+    phone: '0000000001',
     avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&auto=format&fit=crop&q=80',
     isLocked: false,
     violationCount: 0,
@@ -83,8 +82,8 @@ export const initialUsers: User[] = [
     id: 'u-admin-1',
     role: 'admin',
     fullName: 'Lê Văn Hoàng',
-    email: 'le3245279@gmail.com',
-    phone: '0905000111',
+    email: 'admin@example.test',
+    phone: '0000000002',
     avatarUrl: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&auto=format&fit=crop&q=80',
     isLocked: false,
     violationCount: 0,
@@ -96,8 +95,8 @@ export const initialUsers: User[] = [
 export const initialGuides: GuideProfile[] = [
   {
     userId: 'u-guide-1',
-    tagline: 'Hướng dẫn viên Đà Nẵng — Nhiếp ảnh Cầu Rồng, ẩm thực Chợ Cồn & bán đảo Sơn Trà',
-    bio: 'Xin chào! Mình là Dương Đăng Huân, sinh ra và lớn lên tại quận Sơn Trà, Đà Nẵng. Với hơn 5 năm đồng hành cùng du khách trong và ngoài nước, mình chuyên thiết kế các lịch trình linh hoạt theo giờ: từ săn bình minh trên đỉnh Bàn Cờ, khám phá các quán hải sản và bánh tráng cuốn thịt heo chính gốc người Đà Nẵng tại Chợ Cồn, đến chụp ảnh nghệ thuật dọc Cầu Rồng và Phố cổ Hội An.',
+    tagline: 'Chụp ảnh Cầu Rồng, thưởng thức ẩm thực Chợ Cồn và khám phá Sơn Trà.',
+    bio: 'Mình lớn lên ở Sơn Trà và đã dẫn khách hơn 5 năm. Mình có thể cùng bạn ngắm bình minh ở đỉnh Bàn Cờ, ăn hải sản ở Chợ Cồn hoặc chụp ảnh tại phố cổ Hội An.',
     hourlyRate: 250000,
     yearsExperience: 5,
     kycStatus: 'APPROVED',
@@ -111,11 +110,10 @@ export const initialGuides: GuideProfile[] = [
     languages: ['Tiếng Việt', 'Tiếng Anh'],
     skills: ['Ẩm thực bản địa', 'Nhiếp ảnh & Check-in', 'Khám phá Đà Nẵng về đêm', 'Lái xe máy an toàn'],
     avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&auto=format&fit=crop&q=80',
-    coverUrl:
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Da_Nang_City%2C_Vietnam_-_panoramio.jpg/1280px-Da_Nang_City%2C_Vietnam_-_panoramio.jpg',
+    coverUrl: `${import.meta.env.BASE_URL}destinations/dragon-bridge.webp`,
     galleryUrls: [
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Golden_Bridge_%28Vietnam%29.jpg/1280px-Golden_Bridge_%28Vietnam%29.jpg',
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Da-Nang_Vietnam_Coracles-01.jpg/1280px-Da-Nang_Vietnam_Coracles-01.jpg',
+      `${import.meta.env.BASE_URL}destinations/golden-bridge.webp`,
+      `${import.meta.env.BASE_URL}destinations/coracles.webp`,
       'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=800&auto=format&fit=crop&q=80',
     ],
     highlights: [
@@ -134,19 +132,25 @@ export const initialGuides: GuideProfile[] = [
       },
     ],
     bankName: 'Vietcombank - CN Đà Nẵng',
-    bankAccountNumber: '0041000889988',
+    bankAccountNumber: 'DEMO-ACCOUNT',
     bankAccountHolder: 'DUONG DANG HUAN',
   },
 ];
 
 // ---------- 3. TIME SLOTS (AVAILABILITY_CALENDAR - UC.11, BR-04) ----------
+function demoSlotDate(daysAhead: number): string {
+  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date());
+  const date = new Date(today + 'T00:00:00Z');
+  date.setUTCDate(date.getUTCDate() + daysAhead);
+  return date.toISOString().slice(0, 10);
+}
+
 export const initialSlots: TimeSlotData[] = [
   // Lịch đón khách sẵn sàng của HDV Dương Đăng Huân
-  // Ngày 2026-11-12
   {
     id: 'slot-101',
     guideId: 'u-guide-1',
-    date: '2026-11-12',
+    date: demoSlotDate(2),
     startTime: '08:00',
     endTime: '11:00',
     status: 'AVAILABLE',
@@ -154,7 +158,7 @@ export const initialSlots: TimeSlotData[] = [
   {
     id: 'slot-102',
     guideId: 'u-guide-1',
-    date: '2026-11-12',
+    date: demoSlotDate(2),
     startTime: '14:00',
     endTime: '17:00',
     status: 'AVAILABLE',
@@ -162,16 +166,15 @@ export const initialSlots: TimeSlotData[] = [
   {
     id: 'slot-103',
     guideId: 'u-guide-1',
-    date: '2026-11-12',
+    date: demoSlotDate(2),
     startTime: '18:00',
     endTime: '21:00',
     status: 'AVAILABLE',
   },
-  // Ngày 2026-11-13
   {
     id: 'slot-104',
     guideId: 'u-guide-1',
-    date: '2026-11-13',
+    date: demoSlotDate(3),
     startTime: '08:00',
     endTime: '12:00',
     status: 'AVAILABLE',
@@ -179,7 +182,7 @@ export const initialSlots: TimeSlotData[] = [
   {
     id: 'slot-105',
     guideId: 'u-guide-1',
-    date: '2026-11-13',
+    date: demoSlotDate(3),
     startTime: '14:00',
     endTime: '18:00',
     status: 'AVAILABLE',
@@ -187,16 +190,15 @@ export const initialSlots: TimeSlotData[] = [
   {
     id: 'slot-106',
     guideId: 'u-guide-1',
-    date: '2026-11-13',
+    date: demoSlotDate(3),
     startTime: '18:30',
     endTime: '21:30',
     status: 'AVAILABLE',
   },
-  // Ngày 2026-11-14
   {
     id: 'slot-107',
     guideId: 'u-guide-1',
-    date: '2026-11-14',
+    date: demoSlotDate(4),
     startTime: '07:30',
     endTime: '11:30',
     status: 'AVAILABLE',
@@ -204,7 +206,7 @@ export const initialSlots: TimeSlotData[] = [
   {
     id: 'slot-108',
     guideId: 'u-guide-1',
-    date: '2026-11-14',
+    date: demoSlotDate(4),
     startTime: '14:00',
     endTime: '18:00',
     status: 'AVAILABLE',
@@ -212,16 +214,15 @@ export const initialSlots: TimeSlotData[] = [
   {
     id: 'slot-109',
     guideId: 'u-guide-1',
-    date: '2026-11-14',
+    date: demoSlotDate(4),
     startTime: '18:30',
     endTime: '21:30',
     status: 'AVAILABLE',
   },
-  // Ngày 2026-11-15
   {
     id: 'slot-110',
     guideId: 'u-guide-1',
-    date: '2026-11-15',
+    date: demoSlotDate(5),
     startTime: '08:00',
     endTime: '12:00',
     status: 'AVAILABLE',
@@ -229,7 +230,7 @@ export const initialSlots: TimeSlotData[] = [
   {
     id: 'slot-111',
     guideId: 'u-guide-1',
-    date: '2026-11-15',
+    date: demoSlotDate(5),
     startTime: '14:00',
     endTime: '18:00',
     status: 'AVAILABLE',
@@ -255,7 +256,7 @@ export const initialKycRecords: KycRecord[] = [
     guideId: 'u-guide-1',
     idNumber: '048095006789',
     bankName: 'Vietcombank - CN Đà Nẵng',
-    bankAccountNumber: '0041000889988',
+    bankAccountNumber: 'DEMO-ACCOUNT',
     bankAccountHolder: 'DUONG DANG HUAN',
     documents: [
       {
@@ -291,9 +292,6 @@ export const initialWallets: Wallet[] = [
 export const initialWalletTransactions: WalletTransaction[] = [];
 
 export const initialWithdrawals: WithdrawalRequest[] = [];
-
-// ---------- 10. CHAT MESSAGES ----------
-export const initialMessages: ChatMessage[] = [];
 
 // ---------- 11. NOTIFICATIONS ----------
 export const initialNotifications: Notification[] = [];

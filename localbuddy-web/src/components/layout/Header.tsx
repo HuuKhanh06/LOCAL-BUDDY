@@ -1,7 +1,7 @@
 // components/layout/Header.tsx
 // Header chuẩn hệ thống thiết kế mới: var(--primary), var(--ink), var(--line), var(--primary)
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { clsx } from 'clsx';
 import { Bell, Search, Menu, X, House, ClipboardList, UserRound, LogOut } from 'lucide-react';
@@ -11,6 +11,9 @@ import { useBookingContext } from '../../context/BookingContext';
 import { useToast } from '../ui/Toast';
 import { Logo } from '../common/Logo';
 import { LanguagePicker } from './LanguagePicker';
+import { isDemoMode, isSupabaseV3Mode } from '../../lib/runtimeMode';
+import { getCurrentAccount, signOutV3, type CurrentAccount } from '../../lib/supabaseV3';
+import { useV3SessionRevision } from '../../pages/v3/useV3SessionRevision';
 
 export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role: propRole }) => {
   const location = useLocation();
@@ -26,8 +29,21 @@ export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role:
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [quickQuery, setQuickQuery] = useState('');
 
+  const revision = useV3SessionRevision();
+  const [serverSession, setServerSession] = useState<{ revision: number; account: CurrentAccount | null }>();
+  useEffect(() => {
+    if (!isSupabaseV3Mode) return;
+    let active = true;
+    void getCurrentAccount().then(account => {
+      if (active) setServerSession({ revision, account });
+    }).catch(() => {
+      if (active) setServerSession({ revision, account: null });
+    });
+    return () => { active = false; };
+  }, [revision]);
+  const serverAccount = serverSession?.revision === revision ? serverSession.account : null;
   const activeRole: UserRole = currentUser?.role || propRole || 'tourist';
-  const displayUserName = currentUser?.fullName;
+  const displayUserName = serverAccount?.full_name || currentUser?.fullName;
 
   const isMatchUser = (n: { userId?: string; type?: string }) => {
     if (!currentUser) return true;
@@ -43,10 +59,17 @@ export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role:
 
 
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    try {
+      if (isSupabaseV3Mode) await signOutV3();
+      else logout();
+    } catch {
+      showToast(t('msg_update_failed'), 'error');
+      return;
+    }
+    setMobileMenuOpen(false);
     showToast('Đã đăng xuất.', 'info');
-    navigate('/dang-nhap');
+    navigate(serverAccount?.role === 'ADMIN' ? '/admin/dang-nhap' : '/dang-nhap');
   };
 
 
@@ -132,7 +155,7 @@ export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role:
         {/* Actions: Đổi ngôn ngữ + Vai trò + Thông báo + Tài khoản */}
         <div className="flex shrink-0 items-center gap-2 whitespace-nowrap xl:justify-self-end">
           <LanguagePicker />
-          <Link
+          {isDemoMode && <Link
             to={
               activeRole === 'guide'
                 ? '/guide/thong-bao'
@@ -149,13 +172,13 @@ export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role:
                 {unreadNotifsCount}
               </span>
             )}
-          </Link>
+          </Link>}
 
           {displayUserName ? (
             <div className="flex items-center gap-1.5">
               <Link
                 to={
-                  activeRole === 'guide'
+                  serverAccount ? '/tai-khoan' : activeRole === 'guide'
                     ? '/guide/don-den'
                     : activeRole === 'admin'
                       ? '/admin/kyc'
@@ -163,14 +186,14 @@ export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role:
                 }
                 className="flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full bg-surface border border-line hover:border-primary transition-colors shadow-xs"
               >
-                <img
+                {serverAccount ? <UserRound className="w-5 h-5" aria-hidden="true" /> : <img
                   src={
                     currentUser?.avatarUrl ||
                     'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80'
                   }
                   alt={displayUserName}
                   className="w-7 h-7 rounded-full object-cover"
-                />
+                />}
                 <span className="hidden xl:block text-label font-semibold text-ink max-w-[96px] truncate">
                   {displayUserName.split(' ').slice(-2).join(' ')}
                 </span>
@@ -238,7 +261,12 @@ export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role:
             </Link>
           </div>
 
-          {!currentUser && (
+          {displayUserName ? (
+            <div className="flex justify-between gap-2">
+              <Link to={serverAccount ? '/tai-khoan' : '/ho-so-ca-nhan'} onClick={() => setMobileMenuOpen(false)}>{displayUserName}</Link>
+              <button type="button" onClick={() => void handleLogout()}>{t('common_logout')}</button>
+            </div>
+          ) : (
             <div className="flex items-center gap-2 pt-2 border-t border-line">
               <Link
                 to="/dang-nhap"
@@ -277,7 +305,7 @@ export const TouristBottomNav: React.FC = () => {
       match: (p: string) => p.startsWith('/don'),
     },
     {
-      to: currentUser ? '/ho-so-ca-nhan' : '/dang-nhap',
+      to: isSupabaseV3Mode ? '/tai-khoan' : currentUser ? '/ho-so-ca-nhan' : '/dang-nhap',
       label: 'Tài khoản',
       icon: <UserRound size={20} aria-hidden="true" className="inline-block align-middle shrink-0" />,
       match: (p: string) => p === '/ho-so-ca-nhan' || p === '/dang-nhap',

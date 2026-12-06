@@ -5,6 +5,7 @@ import { PublicLayout, TouristLayout, GuideLayout, AdminLayout } from '../layout
 import { useBookingContext } from '../context/BookingContext';
 import { UserRole } from '../types';
 import { LoadingState } from '../components/common/GuideCard';
+import { isDemoMode, isSupabaseV3Mode } from '../lib/runtimeMode';
 
 // Lazy-loaded Public Pages
 const HomePage = lazy(() =>
@@ -128,12 +129,41 @@ const FeeConfigPage = lazy(() =>
   import('../pages/admin/FeeConfigPage').then((m) => ({ default: m.FeeConfigPage }))
 );
 
+const ServerSignInPage = lazy(() => import('../pages/v3/ServerAccountPages').then(module => ({ default: module.ServerSignInPage })));
+const ServerAccountPage = lazy(() => import('../pages/v3/ServerAccountPages').then(module => ({ default: module.ServerAccountPage })));
+const ServerGuideDirectoryPage = lazy(() => import('../pages/v3/ServerGuidePages').then(module => ({ default: module.ServerGuideDirectoryPage })));
+const ServerGuideProfilePage = lazy(() => import('../pages/v3/ServerGuidePages').then(module => ({ default: module.ServerGuideProfilePage })));
+const ServerGuideSettingsPage = lazy(() => import('../pages/v3/ServerGuideSettingsPage').then(module => ({ default: module.ServerGuideSettingsPage })));
+const ServerKycPage = lazy(() => import('../pages/v3/ServerKycPage').then(module => ({ default: module.ServerKycPage })));
+const ServerPayoutPage = lazy(() => import('../pages/v3/ServerPayoutPage').then(module => ({ default: module.ServerPayoutPage })));
+const ServerDisputesPage = lazy(() => import('../pages/v3/ServerDisputesPage').then(module => ({ default: module.ServerDisputesPage })));
+
 const RouteSkeletonFallback: React.FC = () => (
   <div className="max-w-6xl mx-auto px-4 py-8">
     <LoadingState message="Đang tải màn hình..." rows={3} />
   </div>
 );
 
+const TransactionsUnavailable = () => (
+  <section className="mx-auto max-w-2xl px-4 py-16">
+    <h1 className="text-page font-bold">Giao dịch tạm ngừng</h1>
+    <p className="mt-3 text-body text-muted">Bản web này chưa kết nối hệ thống tài khoản và đặt lịch.</p>
+  </section>
+);
+
+const PreviewEntry = () => {
+  const { pathname } = useLocation();
+  if (import.meta.env.VITE_PUBLIC_PREVIEW !== '1') return <TransactionsUnavailable />;
+  const base = import.meta.env.BASE_URL + 'kiem-thu';
+  const target = pathname.startsWith('/admin') ? '/admin/dang-nhap' : pathname;
+  return <section className="mx-auto max-w-xl space-y-4 px-4 py-12">
+    <h1 className="text-page font-bold">Tài khoản LocalBuddy</h1>
+    <p>Bản thử nghiệm dùng tài khoản riêng. Tài khoản và đơn cũ chưa được chuyển sang.</p>
+    <a className="inline-flex rounded-full bg-primary px-5 py-3 font-bold text-surface" href={base + target}>Mở bản thử nghiệm</a>
+    <a className="block underline" href={base + '/admin/dang-nhap/'}>Đăng nhập quản trị viên</a>
+    <a className="block underline" href="https://huukhanh06.github.io/LOCAL-BUDDY-DEMO/">Thử ngay ba vai trò trong bản demo</a>
+  </section>;
+};
 /**
  * Bộ bảo vệ phân quyền RBAC & Chặn tài khoản bị khóa (UC.06, RLS & Auth Guard)
  */
@@ -143,6 +173,8 @@ const RoleGuard: React.FC<{
 }> = ({ allowedRoles, children }) => {
   const { currentUser } = useBookingContext();
   const location = useLocation();
+
+  if (!isDemoMode) return <Navigate to="/dang-nhap" replace />;
 
   if (!currentUser) {
     const loginPath = allowedRoles.includes('admin')
@@ -183,24 +215,45 @@ const RoleGuard: React.FC<{
 export const AppRoutes: React.FC = () => {
   return (
     <Suspense fallback={<RouteSkeletonFallback />}>
+      {isSupabaseV3Mode && import.meta.env.VITE_STAGING_PREVIEW === '1' && (
+        <p className="bg-surface-2 px-4 py-2 text-center text-label">Bản thử nghiệm. Chỉ dùng dữ liệu mẫu và giấy tờ giả lập.</p>
+      )}
       <Routes>
         {/* Admin Login Standalone (UC.04) */}
-        <Route path="/admin/dang-nhap" element={<AdminLoginPage />} />
+        <Route path="/admin/dang-nhap" element={isSupabaseV3Mode ? <ServerSignInPage adminPortal /> : isDemoMode ? <AdminLoginPage /> : <PreviewEntry />} />
         <Route path="/admin/login" element={<Navigate to="/admin/dang-nhap" replace />} />
 
         {/* Public Layout */}
         <Route element={<PublicLayout />}>
           <Route path="/" element={<HomePage />} />
-          <Route path="/dang-ky" element={<RegisterPage />} />
+          <Route path="/dang-ky" element={isDemoMode || isSupabaseV3Mode ? <RegisterPage /> : <PreviewEntry />} />
           <Route path="/register" element={<Navigate to="/dang-ky" replace />} />
-          <Route path="/dang-nhap" element={<LoginPage />} />
+          <Route path="/dang-nhap" element={isSupabaseV3Mode ? <ServerSignInPage /> : isDemoMode ? <LoginPage /> : <PreviewEntry />} />
           <Route path="/login" element={<Navigate to="/dang-nhap" replace />} />
-          <Route path="/quen-mat-khau" element={<ForgotPasswordPage />} />
+          <Route path="/quen-mat-khau" element={isDemoMode || isSupabaseV3Mode ? <ForgotPasswordPage /> : <PreviewEntry />} />
           <Route path="/forgot-password" element={<Navigate to="/quen-mat-khau" replace />} />
           <Route path="/verify-email" element={<Navigate to="/dang-nhap?verified=1" replace />} />
           <Route path="/xac-minh-email" element={<Navigate to="/dang-nhap?verified=1" replace />} />
-          <Route path="/guides" element={<GuideSearchPage />} />
-          <Route path="/guides/:id" element={<GuideProfilePage />} />
+          <Route path="/guides" element={isSupabaseV3Mode ? <ServerGuideDirectoryPage /> : <GuideSearchPage />} />
+          <Route path="/guides/:id" element={isSupabaseV3Mode ? <ServerGuideProfilePage /> : <GuideProfilePage />} />
+          {isSupabaseV3Mode && (
+            <>
+              <Route path="/tai-khoan" element={<ServerAccountPage />} />
+              <Route path="/don-cua-toi" element={<ServerAccountPage />} />
+              <Route path="/guide/don-den" element={<ServerAccountPage />} />
+              <Route path="/guide" element={<Navigate to="/guide/don-den" replace />} />
+              <Route path="/guide/don-va-ca" element={<ServerAccountPage />} />
+              <Route path="/guide/lich-ranh" element={<ServerGuideSettingsPage section="availability" />} />
+              <Route path="/guide/ho-so" element={<ServerGuideSettingsPage section="profile" />} />
+              <Route path="/guide/kyc" element={<ServerKycPage />} />
+              <Route path="/admin/kyc" element={<ServerKycPage />} />
+              <Route path="/admin" element={<Navigate to="/admin/kyc" replace />} />
+              <Route path="/admin/duyet-kyc" element={<ServerKycPage />} />
+              <Route path="/guide/vi" element={<ServerPayoutPage />} />
+              <Route path="/admin/rut-tien" element={<ServerPayoutPage />} />
+              <Route path="/admin/tranh-chap" element={<ServerDisputesPage />} />
+            </>
+          )}
           <Route path="/how-it-works" element={<HowItWorksPage />} />
           <Route path="/become-a-guide" element={<BecomeGuidePage />} />
           <Route path="/cancellation-policy" element={<CancellationPolicyPage />} />
@@ -209,19 +262,19 @@ export const AppRoutes: React.FC = () => {
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/contact" element={<ContactPage />} />
-          <Route path="/403" element={<ForbiddenPage />} />
+          <Route path="/403" element={isDemoMode ? <ForbiddenPage /> : <TransactionsUnavailable />} />
         </Route>
 
         {/* Tourist Layout (Protected by RBAC RoleGuard) */}
         <Route
           element={
-            <RoleGuard allowedRoles={['tourist', 'admin']}>
+            <RoleGuard allowedRoles={['tourist']}>
               <TouristLayout />
             </RoleGuard>
           }
         >
           <Route path="/dat-lich/:guideId" element={<BookingFormPage />} />
-          <Route path="/don-cua-toi" element={<MyBookingsPage />} />
+          {!isSupabaseV3Mode && <Route path="/don-cua-toi" element={<MyBookingsPage />} />}
           <Route path="/don/:id" element={<BookingDetailPage />} />
           <Route path="/don/:id/dat-coc" element={<DepositPaymentPage />} />
           <Route path="/don/:id/thanh-toan-70" element={<BalancePaymentPage />} />
@@ -232,18 +285,18 @@ export const AppRoutes: React.FC = () => {
         {/* Guide Layout (Protected by RBAC RoleGuard) */}
         <Route
           element={
-            <RoleGuard allowedRoles={['guide', 'admin']}>
+            <RoleGuard allowedRoles={['guide']}>
               <GuideLayout />
             </RoleGuard>
           }
         >
-          <Route path="/guide" element={<Navigate to="/guide/don-den" replace />} />
-          <Route path="/guide/don-den" element={<IncomingRequestsPage />} />
-          <Route path="/guide/don-va-ca" element={<MyBookingsAndShiftsPage />} />
-          <Route path="/guide/lich-ranh" element={<AvailabilityPage />} />
-          <Route path="/guide/vi" element={<WalletPage />} />
-          <Route path="/guide/ho-so" element={<ProfileAndPricePage />} />
-          <Route path="/guide/kyc" element={<KycSubmissionPage />} />
+          {!isSupabaseV3Mode && <Route path="/guide" element={<Navigate to="/guide/don-den" replace />} />}
+          {!isSupabaseV3Mode && <Route path="/guide/don-den" element={<IncomingRequestsPage />} />}
+          {!isSupabaseV3Mode && <Route path="/guide/don-va-ca" element={<MyBookingsAndShiftsPage />} />}
+          {!isSupabaseV3Mode && <Route path="/guide/lich-ranh" element={<AvailabilityPage />} />}
+          {!isSupabaseV3Mode && <Route path="/guide/vi" element={<WalletPage />} />}
+          {!isSupabaseV3Mode && <Route path="/guide/ho-so" element={<ProfileAndPricePage />} />}
+          {!isSupabaseV3Mode && <Route path="/guide/kyc" element={<KycSubmissionPage />} />}
           <Route path="/guide/thong-bao" element={<NotificationsPage />} />
         </Route>
 
@@ -255,12 +308,12 @@ export const AppRoutes: React.FC = () => {
             </RoleGuard>
           }
         >
-          <Route path="/admin" element={<Navigate to="/admin/kyc" replace />} />
-          <Route path="/admin/kyc" element={<KycReviewPage />} />
-          <Route path="/admin/duyet-kyc" element={<KycReviewPage />} />
-          <Route path="/admin/tranh-chap" element={<DisputesPage />} />
+          {!isSupabaseV3Mode && <Route path="/admin" element={<Navigate to="/admin/kyc" replace />} />}
+          {!isSupabaseV3Mode && <Route path="/admin/kyc" element={<KycReviewPage />} />}
+          {!isSupabaseV3Mode && <Route path="/admin/duyet-kyc" element={<KycReviewPage />} />}
+          {!isSupabaseV3Mode && <Route path="/admin/tranh-chap" element={<DisputesPage />} />}
           <Route path="/admin/tai-khoan" element={<AccountsPage />} />
-          <Route path="/admin/rut-tien" element={<PayoutsPage />} />
+          {!isSupabaseV3Mode && <Route path="/admin/rut-tien" element={<PayoutsPage />} />}
           <Route path="/admin/bao-cao" element={<ReportsPage />} />
           <Route path="/admin/doi-soat" element={<Navigate to="/admin/bao-cao?tab=reconcile" replace />} />
           <Route path="/admin/giam-sat" element={<Navigate to="/admin/bao-cao?tab=monitoring" replace />} />

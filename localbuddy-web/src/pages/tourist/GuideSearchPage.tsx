@@ -2,16 +2,18 @@ import { X, Languages, Calendar, Clock, Star } from 'lucide-react';
 // pages/tourist/GuideSearchPage.tsx
 // Trang Tìm kiếm tối giản: 1 tông nền sáng (var(--surface-soft) / var(--surface)), rất ít chữ, lọc theo lịch rảnh thật.
 
-import React, { useState, useMemo, useEffect } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import React, { useState, useMemo } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { GuideCard, EmptyState } from '../../components/common/GuideCard';
 import { useBookingContext } from '../../context/BookingContext';
 import { Button } from '../../components/ui/Button';
 import { DANANG_AREAS, GUIDE_LANGUAGES, GUIDE_SKILLS } from '../../data/mockData';
 import { formatMoney } from '../../utils/money';
-import { formatDate } from '../../utils/time';
+import { formatDate, isBookableSlot, slotHours } from '../../utils/time';
+import { languages } from '../../i18n/languages';
 
 const PAGE_SIZE = 6;
+const filterKeys = ['q', 'area', 'guideLang', 'skill', 'date', 'time', 'hours', 'maxPrice', 'minRating', 'sort'] as const;
 
 function matchTimePeriod(startTime: string, period: string): boolean {
   if (!period) return true;
@@ -23,80 +25,44 @@ function matchTimePeriod(startTime: string, period: string): boolean {
 }
 
 export const GuideSearchPage: React.FC = () => {
-  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const { verifiedGuides, slots } = useBookingContext();
 
-  const [searchTerm, setSearchTerm] = useState(() => searchParams.get('q') || '');
-  const [selectedArea, setSelectedArea] = useState(() => searchParams.get('area') || '');
-  const [selectedLang, setSelectedLang] = useState(() => searchParams.get('lang') || '');
-  const [selectedSkill, setSelectedSkill] = useState(() => searchParams.get('skill') || '');
-  const [selectedDate, setSelectedDate] = useState(() => searchParams.get('date') || '');
-  const [selectedTimePeriod, setSelectedTimePeriod] = useState(
-    () => searchParams.get('time') || ''
-  );
-  const [maxPrice, setMaxPrice] = useState<number>(() => {
-    const raw = Number(searchParams.get('maxPrice'));
-    return raw > 0 ? raw : 500000;
-  });
-  const [minRating, setMinRating] = useState<number>(() => {
-    const raw = Number(searchParams.get('minRating'));
-    return raw >= 0 ? raw : 0;
-  });
-  const [sortBy, setSortBy] = useState<'rating' | 'price_asc' | 'price_desc'>(() => {
-    const raw = searchParams.get('sort');
-    if (raw === 'price_asc' || raw === 'price_desc') return raw;
-    return 'rating';
-  });
+  const legacyLanguage = searchParams.get('lang') || '';
+  const hasLegacyLanguageFilter = !languages.some(({ code }) => code === legacyLanguage)
+    && GUIDE_LANGUAGES.some(language => language === legacyLanguage);
+  const searchTerm = searchParams.get('q') || '';
+  const selectedArea = searchParams.get('area') || '';
+  const selectedLang = searchParams.get('guideLang') || (hasLegacyLanguageFilter ? legacyLanguage : '');
+  const selectedSkill = searchParams.get('skill') || '';
+  const selectedDate = searchParams.get('date') || '';
+  const selectedTimePeriod = searchParams.get('time') || '';
+  const selectedHours = Number(searchParams.get('hours')) || 0;
+  const maxPrice = Number(searchParams.get('maxPrice')) || 500000;
+  const minRating = Math.max(0, Number(searchParams.get('minRating')) || 0);
+  const sortBy = searchParams.get('sort') || 'rating';
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+
+  function updateFilters(changes: Partial<Record<typeof filterKeys[number], string>>) {
+    const next = new URLSearchParams(window.location.search);
+    if (hasLegacyLanguageFilter) {
+      next.delete('lang');
+      next.set('guideLang', selectedLang);
+    }
+    for (const [key, value] of Object.entries(changes)) {
+      if (value) next.set(key, value);
+      else next.delete(key);
+    }
+    setSearchParams(next, { replace: true });
+    setVisibleCount(PAGE_SIZE);
+  }
 
   const realAvailableDates = useMemo(() => {
     const unique = new Set(
-      slots.filter((s) => s.status === 'AVAILABLE').map((s) => s.date)
+      slots.filter(isBookableSlot).map((s) => s.date)
     );
     return Array.from(unique).sort();
   }, [slots]);
-
-  useEffect(() => {
-    const qParam = searchParams.get('q') || '';
-    const areaParam = searchParams.get('area') || '';
-    const dateParam = searchParams.get('date') || '';
-    const timeParam = searchParams.get('time') || '';
-    if (qParam !== searchTerm) setSearchTerm(qParam);
-    if (areaParam !== selectedArea) setSelectedArea(areaParam);
-    if (dateParam !== selectedDate) setSelectedDate(dateParam);
-    if (timeParam !== selectedTimePeriod) setSelectedTimePeriod(timeParam);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchParams]);
-
-  useEffect(() => {
-    const next = new URLSearchParams();
-    if (searchTerm.trim()) next.set('q', searchTerm.trim());
-    if (selectedArea) next.set('area', selectedArea);
-    if (selectedLang) next.set('lang', selectedLang);
-    if (selectedSkill) next.set('skill', selectedSkill);
-    if (selectedDate) next.set('date', selectedDate);
-    if (selectedTimePeriod) next.set('time', selectedTimePeriod);
-    if (maxPrice < 500000) next.set('maxPrice', String(maxPrice));
-    if (minRating > 0) next.set('minRating', String(minRating));
-    if (sortBy !== 'rating') next.set('sort', sortBy);
-
-    if (next.toString() !== searchParams.toString()) {
-      setSearchParams(next, { replace: true });
-    }
-    setVisibleCount(PAGE_SIZE);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    searchTerm,
-    selectedArea,
-    selectedLang,
-    selectedSkill,
-    selectedDate,
-    selectedTimePeriod,
-    maxPrice,
-    minRating,
-    sortBy,
-  ]);
 
   const filteredGuides = useMemo(() => {
     const list = verifiedGuides.filter(({ user, profile }) => {
@@ -116,12 +82,13 @@ export const GuideSearchPage: React.FC = () => {
       const matchRating = profile.avgRating >= minRating;
 
       const matchAvailability =
-        (!selectedDate && !selectedTimePeriod) ||
+        (!selectedDate && !selectedTimePeriod && !selectedHours) ||
         slots.some(
           (s) =>
             s.guideId === user.id &&
-            s.status === 'AVAILABLE' &&
+            isBookableSlot(s) &&
             (!selectedDate || s.date === selectedDate) &&
+            (!selectedHours || slotHours(s) === selectedHours) &&
             matchTimePeriod(s.startTime, selectedTimePeriod)
         );
 
@@ -150,25 +117,19 @@ export const GuideSearchPage: React.FC = () => {
     selectedSkill,
     selectedDate,
     selectedTimePeriod,
+    selectedHours,
     maxPrice,
     minRating,
     sortBy,
   ]);
 
   const displayedGuides = filteredGuides.slice(0, visibleCount);
+  const profileFilters = new URLSearchParams();
+  if (selectedDate) profileFilters.set('date', selectedDate);
+  if (selectedHours) profileFilters.set('hours', String(selectedHours));
+  const profileQuery = profileFilters.size ? `?${profileFilters}` : '';
 
-  const handleResetFilters = () => {
-    setSearchTerm('');
-    setSelectedArea('');
-    setSelectedLang('');
-    setSelectedSkill('');
-    setSelectedDate('');
-    setSelectedTimePeriod('');
-    setMaxPrice(500000);
-    setMinRating(0);
-    setSortBy('rating');
-    setSearchParams({}, { replace: true });
-  };
+  const handleResetFilters = () => updateFilters(Object.fromEntries(filterKeys.map(key => [key, ''])));
 
   const hasActiveFilter =
     Boolean(searchTerm) ||
@@ -177,6 +138,7 @@ export const GuideSearchPage: React.FC = () => {
     Boolean(selectedSkill) ||
     Boolean(selectedDate) ||
     Boolean(selectedTimePeriod) ||
+    Boolean(selectedHours) ||
     maxPrice < 500000 ||
     minRating > 0;
 
@@ -202,7 +164,7 @@ export const GuideSearchPage: React.FC = () => {
         <div className="flex items-center gap-2 overflow-x-auto pb-1">
           <button
             type="button"
-            onClick={() => setSelectedArea('')}
+            onClick={() => updateFilters({ area: '' })}
             className={`px-4 py-2 rounded-full text-label font-semibold shrink-0 transition-all cursor-pointer border ${
               selectedArea === ''
                 ? 'bg-ink text-surface border-ink'
@@ -217,7 +179,7 @@ export const GuideSearchPage: React.FC = () => {
               <button
                 key={area}
                 type="button"
-                onClick={() => setSelectedArea(active ? '' : area)}
+                onClick={() => updateFilters({ area: active ? '' : area })}
                 className={`px-4 py-2 rounded-full text-label font-semibold shrink-0 transition-all cursor-pointer border ${
                   active
                     ? 'bg-ink text-surface border-ink'
@@ -241,14 +203,14 @@ export const GuideSearchPage: React.FC = () => {
           type="text"
           placeholder="Tìm tên, kỹ năng..."
           value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
+          onChange={(e) => updateFilters({ q: e.target.value })}
           className="px-3.5 h-10 rounded-full bg-surface-soft border border-line text-caption text-ink focus:outline-none focus:border-ink"
         />
 
         <select
           aria-label="Ngôn ngữ"
           value={selectedLang}
-          onChange={(e) => setSelectedLang(e.target.value)}
+          onChange={(e) => updateFilters({ guideLang: e.target.value })}
           className="px-3.5 h-10 rounded-full bg-surface-soft border border-line text-caption text-ink"
         >
           <option value=""><Languages size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Ngôn ngữ</option>
@@ -262,7 +224,7 @@ export const GuideSearchPage: React.FC = () => {
         <select
           aria-label="Ngày trống"
           value={selectedDate}
-          onChange={(e) => setSelectedDate(e.target.value)}
+          onChange={(e) => updateFilters({ date: e.target.value })}
           className="px-3.5 h-10 rounded-full bg-surface-soft border border-line text-caption text-ink"
         >
           <option value=""><Calendar size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Mọi ngày</option>
@@ -276,7 +238,7 @@ export const GuideSearchPage: React.FC = () => {
         <select
           aria-label="Buổi"
           value={selectedTimePeriod}
-          onChange={(e) => setSelectedTimePeriod(e.target.value)}
+          onChange={(e) => updateFilters({ time: e.target.value })}
           className="px-3.5 h-10 rounded-full bg-surface-soft border border-line text-caption text-ink"
         >
           <option value=""><Clock size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Cả ngày</option>
@@ -288,7 +250,7 @@ export const GuideSearchPage: React.FC = () => {
         <select
           aria-label="Giá tối đa"
           value={maxPrice}
-          onChange={(e) => setMaxPrice(Number(e.target.value))}
+          onChange={(e) => updateFilters({ maxPrice: e.target.value === '500000' ? '' : e.target.value })}
           className="px-3.5 h-10 rounded-full bg-surface-soft border border-line text-caption text-ink"
         >
           <option value={500000}>≤ 500.000 ₫/giờ</option>
@@ -301,7 +263,7 @@ export const GuideSearchPage: React.FC = () => {
           aria-label="Sắp xếp"
           value={sortBy}
           onChange={(e) =>
-            setSortBy(e.target.value as 'rating' | 'price_asc' | 'price_desc')
+            updateFilters({ sort: e.target.value === 'rating' ? '' : e.target.value })
           }
           className="px-3.5 h-10 rounded-full bg-surface-soft border border-line text-caption text-ink"
         >
@@ -324,8 +286,7 @@ export const GuideSearchPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => {
-                  setSelectedDate('');
-                  setSelectedTimePeriod('');
+                  updateFilters({ date: '', time: '' });
                 }}
                 className="px-3.5 py-1.5 rounded-full bg-surface border border-line font-semibold cursor-pointer"
               >
@@ -335,7 +296,7 @@ export const GuideSearchPage: React.FC = () => {
             {maxPrice < 500000 && (
               <button
                 type="button"
-                onClick={() => setMaxPrice(500000)}
+                onClick={() => updateFilters({ maxPrice: '' })}
                 className="px-3.5 py-1.5 rounded-full bg-surface border border-line font-semibold cursor-pointer"
               >
                 + Mở rộng mức giá ({formatMoney(500000)})
@@ -344,7 +305,7 @@ export const GuideSearchPage: React.FC = () => {
             {selectedSkill && (
               <button
                 type="button"
-                onClick={() => setSelectedSkill('')}
+                onClick={() => updateFilters({ skill: '' })}
                 className="px-3.5 py-1.5 rounded-full bg-surface border border-line font-semibold cursor-pointer"
               >
                 + Bỏ lọc {GUIDE_SKILLS.find((s) => s === selectedSkill) || 'chuyên môn'}
@@ -372,13 +333,7 @@ export const GuideSearchPage: React.FC = () => {
                 avatarUrl={profile.avatarUrl}
                 coverUrl={profile.coverUrl}
                 isVerified={profile.isVerified}
-                onClick={() =>
-                  navigate(
-                    `/guides/${user.id}${
-                      selectedDate ? `?date=${encodeURIComponent(selectedDate)}` : ''
-                    }`
-                  )
-                }
+                to={`/guides/${user.id}${profileQuery}`}
               />
             ))}
           </div>

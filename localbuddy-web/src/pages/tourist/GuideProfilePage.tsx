@@ -7,15 +7,16 @@ import { Play, Check, MapPin, Languages, Phone, Star, Clock, LockKeyhole } from 
 // - Mobile: thanh CTA dính đáy
 // - Không chat/messaging nội bộ (liên hệ SĐT/Email sau khi cọc 30%)
 
-import React, { useState, useMemo } from 'react';
+import React, { useState } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { useBookingContext } from '../../context/BookingContext';
 import { TimeSlot, ErrorState } from '../../components/common/GuideCard';
 import { Button } from '../../components/ui/Button';
 import { useToast } from '../../components/ui/Toast';
 import { formatMoney, formatHourlyRate } from '../../utils/money';
-import { formatDate } from '../../utils/time';
+import { formatDate, isBookableSlot, slotHours } from '../../utils/time';
 import { TimeSlotData } from '../../types';
+import { useLocalBuddyText as useProfileText } from '../../i18n/uiText';
 
 const GUIDE_ROUTE_VIDEOS: Record<string, string> = {
   'u-guide-1': 'https://assets.mixkit.co/videos/5371/5371-720.mp4',
@@ -30,6 +31,7 @@ export const GuideProfilePage: React.FC = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { showToast } = useToast();
+  const { text } = useProfileText();
   const {
     currentUser,
     getGuideById,
@@ -39,24 +41,21 @@ export const GuideProfilePage: React.FC = () => {
   } = useBookingContext();
 
   const guideItem = getGuideById(id || '');
-
-  const availableDates = useMemo(() => {
-    const guideSlots = slots.filter((s) => s.guideId === id);
-    const uniqueDates = Array.from(new Set(guideSlots.map((s) => s.date))).sort();
-    return uniqueDates.length > 0
-      ? uniqueDates
-      : ['2026-11-12', '2026-11-13', '2026-11-14'];
-  }, [slots, id]);
+  const guideId = guideItem?.user.id;
+  const requestedHours = Number(searchParams.get('hours')) || 0;
+  const guideSlots = slots.filter(slot => slot.guideId === guideId && isBookableSlot(slot) &&
+    (!requestedHours || slotHours(slot) === requestedHours));
+  const availableDates = Array.from(new Set(guideSlots.map(slot => slot.date))).sort();
 
   const requestedDate = searchParams.get('date');
   const [selectedDate, setSelectedDate] = useState<string>(() =>
     requestedDate && availableDates.includes(requestedDate)
       ? requestedDate
-      : availableDates[0] || '2026-11-12'
+      : availableDates[0] || ''
   );
   const [selectedSlot, setSelectedSlot] = useState<TimeSlotData | null>(null);
 
-  if (!guideItem) {
+  if (!guideItem || !guideItem.profile.isVerified || guideItem.profile.kycStatus !== 'APPROVED' || guideItem.user.isLocked) {
     return (
       <div className="py-10 max-w-xl mx-auto">
         <ErrorState
@@ -71,20 +70,11 @@ export const GuideProfilePage: React.FC = () => {
   const routeVideo =
     GUIDE_ROUTE_VIDEOS[user.id] || 'https://assets.mixkit.co/videos/5371/5371-720.mp4';
 
-  const daySlots = slots.filter(
-    (s) => s.guideId === user.id && s.date === selectedDate
-  );
+  const daySlots = guideSlots.filter(slot => slot.date === selectedDate);
 
   const guideReviews = reviews.filter((r) => r.guideId === user.id);
 
-  const calcSlotHours = (slot: TimeSlotData | null): number => {
-    if (!slot) return 3;
-    const startH = parseInt(slot.startTime.split(':')[0], 10);
-    const endH = parseInt(slot.endTime.split(':')[0], 10);
-    return Math.max(1, endH - startH);
-  };
-
-  const selectedHours = calcSlotHours(selectedSlot);
+  const selectedHours = selectedSlot ? slotHours(selectedSlot) : 3;
   const estimatedTotal = profile.hourlyRate * selectedHours;
   const estimatedDeposit = Math.round(estimatedTotal * 0.3);
 
@@ -183,7 +173,7 @@ export const GuideProfilePage: React.FC = () => {
                     {user.fullName}
                   </h1>
                   <p className="text-body text-muted">
-                    <Languages size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> {profile.languages.join(' • ')}
+                    <Languages size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> {profile.languages.map(language => text(language)).join(' • ')}
                   </p>
                 </div>
               </div>

@@ -41,12 +41,8 @@ export const PayoutsPage: React.FC = () => {
   const handleOpenModal = (req: WithdrawalRequest, mode: 'APPROVE' | 'REJECT') => {
     setSelectedRequest(req);
     setActionMode(mode);
-    setTxRef(req.transactionRef || `FT26095${req.id.replace(/\D/g, '').padStart(5, '8')}`);
-    setAdminNote(
-      mode === 'APPROVE'
-        ? 'Đã đối soát ví HDV và chuyển khoản ngân hàng 24/7 thành công.'
-        : ''
-    );
+    setTxRef(req.transactionRef || '');
+    setAdminNote('');
     setFormError('');
   };
 

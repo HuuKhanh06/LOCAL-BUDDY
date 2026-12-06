@@ -1,4 +1,4 @@
-import { Hourglass, Calendar, Clock, Users, MapPin, FileText, MessageCircle, X, Check } from 'lucide-react';
+import { Hourglass, Calendar, Clock, Users, MapPin, FileText, X, Check } from 'lucide-react';
 // pages/guide/IncomingRequestsPage.tsx
 // Tuân thủ BR-04 & NB-01:
 // - Khi bấm "Chấp nhận", hệ thống kiểm tra nguyên tử (Atomic Check) xem khung giờ có đang bị HOLD/BUSY bởi đơn khác không.
@@ -192,17 +192,7 @@ export const IncomingRequestsPage: React.FC = () => {
                   mode="guide"
                 />
 
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-line">
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    onClick={() =>
-                      navigate(`/guide/tin-nhan?partner=${b.touristId}&bookingId=${b.id}`)
-                    }
-                  >
-                    <MessageCircle size={20} aria-hidden="true" className="inline-block align-middle shrink-0" /> Nhắn tin hỏi thêm khách
-                  </Button>
-
+                <div className="flex flex-wrap items-center justify-end gap-3 pt-3 border-t border-line">
                   <div className="flex items-center gap-3">
                     <Button
                       variant="danger"

@@ -3,7 +3,7 @@ import { Check, Mail, TriangleAlert } from 'lucide-react';
 // Chuẩn thiết kế tokens: var(--primary), var(--ink), var(--line), var(--primary)
 
 import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
@@ -12,6 +12,7 @@ import { useToast } from '../../components/ui/Toast';
 import { useBookingContext } from '../../context/BookingContext';
 import { DANANG_AREAS, GUIDE_LANGUAGES } from '../../data/mockData';
 import { supabaseAuthApi } from '../../lib/supabase';
+import { isDemoMode } from '../../lib/runtimeMode';
 import { Logo } from '../../components/common/Logo';
 
 export const RegisterPage: React.FC = () => {
@@ -20,7 +21,14 @@ export const RegisterPage: React.FC = () => {
   const { registerAccount } = useBookingContext();
   const { t } = useTranslation();
 
-  const [roleTab, setRoleTab] = useState<'tourist' | 'guide'>('tourist');
+  const [params, setParams] = useSearchParams();
+  const roleTab = params.get('role') === 'guide' ? 'guide' : 'tourist';
+  const setRoleTab = (role: string) => setParams(previous => {
+    const next = new URLSearchParams(previous);
+    if (role === 'guide') next.set('role', 'guide');
+    else next.delete('role');
+    return next;
+  }, { replace: true });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [verifySentMessage, setVerifySentMessage] = useState('');
   const [fullName, setFullName] = useState('');
@@ -73,7 +81,7 @@ export const RegisterPage: React.FC = () => {
       return;
     }
 
-    if (roleTab === 'guide') {
+    if (isDemoMode && roleTab === 'guide') {
       const rateNum = Number(hourlyRate);
       if (Number.isNaN(rateNum) || rateNum < 80000 || rateNum > 500000) {
         setErrorMsg(t('msg_invalid_hourly_rate'));
@@ -96,6 +104,12 @@ export const RegisterPage: React.FC = () => {
         return;
       }
 
+      if (!isDemoMode) {
+        if (cloudRes.needsEmailVerification) setVerifySentMessage(cloudRes.message);
+        else navigate('/tai-khoan');
+        return;
+      }
+
       const res = registerAccount({
         role: roleTab,
         fullName,
@@ -109,12 +123,6 @@ export const RegisterPage: React.FC = () => {
 
       if (!res.ok) {
         setErrorMsg(res.message);
-        return;
-      }
-
-      if (cloudRes.needsEmailVerification) {
-        setVerifySentMessage(cloudRes.message);
-        showToast(cloudRes.message, 'info');
         return;
       }
 
@@ -184,7 +192,7 @@ export const RegisterPage: React.FC = () => {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
-            {roleTab === 'tourist' ? (
+            {isDemoMode && (roleTab === 'tourist' ? (
               <Input
                 label="Quốc tịch"
                 placeholder="Việt Nam"
@@ -202,10 +210,10 @@ export const RegisterPage: React.FC = () => {
                 onChange={(e) => setHourlyRate(e.target.value)}
                 hint="Từ 80.000 ₫ đến 500.000 ₫ / giờ"
               />
-            )}
+            ))}
           </div>
 
-          {roleTab === 'guide' && (
+          {isDemoMode && roleTab === 'guide' && (
             <div className="space-y-3 pt-1">
               <div>
                 <label className="text-label font-bold text-[var(--lb-text)] block mb-1.5">

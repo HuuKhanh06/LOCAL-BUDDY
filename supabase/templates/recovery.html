@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+  <body>
+    {{ $locale := printf "%v" .Data.locale }}
+    {{ if eq $locale "en" }}
+    <section lang="en">
+      <h1>Reset your LocalBuddy password</h1>
+      <p>Open this link to choose a new password. If you did not request a reset, ignore this email.</p>
+      <p><a href="{{ .ConfirmationURL }}">Reset password</a></p>
+    </section>
+    {{ else if eq $locale "zh-CN" }}
+    <section lang="zh-CN">
+      <h1>重置您的 LocalBuddy 密码</h1>
+      <p>打开链接设置新密码。如果您未请求重置，请忽略此邮件。</p>
+      <p><a href="{{ .ConfirmationURL }}">重置密码</a></p>
+    </section>
+    {{ else if eq $locale "ko" }}
+    <section lang="ko">
+      <h1>LocalBuddy 비밀번호 재설정</h1>
+      <p>링크를 열어 새 비밀번호를 설정하세요. 재설정을 요청하지 않았다면 이 메일을 무시하세요.</p>
+      <p><a href="{{ .ConfirmationURL }}">비밀번호 재설정</a></p>
+    </section>
+    {{ else if eq $locale "ja" }}
+    <section lang="ja">
+      <h1>LocalBuddy のパスワードを再設定</h1>
+      <p>リンクを開いて新しいパスワードを設定してください。心当たりがない場合は、このメールを無視してください。</p>
+      <p><a href="{{ .ConfirmationURL }}">パスワードを再設定</a></p>
+    </section>
+    {{ else }}
+    <section lang="vi">
+      <h1>Đặt lại mật khẩu LocalBuddy</h1>
+      <p>Mở liên kết để đặt mật khẩu mới. Nếu bạn không yêu cầu đặt lại mật khẩu, hãy bỏ qua email này.</p>
+      <p><a href="{{ .ConfirmationURL }}">Đặt lại mật khẩu</a></p>
+    </section>
+    {{ end }}
+  </body>
+</html>

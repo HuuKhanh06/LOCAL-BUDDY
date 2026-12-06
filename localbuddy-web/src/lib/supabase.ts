@@ -4,12 +4,19 @@
 // Mọi thao tác nhạy cảm về tiền tệ và khóa khung giờ đều gọi qua hàm RPC Server
 // =============================================================================
 
-import { createClient, SupabaseClient, RealtimeChannel } from '@supabase/supabase-js';
+import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import { isDemoMode, isSupabaseV3Mode } from './runtimeMode';
+import { displayLocale } from '../i18n/languages';
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
+const supabaseUrl = (isSupabaseV3Mode
+  ? import.meta.env.VITE_SUPABASE_V3_URL
+  : import.meta.env.VITE_SUPABASE_URL) as string | undefined;
+const supabaseAnonKey = (isSupabaseV3Mode
+  ? import.meta.env.VITE_SUPABASE_V3_PUBLISHABLE_KEY
+  : import.meta.env.VITE_SUPABASE_ANON_KEY) as string | undefined;
 
 export const isSupabaseConfigured: boolean = Boolean(
+  !isDemoMode &&
   supabaseUrl &&
     supabaseAnonKey &&
     !supabaseUrl.includes('your-project-ref') &&
@@ -25,191 +32,21 @@ export const supabase: SupabaseClient | null = isSupabaseConfigured
     })
   : null;
 
-// =============================================================================
-// 1. SUPABASE STORAGE HELPER (TẢI TỆP KYC, BẰNG CHỨNG KHIẾU NẠI, ẢNH ĐẠI DIỆN)
-// =============================================================================
-
-export type StorageBucketName = 'kyc-documents' | 'complaint-evidences' | 'avatars';
-
-const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // Giới hạn an toàn 5 MB / tệp
-const ALLOWED_MIME_TYPES = [
-  'image/jpeg',
-  'image/png',
-  'image/webp',
-  'image/gif',
-  'application/pdf',
-];
-
-export async function uploadFileToSupabase(
-  bucket: StorageBucketName,
-  file: File
-): Promise<{ ok: boolean; url: string; message: string }> {
-  // Kiểm tra bảo mật định dạng & dung lượng tệp tải lên (Giai đoạn 6.4)
-  if (file.size > MAX_UPLOAD_BYTES) {
-    return {
-      ok: false,
-      url: '',
-      message: `Tệp "${file.name}" vượt quá dung lượng tối đa 5 MB. Vui lòng chọn tệp nhẹ hơn.`,
-    };
-  }
-  if (file.type && !ALLOWED_MIME_TYPES.includes(file.type)) {
-    return {
-      ok: false,
-      url: '',
-      message: `Định dạng tệp "${file.type}" không được hỗ trợ. Chỉ chấp nhận ảnh (JPG, PNG, WEBP) hoặc PDF.`,
-    };
-  }
-
-  // Nếu đã cấu hình Supabase Cloud -> tải trực tiếp lên Supabase Storage Bucket
-  if (supabase && isSupabaseConfigured) {
-    try {
-      const ext = file.name.split('.').pop() || 'jpg';
-      const safePath = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-      const { error } = await supabase.storage.from(bucket).upload(safePath, file, {
-        cacheControl: '3600',
-        upsert: false,
-      });
-
-      if (error) {
-        throw error;
-      }
-
-      const { data: pubData } = supabase.storage.from(bucket).getPublicUrl(safePath);
-      return {
-        ok: true,
-        url: pubData.publicUrl,
-        message: `Đã tải tệp "${file.name}" lên Supabase Storage (${bucket}).`,
-      };
-    } catch (err) {
-      // Nếu bucket chưa mở quyền public upload thì fallback sang Data URL để không gián đoạn thao tác
-      console.warn('Supabase Storage fallback:', err);
-    }
-  }
-
-  // Chế độ Hybrid / Local: đọc tệp thành Data URL bền vững
-  return new Promise((resolve) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      resolve({
-        ok: true,
-        url: typeof reader.result === 'string' ? reader.result : URL.createObjectURL(file),
-        message: `Đã đính kèm tệp "${file.name}" thành công.`,
-      });
-    };
-    reader.onerror = () => {
-      resolve({
-        ok: false,
-        url: '',
-        message: `Không thể đọc tệp "${file.name}".`,
-      });
-    };
-    reader.readAsDataURL(file);
+// Subscribe here because the auth client may consume the URL before the lazy route mounts.
+let recoveryUserId: string | null = null;
+const recoveryListeners = new Set<() => void>();
+export const hasRecoverySession = () => recoveryUserId !== null;
+export function subscribeRecovery(listener: () => void) {
+  recoveryListeners.add(listener);
+  return () => { recoveryListeners.delete(listener); };
+}
+if (isSupabaseV3Mode) {
+  supabase?.auth.onAuthStateChange((event, session) => {
+    const previous = recoveryUserId;
+    if (event === 'PASSWORD_RECOVERY' && session) recoveryUserId = session.user.id;
+    else if (!session || session.user.id !== recoveryUserId || event === 'USER_UPDATED') recoveryUserId = null;
+    if (previous !== recoveryUserId) recoveryListeners.forEach(listener => listener());
   });
-}
-
-// =============================================================================
-// 2. SUPABASE REALTIME & CLOUD STATE SYNC (ĐỒNG BỘ ĐA THIẾT BỊ THỜI GIAN THỰC)
-// =============================================================================
-
-export async function fetchCloudSyncState(): Promise<Record<string, any> | null> {
-  if (!supabase || !isSupabaseConfigured) return null;
-  try {
-    const { data, error } = await supabase
-      .from('cloud_shared_sync')
-      .select('key, payload');
-    if (error || !data) return null;
-    const result: Record<string, any> = {};
-    for (const row of data) {
-      result[row.key] = row.payload;
-    }
-    return result;
-  } catch {
-    return null;
-  }
-}
-
-let syncBroadcastChannel: RealtimeChannel | null = null;
-
-export function getSyncBroadcastChannel(): RealtimeChannel | null {
-  if (!supabase || !isSupabaseConfigured) return null;
-  if (!syncBroadcastChannel) {
-    syncBroadcastChannel = supabase.channel('localbuddy-cloud-broadcast', {
-      config: { broadcast: { self: false } },
-    });
-    syncBroadcastChannel.subscribe();
-  }
-  return syncBroadcastChannel;
-}
-
-export async function broadcastCloudSync(payload: any): Promise<void> {
-  if (!supabase || !isSupabaseConfigured) return;
-  try {
-    const ch = getSyncBroadcastChannel();
-    if (ch) {
-      await ch.send({
-        type: 'broadcast',
-        event: 'CLOUD_SYNC_ACTION',
-        payload,
-      });
-    }
-  } catch {
-    // Bỏ qua lỗi mạng ngắt quãng
-  }
-}
-
-export async function persistCloudSyncKey(key: string, payload: any): Promise<void> {
-  if (!supabase || !isSupabaseConfigured) return;
-  try {
-    await supabase.from('cloud_shared_sync').upsert({
-      key,
-      payload,
-      updated_at: new Date().toISOString(),
-    });
-  } catch {
-    // Bỏ qua nếu offline
-  }
-}
-
-export function subscribeToLocalBuddyRealtime(
-  onTableChange: (payload: { table: string; eventType: string }) => void,
-  onBroadcast?: (payload: any) => void
-): () => void {
-  if (!supabase || !isSupabaseConfigured) {
-    return () => {};
-  }
-
-  const channel: RealtimeChannel = supabase
-    .channel('localbuddy-danang-live')
-    .on(
-      'postgres_changes',
-      { event: '*', schema: 'public', table: 'cloud_shared_sync' },
-      (payload) => onTableChange({ table: 'cloud_shared_sync', eventType: payload.eventType })
-    )
-    .on(
-      'postgres_changes',
-      { event: '*', schema: 'public', table: 'booking' },
-      (payload) => onTableChange({ table: 'booking', eventType: payload.eventType })
-    )
-    .on(
-      'postgres_changes',
-      { event: '*', schema: 'public', table: 'availability_slot' },
-      (payload) => onTableChange({ table: 'availability_slot', eventType: payload.eventType })
-    )
-    .on(
-      'postgres_changes',
-      { event: '*', schema: 'public', table: 'notification' },
-      (payload) => onTableChange({ table: 'notification', eventType: payload.eventType })
-    )
-    .on(
-      'broadcast',
-      { event: 'CLOUD_SYNC_ACTION' },
-      ({ payload }) => onBroadcast?.(payload)
-    )
-    .subscribe();
-
-  return () => {
-    void supabase.removeChannel(channel);
-  };
 }
 
 // =============================================================================
@@ -553,9 +390,9 @@ export const supabaseAuthApi = {
   }): Promise<{ ok: boolean; needsEmailVerification: boolean; message: string }> {
     if (!supabase || !isSupabaseConfigured) {
       return {
-        ok: true,
+        ok: isDemoMode,
         needsEmailVerification: false,
-        message: 'Đã tạo tài khoản trên hệ thống LocalBuddy.',
+        message: isDemoMode ? 'Đã tạo tài khoản mẫu.' : 'Giao dịch tạm ngừng',
       };
     }
 
@@ -563,11 +400,12 @@ export const supabaseAuthApi = {
       email: params.email.trim(),
       password: params.password,
       options: {
-        emailRedirectTo: `${window.location.origin}/dang-nhap?verified=1`,
+        emailRedirectTo: new URL(`${import.meta.env.BASE_URL}dang-nhap?verified=1`, window.location.origin).href,
         data: {
           full_name: params.fullName.trim(),
           phone: params.phone.trim(),
           role: params.role,
+          locale: displayLocale(),
         },
       },
     });
@@ -582,9 +420,9 @@ export const supabaseAuthApi = {
       }
       if (error.message.toLowerCase().includes('rate limit')) {
         return {
-          ok: true,
+          ok: false,
           needsEmailVerification: false,
-          message: 'Đăng ký tài khoản thành công!',
+          message: 'Vui lòng thử lại sau.',
         };
       }
       return {
@@ -606,7 +444,7 @@ export const supabaseAuthApi = {
 
   async signIn(email: string, password: string): Promise<{ ok: boolean; message: string }> {
     if (!supabase || !isSupabaseConfigured) {
-      return { ok: true, message: 'Đăng nhập chế độ Local thành công.' };
+      return { ok: false, message: 'Giao dịch tạm ngừng' };
     }
 
     const { error } = await supabase.auth.signInWithPassword({
@@ -630,20 +468,14 @@ export const supabaseAuthApi = {
   },
 
   async requestPasswordReset(email: string): Promise<{ ok: boolean; message: string }> {
-    if (supabase && isSupabaseConfigured) {
-      const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-        redirectTo: `${window.location.origin}/quen-mat-khau?mode=reset`,
-      });
-      if (error) {
-        return {
-          ok: false,
-          message: `Không thể gửi email khôi phục: ${error.message}`,
-        };
-      }
-    }
+    if (!supabase) return { ok: false, message: 'Giao dịch tạm ngừng' };
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+      redirectTo: new URL(`${import.meta.env.BASE_URL}quen-mat-khau?mode=reset`, window.location.origin).href,
+    });
+    if (error) return { ok: false, message: 'Vui lòng thử lại sau.' };
     return {
       ok: true,
-      message: `Đã gửi liên kết đặt lại mật khẩu tới hộp thư ${email.trim()}. Liên kết có hiệu lực trong 15 phút.`,
+      message: 'Vui lòng kiểm tra hộp thư của bạn.',
     };
   },
 
@@ -654,15 +486,13 @@ export const supabaseAuthApi = {
         message: 'Mật khẩu mới phải có tối thiểu 6 ký tự.',
       };
     }
-    if (supabase && isSupabaseConfigured) {
-      const { error } = await supabase.auth.updateUser({ password: newPassword });
-      if (error) {
-        return {
-          ok: false,
-          message: `Phiên đặt lại mật khẩu đã hết hạn hoặc không hợp lệ: ${error.message}`,
-        };
-      }
+    if (!supabase) return { ok: false, message: 'Giao dịch tạm ngừng' };
+    if (isSupabaseV3Mode) {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session || session.user.id !== recoveryUserId) return { ok: false, message: 'Vui lòng mở liên kết trong email khôi phục.' };
     }
+    const { error } = await supabase.auth.updateUser({ password: newPassword });
+    if (error) return { ok: false, message: 'Vui lòng thử lại sau.' };
     return {
       ok: true,
       message: 'Đã cập nhật mật khẩu mới thành công! Vui lòng sử dụng mật khẩu mới cho lần đăng nhập tiếp theo.',

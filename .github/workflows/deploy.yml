@@ -27,7 +27,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: 'npm'
           cache-dependency-path: localbuddy-web/package-lock.json
 
@@ -38,13 +38,16 @@ jobs:
         run: npm ci
 
       - name: Build production bundle
-        run: npm run build
         env:
-          VITE_SUPABASE_URL: https://yeiqsxetbqfjnamxtsww.supabase.co
-          VITE_SUPABASE_ANON_KEY: sb_publishable_EIyjOlRMqpbMh4O6JRKYZQ_GN1n8VGx
-
-      - name: Create 404.html fallback for React Router SPA
-        run: cp dist/index.html dist/404.html
+          LOCALBUDDY_WEB_MODE: ${{ vars.LOCALBUDDY_WEB_MODE }}
+          VITE_SUPABASE_V3_URL: ${{ vars.VITE_SUPABASE_V3_URL }}
+          VITE_SUPABASE_V3_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_V3_PUBLISHABLE_KEY }}
+        run: |
+          if [ "$LOCALBUDDY_WEB_MODE" = "v3" ]; then
+            npm run build -- --mode v3
+          else
+            npm run build
+          fi
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

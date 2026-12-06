@@ -2,13 +2,14 @@
 // Chuẩn thiết kế tokens: var(--primary), var(--ink), var(--line), var(--primary)
 
 import React, { useState, useEffect } from 'react';
-import { ShieldCheck, Clock, CheckCircle2, XCircle, Eye, FileText, Building2, MapPin, Languages, AlertCircle } from 'lucide-react';
+import { ShieldCheck, Clock, CheckCircle2, XCircle, Eye, FileText, Building2, MapPin, Languages } from 'lucide-react';
 import { useBookingContext } from '../../context/BookingContext';
 import { formatMoney } from '../../utils/money';
 import { formatDateTimeVN } from '../../utils/time';
 import { Button } from '../../components/ui/Button';
 import { Modal } from '../../components/ui/Modal';
 import { useToast } from '../../components/ui/Toast';
+import { Textarea } from '../../components/ui/Input';
 import { KycRecord, KycStatus } from '../../types';
 
 export const KycReviewPage: React.FC = () => {
@@ -306,53 +307,48 @@ export const KycReviewPage: React.FC = () => {
                 Tài liệu định danh đính kèm ({selectedRecord.documents.length} tệp)
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {selectedRecord.documents.map((doc) => (
-                  <div
-                    key={doc.id}
-                    className="border border-line rounded-xl overflow-hidden bg-surface"
-                  >
-                    <div className="px-3 py-2 bg-surface-soft border-b border-line flex items-center justify-between text-label font-bold text-ink">
-                      <span>{doc.name}</span>
-                      <a
-                        href={doc.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-primary-dark hover:underline"
-                      >
-                        Mở ảnh gốc
-                      </a>
+                {selectedRecord.documents.map((doc) => {
+                  const localFile = doc.url.startsWith('data:');
+                  const isPdf = doc.url.startsWith('data:application/pdf') || /\.pdf$/i.test(doc.name);
+                  return (
+                    <div
+                      key={doc.id}
+                      className="border border-line rounded-xl overflow-hidden bg-surface"
+                    >
+                      <div className="px-3 py-2 bg-surface-soft border-b border-line flex items-center justify-between text-label font-bold text-ink">
+                        <span>{doc.name}</span>
+                        <a
+                          href={doc.url}
+                          download={localFile ? doc.name : undefined}
+                          target={localFile ? undefined : '_blank'}
+                          rel="noreferrer"
+                          className="text-primary-dark hover:underline"
+                        >
+                          Mở tệp gốc
+                        </a>
+                      </div>
+                      {!isPdf && (
+                        <img src={doc.url} alt={doc.name} className="w-full h-40 object-cover" />
+                      )}
                     </div>
-                    <img
-                      src={doc.url}
-                      alt={doc.name}
-                      className="w-full h-40 object-cover"
-                    />
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
             {/* Admin Note Input */}
-            <div>
-              <label className="block text-label font-bold text-ink mb-1.5">
-                Nhận xét thẩm định / Lý do từ chối (Bắt buộc nếu Từ chối) *
-              </label>
-              <textarea
-                rows={3}
-                value={reviewNote}
-                onChange={(e) => {
-                  setReviewNote(e.target.value);
-                  if (noteError) setNoteError('');
-                }}
-                placeholder="Nhập ghi chú đối chiếu giấy tờ hoặc lý do yêu cầu HDV bổ sung..."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-line text-caption text-ink focus:outline-none focus:ring-2 focus:ring-primary"
-              />
-              {noteError && (
-                <p className="mt-1.5 text-label font-semibold text-danger flex items-center gap-1">
-                  <AlertCircle className="w-5 h-5" aria-hidden="true" /> {noteError}
-                </p>
-              )}
-            </div>
+            <Textarea
+              label="Ghi chú thẩm định"
+              hint="Nhập lý do nếu từ chối hồ sơ."
+              error={noteError}
+              rows={3}
+              value={reviewNote}
+              onChange={(e) => {
+                setReviewNote(e.target.value);
+                if (noteError) setNoteError('');
+              }}
+              placeholder="Nhập ghi chú đối chiếu giấy tờ hoặc lý do yêu cầu HDV bổ sung..."
+            />
 
             {/* Actions */}
             <div className="flex flex-wrap items-center justify-end gap-3 pt-2 border-t border-line">

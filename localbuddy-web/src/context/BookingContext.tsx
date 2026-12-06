@@ -20,7 +20,6 @@ import {
   DisputeRecord,
   DisputeFaultDecision,
   CancellationRecord,
-  ChatMessage,
   Payment,
   PaymentStatus,
   FeeConfigHistoryItem,
@@ -37,7 +36,6 @@ import {
   initialWallets,
   initialWalletTransactions,
   initialWithdrawals,
-  initialMessages,
   initialNotifications,
   initialPayments,
   initialAppConfig,
@@ -45,17 +43,11 @@ import {
 import { calcPenaltySplit } from '../features/payment/calc';
 import { calcDeltaHours } from '../utils/time';
 import { formatMoney } from '../utils/money';
-import {
-  isSupabaseConfigured,
-  uploadFileToSupabase,
-  subscribeToLocalBuddyRealtime,
-  fetchCloudSyncState,
-  broadcastCloudSync,
-  persistCloudSyncKey,
-  StorageBucketName,
-} from '../lib/supabase';
+import { notificationText } from '../utils/notificationText';
+import { uploadDemoFile, type StorageBucketName } from '../lib/demoStorage';
+import { isDemoMode } from '../lib/runtimeMode';
 
-const STORAGE_KEY = 'localbuddy_danang_clean_v2';
+const STORAGE_KEY = 'localbuddy.demo.v1';
 
 export interface ActionResult {
   ok: boolean;
@@ -64,8 +56,6 @@ export interface ActionResult {
 }
 
 export interface BookingContextType {
-  // Cloud & Storage status
-  isCloudConnected: boolean;
   uploadFile: (
     bucket: StorageBucketName,
     file: File
@@ -117,7 +107,6 @@ export interface BookingContextType {
   withdrawals: WithdrawalRequest[];
   disputes: DisputeRecord[];
   cancellations: CancellationRecord[];
-  messages: ChatMessage[];
   payments: Payment[];
   notifications: Notification[];
 
@@ -129,10 +118,9 @@ export interface BookingContextType {
   getDisputeByBookingId: (bookingId: string) => DisputeRecord | undefined;
   getReviewByBookingId: (bookingId: string) => Review | undefined;
 
-  // Notifications & Chat (UC.05, UC.15, UC.16)
+  // Notifications (UC.05, UC.15, UC.16)
   markNotificationAsRead: (id: string) => void;
   markAllNotificationsAsRead: (userId?: string) => void;
-  sendMessage: (receiverId: string, content: string, bookingId?: string) => ActionResult;
 
   // Tourist Actions (UC.12, UC.14, UC.18, UC.19, UC.20, UC.24, UC.26)
   createBooking: (params: {
@@ -155,7 +143,7 @@ export interface BookingContextType {
   expireDeposit: (bookingId: string) => void;
   expirePendingBooking: (bookingId: string) => void;
   autoConfirmCompletionTimeout: (bookingId: string) => void;
-  cancelBooking: (bookingId: string, reason?: string, customDeltaHours?: number) => ActionResult;
+  cancelBooking: (bookingId: string, reason: string, expectedPenaltyRate: number) => ActionResult;
   confirmCompletion: (bookingId: string) => ActionResult;
   payFinal: (
     bookingId: string,
@@ -257,7 +245,6 @@ interface StoredState {
   wallets: Wallet[];
   walletTransactions: WalletTransaction[];
   withdrawals: WithdrawalRequest[];
-  messages: ChatMessage[];
   notifications: Notification[];
   payments: Payment[];
   feeRate: number;
@@ -265,7 +252,12 @@ interface StoredState {
   currentUserId: string | null;
 }
 
-function getDefaultState(): StoredState {
+function getDefaultState(demo = true): StoredState {
+  if (!demo) return {
+    users: [], guideProfiles: [], slots: [], bookings: [], disputes: [], cancellations: [],
+    reviews: [], kycRecords: [], wallets: [], walletTransactions: [], withdrawals: [], notifications: [],
+    payments: [], feeRate: initialAppConfig.feeRate, feeHistory: [], currentUserId: null,
+  };
   return {
     users: initialUsers,
     guideProfiles: initialGuides,
@@ -278,7 +270,6 @@ function getDefaultState(): StoredState {
     wallets: initialWallets,
     walletTransactions: initialWalletTransactions,
     withdrawals: initialWithdrawals,
-    messages: initialMessages,
     notifications: initialNotifications,
     payments: initialPayments,
     feeRate: initialAppConfig.feeRate,
@@ -305,9 +296,10 @@ function loadInitialState(): StoredState {
 }
 
 export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [state, setState] = useState<StoredState>(() => loadInitialState());
+  const [state, setState] = useState<StoredState>(() => isDemoMode ? loadInitialState() : getDefaultState(false));
 
   useEffect(() => {
+    if (!isDemoMode) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {
@@ -315,139 +307,11 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
     }
   }, [state]);
 
-  const mergeCloudData = (prev: StoredState, incoming: Partial<StoredState>): StoredState => {
-    const next = { ...prev };
-
-    if (incoming.bookings !== undefined) {
-      next.bookings = incoming.bookings;
-    }
-    if (incoming.notifications !== undefined) {
-      next.notifications = incoming.notifications;
-    }
-    if (incoming.slots !== undefined) {
-      next.slots = incoming.slots;
-    }
-    if (incoming.wallets !== undefined) {
-      next.wallets = incoming.wallets;
-    }
-    if (incoming.walletTransactions !== undefined) {
-      next.walletTransactions = incoming.walletTransactions;
-    }
-    if (incoming.kycRecords !== undefined) {
-      next.kycRecords = incoming.kycRecords;
-    }
-    if (incoming.disputes !== undefined) {
-      next.disputes = incoming.disputes;
-    }
-    if (incoming.cancellations !== undefined) {
-      next.cancellations = incoming.cancellations;
-    }
-    if (incoming.users !== undefined) {
-      next.users = incoming.users;
-    }
-    if (incoming.guideProfiles !== undefined) {
-      next.guideProfiles = incoming.guideProfiles;
-    }
-    if (incoming.reviews !== undefined) {
-      next.reviews = incoming.reviews;
-    }
-    if (incoming.messages !== undefined) {
-      next.messages = incoming.messages;
-    }
-    if (incoming.payments !== undefined) {
-      next.payments = incoming.payments;
-    }
-    if (incoming.withdrawals !== undefined) {
-      next.withdrawals = incoming.withdrawals;
-    }
-    if (incoming.feeRate !== undefined) {
-      next.feeRate = incoming.feeRate;
-    }
-    if (incoming.feeHistory !== undefined) {
-      next.feeHistory = incoming.feeHistory;
-    }
-
-    // Tự động bảo toàn CANCELLATION_RECORD cho các đơn CANCELLED để tính toán đầy đủ Doanh thu phí sàn
-    const existingCancelIds = new Set((next.cancellations || []).map((c) => c.bookingId));
-    const missingCancellations: CancellationRecord[] = [];
-    for (const b of next.bookings || []) {
-      if (b.bookingStatus === 'CANCELLED' && !existingCancelIds.has(b.id)) {
-        const penaltyRate = b.depositAmount > 0 ? (b.penalty || 0) / b.depositAmount : 0;
-        const platformFee = Math.max(0, (b.penalty || 0) - (b.guideCompensation || 0));
-        missingCancellations.push({
-          id: `CAN-${b.id}`,
-          bookingId: b.id,
-          cancelledByUserId: b.touristId,
-          cancellationType: b.cancellationType || 'TOURIST_CANCEL',
-          reason: b.cancelReason || 'Du khách hủy đơn',
-          cancelledAt: b.cancelledAt || b.createdAt,
-          deltaHours: b.deltaHours || 0,
-          penaltyRate,
-          refundToTourist: b.refund || 0,
-          platformFeeRetained: platformFee,
-          paidToGuide: b.guideCompensation || 0,
-        });
-        existingCancelIds.add(b.id);
-      }
-    }
-    if (missingCancellations.length > 0) {
-      next.cancellations = [...(next.cancellations || []), ...missingCancellations];
-    }
-
-    return next;
-  };
-
-  const syncToCloud = (partial: Partial<StoredState>) => {
-    void broadcastCloudSync(partial);
-    for (const [key, val] of Object.entries(partial)) {
-      if (val !== undefined) {
-        void persistCloudSyncKey(key, val);
-      }
-    }
-  };
-
-  // 1. Tải trạng thái đồng bộ từ Supabase Cloud khi mở trang web
-  useEffect(() => {
-    let isMounted = true;
-    const loadCloudData = async () => {
-      if (!isSupabaseConfigured) return;
-      const cloudData = await fetchCloudSyncState();
-      if (!cloudData || !isMounted) return;
-      setState((prev) => mergeCloudData(prev, cloudData));
-    };
-    void loadCloudData();
-    return () => {
-      isMounted = false;
-    };
-  }, []);
-
-  // 2. Đăng ký kênh Supabase Realtime (Cả Broadcast và Postgres Changes)
-  useEffect(() => {
-    const handleRemoteChange = (incoming: any) => {
-      if (!incoming) return;
-      setState((prev) => mergeCloudData(prev, incoming));
-    };
-
-    const unsubscribe = subscribeToLocalBuddyRealtime(
-      async (tablePayload) => {
-        // Khi có thay đổi bảng cloud_shared_sync hoặc booking/notification
-        const cloudData = await fetchCloudSyncState();
-        if (cloudData) {
-          handleRemoteChange(cloudData);
-        }
-      },
-      (broadcastPayload) => {
-        // Nhận trực tiếp qua Realtime Broadcast (<100ms) từ thiết bị khác
-        handleRemoteChange(broadcastPayload);
-      }
-    );
-    return unsubscribe;
-  }, []);
-
   const currentUser =
     state.users.find((u) => u.id === state.currentUserId) || null;
 
   const setCurrentUser = (u: User | null) => {
+    if (!isDemoMode) return;
     setState((prev) => ({ ...prev, currentUserId: u ? u.id : null }));
   };
 
@@ -545,6 +409,7 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
     _password?: string,
     requiredRole?: UserRole
   ): ActionResult => {
+    if (!isDemoMode) return { ok: false, message: 'Giao dịch tạm ngừng' };
     const clean = emailOrPhone.trim().toLowerCase();
     const found = state.users.find(
       (u) =>
@@ -586,6 +451,7 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
     areas?: string[];
     languages?: string[];
   }): ActionResult => {
+    if (!isDemoMode) return { ok: false, message: 'Giao dịch tạm ngừng' };
     const cleanEmail = params.email.trim().toLowerCase();
     const exists = state.users.some(
       (u) => u.email.toLowerCase() === cleanEmail || u.phone === params.phone.trim()
@@ -652,29 +518,21 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
         ];
         nextNotifs = pushNotification(nextNotifs, {
           userId: newUserId,
-          title: 'Chào mừng HDV mới! Vui lòng nộp hồ sơ KYC ',
-          content:
-            'Để hồ sơ của bạn hiển thị trên danh sách tìm kiếm và mở lịch nhận khách tại Đà Nẵng, vui lòng hoàn tất nộp hồ sơ xác thực KYC.',
+          title: notificationText('Gửi hồ sơ xác minh danh tính'),
+          content: notificationText('Hoàn tất xác minh để hiển thị hồ sơ và mở lịch nhận khách.'),
           type: 'KYC',
           actionUrl: '/guide/kyc',
         });
       } else {
         nextNotifs = pushNotification(nextNotifs, {
           userId: newUserId,
-          title: 'Chào mừng bạn đến với LocalBuddy Đà Nẵng!',
-          content:
-            'Khám phá ngay các Hướng dẫn viên bản địa đã xác minh KYC tại Đà Nẵng và đặt lịch theo giờ linh hoạt.',
+          title: notificationText('Chào mừng đến với LocalBuddy Đà Nẵng!'),
+          content: notificationText('Tìm hướng dẫn viên đã xác minh và đặt lịch theo giờ.'),
           type: 'SYSTEM',
           actionUrl: '/guides',
         });
       }
 
-      syncToCloud({
-        users: nextUsers,
-        guideProfiles: nextProfiles,
-        wallets: nextWallets,
-        notifications: nextNotifs,
-      });
 
       return {
         ...prev,
@@ -723,7 +581,6 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
             }
           : u
       );
-      syncToCloud({ users: nextUsers });
       return {
         ...prev,
         users: nextUsers,
@@ -752,7 +609,6 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
     };
     setState((prev) => {
       const nextFeeHistory = [item, ...prev.feeHistory];
-      syncToCloud({ feeRate: rounded, feeHistory: nextFeeHistory } as any);
       return {
         ...prev,
         feeRate: rounded,
@@ -783,51 +639,6 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
         !targetUser || n.userId === targetUser ? { ...n, isRead: true } : n
       ),
     }));
-  };
-
-  const sendMessage = (
-    receiverId: string,
-    content: string,
-    bookingId?: string
-  ): ActionResult => {
-    if (!content.trim()) {
-      return { ok: false, message: 'Vui lòng nhập nội dung tin nhắn.' };
-    }
-    if (!currentUser) {
-      return { ok: false, message: 'Vui lòng đăng ký hoặc đăng nhập tài khoản để gửi tin nhắn.' };
-    }
-    const senderId = currentUser.id;
-    const senderName = currentUser.fullName;
-    const newMsg: ChatMessage = {
-      id: `msg-${Date.now()}`,
-      bookingId,
-      senderId,
-      receiverId,
-      content: content.trim(),
-      isRead: false,
-      createdAt: new Date().toISOString(),
-    };
-    setState((prev) => {
-      const nextMsgs = [...prev.messages, newMsg];
-      const nextNotifs = pushNotification(prev.notifications, {
-        userId: receiverId,
-        title: `Tin nhắn mới từ ${senderName}`,
-        content: content.trim().slice(0, 90),
-        type: 'BOOKING',
-        bookingId,
-        actionUrl:
-          prev.users.find((u) => u.id === receiverId)?.role === 'guide'
-            ? '/guide/tin-nhan'
-            : '/tin-nhan',
-      });
-      syncToCloud({ messages: nextMsgs, notifications: nextNotifs });
-      return {
-        ...prev,
-        messages: nextMsgs,
-        notifications: nextNotifs,
-      };
-    });
-    return { ok: true, message: 'Đã gửi tin nhắn.' };
   };
 
   // ── 4. ĐẶT LỊCH & KHÓA NGUYÊN TỬ HOLD (UC.12, UC.13, UC.14, BR-03, BR-04, BR-05) ──
@@ -918,8 +729,11 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
       // 3. Cho Du khách (Tourist)
       {
         userId: touristId,
-        title: `Đã gửi yêu cầu đặt lịch ${newId}`,
-        content: `Yêu cầu đặt Hướng dẫn viên ${guideName} (${params.date}, ${params.startTime}–${params.endTime}) đã gửi thành công. Hướng dẫn viên có 24 giờ để phản hồi.`,
+        title: notificationText('Đã gửi yêu cầu {{v0}}', newId),
+        content: notificationText(
+          'Đã gửi yêu cầu cho {{v0}} vào ngày {{v1}}, từ {{v2}} đến {{v3}}. Hướng dẫn viên có 24 giờ để phản hồi.',
+          guideName, { date: params.date }, params.startTime, params.endTime,
+        ),
         type: 'BOOKING',
         bookingId: newId,
         actionUrl: `/don/${newId}`,
@@ -929,7 +743,6 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
     setState((prev) => {
       const nextBookings = [newBooking, ...prev.bookings];
       const nextNotifs = pushNotifications(prev.notifications, newNotifs);
-      syncToCloud({ bookings: nextBookings, notifications: nextNotifs });
       return {
         ...prev,
         bookings: nextBookings,
@@ -998,10 +811,8 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
       const nextNotifs = pushNotifications(prev.notifications, [
         {
           userId: target.touristId,
-          title: `HDV ${guideName} đã chấp nhận đơn ${bookingId}!`,
-          content: `Khung giờ đang được giữ chỗ trong 15 phút. Vui lòng đặt cọc 30% (${formatMoney(
-            target.depositAmount
-          )}) để xác nhận lịch.`,
+          title: notificationText('{{v0}} đã chấp nhận đơn {{v1}}', guideName, bookingId),
+          content: notificationText('Bạn có 15 phút để đặt cọc 30% ({{v0}}) và xác nhận lịch.', { vnd: target.depositAmount }),
           type: 'BOOKING',
           bookingId,
           actionUrl: `/don/${bookingId}/dat-coc`,
@@ -1016,7 +827,6 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
         },
       ]);
 
-      syncToCloud({ bookings: nextBookings, slots: nextSlots, notifications: nextNotifs });
 
       return {
         ...prev,
@@ -1071,8 +881,8 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
       const nextNotifs = pushNotifications(prev.notifications, [
         {
           userId: target.touristId,
-          title: `Đơn đặt lịch ${bookingId} đã bị từ chối`,
-          content: `Lý do từ HDV: "${rejectReason}". Bạn chưa bị trừ bất kỳ khoản phí nào.`,
+          title: notificationText('Đơn {{v0}} đã bị từ chối', bookingId),
+          content: notificationText('Lý do từ hướng dẫn viên: “{{v0}}”. Bạn chưa bị tính phí.', rejectReason),
           type: 'BOOKING',
           bookingId,
           actionUrl: `/don/${bookingId}`,
@@ -1087,7 +897,6 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
         },
       ]);
 
-      syncToCloud({ bookings: nextBookings, notifications: nextNotifs });
 
       return {
         ...prev,
@@ -1237,15 +1046,14 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
         },
         {
           userId: target.touristId,
-          title: `Đặt cọc thành công cho đơn ${bookingId}!`,
-          content: `Bạn đã đặt cọc 30% (${formatMoney(target.depositAmount)}) thành công qua ${gateway}. Lịch trình đã được xác nhận chính thức.`,
+          title: notificationText('Đã nhận cọc cho đơn {{v0}}', bookingId),
+          content: notificationText('Đã nhận cọc 30% ({{v0}}) qua {{v1}}. Lịch của bạn đã được xác nhận.', { vnd: target.depositAmount }, gateway),
           type: 'PAYMENT',
           bookingId,
           actionUrl: `/don/${bookingId}`,
         },
       ]);
 
-      syncToCloud({ bookings: nextBookings, slots: nextSlots, notifications: nextNotifs });
 
       return {
         ...prev,
@@ -1313,8 +1121,8 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
       const nextNotifs = pushNotifications(prev.notifications, [
         {
           userId: target.touristId,
-          title: `Đơn ${bookingId} đã tự động hủy do hết 15 phút giữ chỗ`,
-          content: reason,
+          title: notificationText('Đơn {{v0}} đã hết hạn đặt cọc', bookingId),
+          content: notificationText('Đơn tự động hủy vì hết 15 phút giữ chỗ.'),
           type: 'BOOKING',
           bookingId,
           actionUrl: `/don/${bookingId}`,
@@ -1337,12 +1145,6 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
         },
       ]);
 
-      syncToCloud({
-        cancellations: nextCancellations,
-        bookings: nextBookings,
-        slots: nextSlots,
-        notifications: nextNotifs,
-      });
 
       return {
         ...prev,
@@ -1379,8 +1181,8 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
       const nextNotifs = pushNotifications(prev.notifications, [
         {
           userId: target.touristId,
-          title: `Đơn ${bookingId} đã hết hạn chờ phản hồi 24 giờ`,
-          content: reason,
+          title: notificationText('Đơn {{v0}} đã hết hạn phản hồi', bookingId),
+          content: notificationText('Đơn tự động hủy vì hướng dẫn viên chưa phản hồi trong 24 giờ.'),
           type: 'BOOKING',
           bookingId,
           actionUrl: `/don/${bookingId}`,
@@ -1403,10 +1205,6 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
         },
       ]);
 
-      syncToCloud({
-        bookings: nextBookings,
-        notifications: nextNotifs,
-      });
 
       return {
         ...prev,
@@ -1428,18 +1226,18 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
    */
   const cancelBooking = (
     bookingId: string,
-    reason?: string,
-    customDeltaHours?: number
+    reason: string,
+    expectedPenaltyRate: number
   ): ActionResult => {
     const b = state.bookings.find((item) => item.id === bookingId);
     if (!b) return { ok: false, message: 'Không tìm thấy đơn đặt lịch.' };
-
-    const finalReason =
-      reason?.trim() || 'Du khách thay đổi lịch trình cá nhân tại Đà Nẵng.';
-    const delta =
-      customDeltaHours !== undefined
-        ? customDeltaHours
-        : b.deltaHours ?? Math.max(0, calcDeltaHours(b.date, b.startTime));
+    const delta = calcDeltaHours(b.date, b.startTime);
+    const finalReason = reason.trim();
+    if (!isDemoMode || currentUser?.role !== 'tourist' || currentUser.id !== b.touristId ||
+        !['PENDING', 'WAITING_PAYMENT', 'CONFIRMED'].includes(b.bookingStatus) ||
+        !Number.isFinite(delta) || delta <= 0 || !finalReason) {
+      return { ok: false, message: 'Không thể hủy đơn lúc này.' };
+    }
 
     const isDeposited = b.paymentStatus === 'DEPOSITED';
     const split = isDeposited
@@ -1451,6 +1249,9 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
           platformFeeOnPenalty: 0,
           guideCompensation: 0,
         };
+    if (split.penaltyRate !== expectedPenaltyRate) {
+      return { ok: false, message: 'Mức phạt đã thay đổi. Vui lòng kiểm tra lại.' };
+    }
 
     const nextPaymentStatus: PaymentStatus = isDeposited
       ? split.refundToTourist > 0
@@ -1473,6 +1274,7 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
     };
 
     setState((prev) => {
+      if (prev.bookings.find(item => item.id === bookingId)?.bookingStatus !== b.bookingStatus) return prev;
       let nextWallets = prev.wallets;
       let nextWalletTxs = prev.walletTransactions;
 
@@ -1569,14 +1371,6 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
       const nextCancellations = [cancelRec, ...prev.cancellations];
 
-      syncToCloud({
-        cancellations: nextCancellations,
-        bookings: nextBookings,
-        slots: nextSlots,
-        notifications: nextNotifs,
-        wallets: nextWallets,
-        walletTransactions: nextWalletTxs,
-      });
 
       return {
         ...prev,
@@ -1685,13 +1479,6 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
       const nextCancellations = [cancelRec, ...prev.cancellations];
 
-      syncToCloud({
-        cancellations: nextCancellations,
-        users: nextUsers,
-        bookings: nextBookings,
-        slots: nextSlots,
-        notifications: nextNotifs,
-      });
 
       return {
         ...prev,
@@ -1739,9 +1526,8 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
       const nextNotifs = pushNotifications(prev.notifications, [
         {
           userId: target.touristId,
-          title: `HDV yêu cầu xác nhận hoàn thành tour ${bookingId}`,
-          content:
-            'Bạn có 24 giờ để bấm "Xác nhận hoàn thành"  hoặc "Gửi khiếu nại"  nếu có sự cố. Sau 24 giờ không có khiếu nại, hệ thống sẽ tự động hoàn tất.',
+          title: notificationText('Xác nhận hoàn thành đơn {{v0}}', bookingId),
+          content: notificationText('Bạn có 24 giờ để xác nhận hoặc gửi khiếu nại. Đơn tự hoàn thành sau thời hạn nếu không có khiếu nại.'),
           type: 'BOOKING',
           bookingId,
           actionUrl: `/don/${bookingId}`,
@@ -1756,7 +1542,6 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
         },
       ]);
 
-      syncToCloud({ bookings: nextBookings, notifications: nextNotifs });
 
       return {
         ...prev,
@@ -1829,11 +1614,6 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
         },
       ]);
 
-      syncToCloud({
-        bookings: nextBookings,
-        guideProfiles: nextProfiles,
-        notifications: nextNotifs,
-      });
 
       return {
         ...prev,
@@ -1948,7 +1728,6 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
           },
         ]);
 
-        syncToCloud({ bookings: nextBookings, wallets: nextWallets, notifications: nextNotifs });
 
         return {
           ...prev,
@@ -2052,12 +1831,6 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
         },
       ]);
 
-      syncToCloud({
-        bookings: nextBookings,
-        wallets: nextWallets,
-        walletTransactions: nextWalletTxs,
-        notifications: nextNotifs,
-      });
 
       return {
         ...prev,
@@ -2172,12 +1945,6 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
         },
       ]);
 
-      syncToCloud({
-        bookings: nextBookings,
-        wallets: nextWallets,
-        walletTransactions: nextWalletTxs,
-        notifications: nextNotifs,
-      });
 
       return {
         ...prev,
@@ -2266,11 +2033,6 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
         },
       ]);
 
-      syncToCloud({
-        disputes: nextDisputes,
-        bookings: nextBookings,
-        notifications: nextNotifs,
-      });
 
       return {
         ...prev,
@@ -2422,15 +2184,6 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
         },
       ]);
 
-      syncToCloud({
-        wallets: nextWallets,
-        walletTransactions: nextWalletTxs,
-        users: nextUsers,
-        disputes: nextDisputes,
-        bookings: nextBookings,
-        slots: nextSlots,
-        notifications: nextNotifs,
-      });
 
       return {
         ...prev,
@@ -2517,11 +2270,6 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
         actionUrl: '/guide/ho-so',
       });
 
-      syncToCloud({
-        reviews: nextReviews,
-        guideProfiles: nextProfiles,
-        notifications: nextNotifs,
-      });
 
       return {
         ...prev,
@@ -2591,10 +2339,6 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
         actionUrl: `/don/${bookingId}`,
       });
 
-      syncToCloud({
-        reviews: nextReviews,
-        notifications: nextNotifs,
-      });
 
       return {
         ...prev,
@@ -2626,7 +2370,6 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
           ? { ...s, status: s.status === 'AVAILABLE' ? ('BUSY' as const) : ('AVAILABLE' as const) }
           : s
       );
-      syncToCloud({ slots: nextSlots });
       return {
         ...prev,
         slots: nextSlots,
@@ -2681,7 +2424,6 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
     setState((prev) => {
       const nextSlots = [...prev.slots, newSlot];
-      syncToCloud({ slots: nextSlots });
       return {
         ...prev,
         slots: nextSlots,
@@ -2737,7 +2479,6 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
             }
           : s
       );
-      syncToCloud({ slots: nextSlots });
       return {
         ...prev,
         slots: nextSlots,
@@ -2761,7 +2502,6 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
     }
     setState((prev) => {
       const nextSlots = prev.slots.filter((s) => s.id !== slotId);
-      syncToCloud({ slots: nextSlots });
       return {
         ...prev,
         slots: nextSlots,
@@ -2820,7 +2560,6 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
             }
           : gp
       );
-      syncToCloud({ guideProfiles: nextProfiles });
       return {
         ...prev,
         guideProfiles: nextProfiles,
@@ -2886,11 +2625,6 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
         actionUrl: '/admin/kyc',
       });
 
-      syncToCloud({
-        kycRecords: nextKyc,
-        guideProfiles: nextProfiles,
-        notifications: nextNotifs,
-      });
 
       return {
         ...prev,
@@ -2967,11 +2701,6 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
         actionUrl: '/admin/rut-tien',
       });
 
-      syncToCloud({
-        wallets: nextWallets,
-        withdrawals: nextWithdrawals,
-        notifications: nextNotifs,
-      });
 
       return {
         ...prev,
@@ -3039,12 +2768,6 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
         actionUrl: '/guide/vi',
       });
 
-      syncToCloud({
-        withdrawals: nextWithdrawals,
-        wallets: nextWallets,
-        walletTransactions: nextTxs,
-        notifications: nextNotifs,
-      });
 
       return {
         ...prev,
@@ -3090,11 +2813,6 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
         actionUrl: '/guide/vi',
       });
 
-      syncToCloud({
-        withdrawals: nextWithdrawals,
-        wallets: nextWallets,
-        notifications: nextNotifs,
-      });
 
       return {
         ...prev,
@@ -3111,7 +2829,6 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
       const nextUsers = prev.users.map((u) =>
         u.id === userId ? { ...u, isLocked: !u.isLocked } : u
       );
-      syncToCloud({ users: nextUsers });
       return {
         ...prev,
         users: nextUsers,
@@ -3126,7 +2843,6 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
           ? { ...gp, isVerified: false, kycStatus: 'REJECTED' as const }
           : gp
       );
-      syncToCloud({ guideProfiles: nextProfiles });
       return {
         ...prev,
         guideProfiles: nextProfiles,
@@ -3157,14 +2873,12 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
       );
       const nextNotifs = pushNotification(prev.notifications, {
         userId: guideId,
-        title: 'Chúc mừng! Hồ sơ KYC của bạn đã được phê duyệt ',
-        content:
-          'Tài khoản Hướng dẫn viên của bạn đã có huy hiệu Đã xác minh và hiển thị công khai cho Du khách. Bạn có thể mở lịch rảnh ngay!',
+        title: notificationText('Hồ sơ KYC đã được duyệt'),
+        content: notificationText('Hồ sơ của bạn đã hiển thị công khai. Bạn có thể mở lịch nhận khách.'),
         type: 'KYC',
         actionUrl: '/guide/lich-ranh',
       });
 
-      syncToCloud({ guideProfiles: nextProfiles, kycRecords: nextKyc, notifications: nextNotifs });
 
       return {
         ...prev,
@@ -3196,13 +2910,12 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
       );
       const nextNotifs = pushNotification(prev.notifications, {
         userId: guideId,
-        title: 'Hồ sơ KYC cần bổ sung thông tin',
-        content: `Phản hồi từ Admin: "${rejectNote}". Vui lòng cập nhật lại hồ sơ KYC.`,
+        title: notificationText('Hồ sơ KYC cần bổ sung thông tin'),
+        content: notificationText('Phản hồi từ quản trị viên: “{{v0}}”. Vui lòng cập nhật hồ sơ KYC.', rejectNote),
         type: 'KYC',
         actionUrl: '/guide/kyc',
       });
 
-      syncToCloud({ guideProfiles: nextProfiles, kycRecords: nextKyc, notifications: nextNotifs });
 
       return {
         ...prev,
@@ -3214,6 +2927,7 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
   };
 
   const resetAllDataToDefault = () => {
+    if (!isDemoMode) return;
     localStorage.removeItem(STORAGE_KEY);
     setState(getDefaultState());
   };
@@ -3300,12 +3014,6 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
         ...prev.notifications,
       ];
 
-      syncToCloud({
-        bookings: nextBookings,
-        wallets: nextWallets,
-        walletTransactions: nextWalletTxs,
-        notifications: nextNotifs,
-      });
 
       return {
         ...prev,
@@ -3323,8 +3031,7 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
   return (
     <BookingContext.Provider
       value={{
-        isCloudConnected: isSupabaseConfigured,
-        uploadFile: uploadFileToSupabase,
+        uploadFile: uploadDemoFile,
         bookings: state.bookings,
         slots: state.slots,
         reviews: state.reviews,
@@ -3348,7 +3055,6 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
         withdrawals: state.withdrawals,
         disputes: state.disputes,
         cancellations: state.cancellations,
-        messages: state.messages,
         payments: state.payments,
         notifications: state.notifications,
         getBookingById,
@@ -3359,7 +3065,6 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
         getReviewByBookingId,
         markNotificationAsRead,
         markAllNotificationsAsRead,
-        sendMessage,
         createBooking,
         payDeposit,
         expireDeposit,
