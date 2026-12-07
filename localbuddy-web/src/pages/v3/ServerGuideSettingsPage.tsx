@@ -6,7 +6,7 @@ import { Input, Textarea } from '../../components/ui/Input';
 import { ErrorState, LoadingState } from '../../components/common/GuideCard';
 import {
   getCurrentAccount, getV3Availability, getV3GuideSettings, saveV3Availability, saveV3GuideSettings,
-  type CurrentAccount, type V3AvailabilitySlot, type V3GuideSettings,
+  getGuideCatalogs, type GuideCatalogs, type CurrentAccount, type V3AvailabilitySlot, type V3GuideSettings,
 } from '../../lib/supabaseV3';
 import { useV3SessionRevision } from './useV3SessionRevision';
 
@@ -16,8 +16,8 @@ const hourLabel = (hour: number) => `${String(hour).padStart(2, '0')}:00`;
 const vietnamDate = () => new Date(Date.now() + 7 * hourMs).toISOString().slice(0, 10);
 const cardClass = 'space-y-4 rounded-2xl border border-line bg-surface p-4';
 
-const ProfileForm = ({ initial }: { initial: V3GuideSettings }) => {
-  const { t } = useTranslation();
+const ProfileForm = ({ initial, catalogs }: { initial: V3GuideSettings; catalogs: GuideCatalogs }) => {
+  const { t, i18n } = useTranslation();
   const [headline, setHeadline] = useState(initial.headline ?? '');
   const [bio, setBio] = useState(initial.bio ?? '');
   const [price, setPrice] = useState(initial.hourly_rate?.toString() ?? '');
@@ -35,7 +35,13 @@ const ProfileForm = ({ initial }: { initial: V3GuideSettings }) => {
     setBusy(true);
     setFeedback(undefined);
     try {
-      await saveV3GuideSettings({ ...initial, headline: headline.trim() || null, bio: bio.trim() || null, hourly_rate: rate });
+      const fields = new FormData(event.currentTarget);
+      await saveV3GuideSettings({
+        ...initial, headline: headline.trim() || null, bio: bio.trim() || null, hourly_rate: rate,
+        guide_khu_vuc: fields.getAll('areas').map(id => ({ khu_vuc_id: Number(id) })),
+        guide_ngon_ngu: fields.getAll('languages').map(id => ({ ngon_ngu_id: Number(id) })),
+        guide_chuyen_mon: fields.getAll('skills').map(id => ({ chuyen_mon_id: Number(id) })),
+      });
       setFeedback('saved');
     } catch {
       setFeedback('failed');
@@ -50,6 +56,19 @@ const ProfileForm = ({ initial }: { initial: V3GuideSettings }) => {
       <Textarea label="Giới thiệu" value={bio} rows={5} maxLength={2000} disabled={busy} onChange={event => { setBio(event.target.value); setFeedback(undefined); }} />
       <Input label={t('hourly_rate')} hint="VNĐ/giờ" type="number" min={80000} max={500000} step={1} required
         value={price} disabled={busy} onChange={event => { setPrice(event.target.value); setFeedback(undefined); }} />
+      {([
+        { key: 'areas', label: t('ui:Khu vực', { defaultValue: 'Khu vực' }), selected: initial.guide_khu_vuc.map(row => row.khu_vuc_id) },
+        { key: 'languages', label: t('ui:Ngôn ngữ', { defaultValue: 'Ngôn ngữ' }), selected: initial.guide_ngon_ngu.map(row => row.ngon_ngu_id) },
+        { key: 'skills', label: t('ui:Chuyên môn', { defaultValue: 'Chuyên môn' }), selected: initial.guide_chuyen_mon.map(row => row.chuyen_mon_id) },
+      ] as const).map(group => <fieldset disabled={busy} key={group.key}>
+        <legend className="font-semibold">{group.label}</legend>
+        <div className="flex flex-wrap gap-x-4 gap-y-2">
+          {catalogs[group.key].map(item => <label key={item.id} className="flex items-center gap-2">
+            <input type="checkbox" name={group.key} value={item.id} defaultChecked={group.selected.includes(item.id)} onChange={() => setFeedback(undefined)} />
+            {i18n.language === 'vi' ? item.name_vi : item.name_en}
+          </label>)}
+        </div>
+      </fieldset>)}
       {!initial.is_verified && <p>Hồ sơ chỉ hiển thị công khai sau khi KYC được duyệt.</p>}
       {feedback === 'saved' && <p role="status">Đã lưu thay đổi.</p>}
       {feedback === 'invalid' && <p role="alert" className="text-danger">{t('msg_invalid_hourly_rate')}</p>}
@@ -61,18 +80,18 @@ const ProfileForm = ({ initial }: { initial: V3GuideSettings }) => {
 
 const GuideProfileSettings = ({ guideId }: { guideId: string }) => {
   const { t } = useTranslation();
-  const [profile, setProfile] = useState<V3GuideSettings>();
+  const [profile, setProfile] = useState<{ settings: V3GuideSettings; catalogs: GuideCatalogs }>();
   const [retry, setRetry] = useState(0);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     let current = true;
-    getV3GuideSettings(guideId).then(result => { if (current) setProfile(result); })
+    Promise.all([getV3GuideSettings(guideId), getGuideCatalogs()]).then(([settings, catalogs]) => { if (current) setProfile({settings, catalogs}); })
       .catch(() => { if (current) setFailed(true); });
     return () => { current = false; };
   }, [guideId, retry]);
 
   if (failed) return <ErrorState message={t('msg_update_failed')} onRetry={() => { setFailed(false); setRetry(value => value + 1); }} />;
-  return profile ? <ProfileForm initial={profile} /> : <LoadingState />;
+  return profile ? <ProfileForm initial={profile.settings} catalogs={profile.catalogs} /> : <LoadingState />;
 };
 
 const SlotForm = ({ guideId, day, initial }: { guideId: string; day: string; initial: V3AvailabilitySlot[] }) => {

@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../../components/ui/Button';
 import { Input, Textarea } from '../../components/ui/Input';
@@ -312,7 +312,8 @@ export const ServerAccountPage = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const [data, setData] = useState<{ revision: number; account: CurrentAccount | null; items: AccountBooking[]; total: number }>();
+  const { id: bookingId } = useParams();
+  const [data, setData] = useState<{ revision: number; bookingId?: string; account: CurrentAccount | null; items: AccountBooking[]; total: number }>();
   const revision = useV3SessionRevision();
   const [page, setPage] = useState(1);
   const [version, setVersion] = useState(0);
@@ -326,13 +327,13 @@ export const ServerAccountPage = () => {
     getCurrentAccount().then(async user => {
       if (!current) return;
       const result = user && (!expectedRole || user.role === expectedRole)
-        ? await getV3Bookings(user.role, page) : { items: [], total: 0 };
-      if (current) setData({ revision, account: user, ...result });
+        ? await getV3Bookings(user.role, bookingId ? 1 : page, bookingId) : { items: [], total: 0 };
+      if (current) setData({ revision, bookingId, account: user, ...result });
     }).catch(() => {
       if (current) setFailed(true);
     });
     return () => { current = false; };
-  }, [expectedRole, page, version, revision]);
+  }, [expectedRole, page, version, revision, bookingId]);
 
   async function logout() {
     setSigningOut(true);
@@ -350,7 +351,7 @@ export const ServerAccountPage = () => {
     setFailed(false);
     setVersion(value => value + 1);
   }} />;
-  if (data?.revision !== revision) return <LoadingState />;
+  if (data?.revision !== revision || data.bookingId !== bookingId) return <LoadingState />;
   const { account, items, total } = data;
   if (!account) return (
     <section className="mx-auto max-w-xl space-y-3 p-6">
@@ -374,6 +375,7 @@ export const ServerAccountPage = () => {
         </div>
         <Button variant="outline" type="button" isLoading={signingOut} onClick={() => void logout()}>{t('common_logout')}</Button>
       </div>
+      <Link className="underline" to={account.role === 'ADMIN' ? '/admin/thong-bao' : account.role === 'GUIDE' ? '/guide/thong-bao' : '/thong-bao'}>Thông báo</Link>
       {account.role !== 'TOURIST' && (
         <nav className="flex flex-wrap gap-4">
           <Link className="underline" to={account.role === 'ADMIN' ? '/admin/kyc' : '/guide/kyc'}>Hồ sơ KYC</Link>
@@ -382,7 +384,12 @@ export const ServerAccountPage = () => {
             <Link className="underline" to="/guide/ho-so">Hồ sơ &amp; giá</Link>
             <Link className="underline" to="/guide/lich-ranh">Lịch rảnh</Link>
           </>}
-          {account.role === 'ADMIN' && <Link className="underline" to="/admin/tranh-chap">Tranh chấp</Link>}
+          {account.role === 'ADMIN' && <>
+            <Link className="underline" to="/admin/tranh-chap">Tranh chấp</Link>
+            <Link className="underline" to="/admin/tai-khoan">Quản lý tài khoản</Link>
+            <Link className="underline" to="/admin/phi-san">Phí sàn</Link>
+            <Link className="underline" to="/admin/bao-cao">Báo cáo</Link>
+          </>}
         </nav>
       )}
       {items.length === 0

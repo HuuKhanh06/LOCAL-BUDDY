@@ -5,7 +5,7 @@ import { Button } from '../../components/ui/Button';
 import { Input, Textarea } from '../../components/ui/Input';
 import { EmptyState, ErrorState, LoadingState } from '../../components/common/GuideCard';
 import {
-  availableV3Starts, createV3Booking, getCurrentAccount, getV3Guide, searchV3Guides,
+  availableV3Starts, createV3Booking, getCurrentAccount, getV3Guide, getGuideCatalogs, searchV3Guides, type GuideCatalogs,
   type CurrentAccount, type PublicGuide, type PublicGuideSummary,
 } from '../../lib/supabaseV3';
 import { formatHourlyRate } from '../../utils/money';
@@ -14,23 +14,45 @@ import { displayLocale } from '../../i18n/languages';
 import { useV3SessionRevision } from './useV3SessionRevision';
 
 export const ServerGuideDirectoryPage = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [params, setParams] = useSearchParams();
   const query = params.get('q') ?? '';
+  const area = params.get('area') ?? '';
+  const rawSkill = params.get('skill') ?? '';
+  const skill = ({ 'Ẩm thực bản địa': 'food', 'Thiên nhiên & Trekking Sơn Trà': 'nature', 'Khám phá Đà Nẵng về đêm': 'nightlife', 'Nhiếp ảnh & Check-in': 'photography' } as Record<string,string>)[rawSkill] ?? rawSkill;
+  const lang = params.get('lang') ?? '';
+  const day = params.get('date') ?? '';
+  const duration = Math.min(8, Math.max(1, Number.parseInt(params.get('hours') ?? '1', 10) || 1));
   const page = Math.max(1, Math.min(1000, Number.parseInt(params.get('page') ?? '1', 10) || 1));
   const [items, setItems] = useState<PublicGuideSummary[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [retry, setRetry] = useState(0);
+  const [catalogs, setCatalogs] = useState<GuideCatalogs>();
+  useEffect(() => {
+    let active = true;
+    getGuideCatalogs().then(value => { if (active) setCatalogs(value); }).catch(() => { if (active) setFailed(true); });
+    return () => { active = false; };
+  }, [retry]);
+  const selectedArea = catalogs?.areas.find(item => item.name_vi === area || item.code === area);
+  const selectedSkill = catalogs?.skills.find(item => item.code === skill || item.name_vi === skill);
+  const selectedLang = catalogs?.languages.find(item => item.code === lang);
 
   useEffect(() => {
     let current = true;
-    searchV3Guides(query, page).then(guides => {
+    if (!catalogs) return;
+    setFailed(false);
+    setItems(null);
+    if ((area && !selectedArea) || (skill && !selectedSkill) || (lang && !selectedLang) || (day && !/^\d{4}-\d{2}-\d{2}$/.test(day))) {
+      setItems([]);
+      return;
+    }
+    searchV3Guides(query, page, { area: selectedArea?.id, skill: selectedSkill?.id, language: selectedLang?.id, date: day, hours: duration }).then(guides => {
       if (current) setItems(guides);
     }).catch(() => {
       if (current) setFailed(true);
     });
     return () => { current = false; };
-  }, [query, page, retry]);
+  }, [query, page, catalogs, area, selectedArea, skill, selectedSkill, lang, selectedLang, day, duration, retry]);
 
   function goToPage(value: number) {
     if (value !== page) {
@@ -47,21 +69,33 @@ export const ServerGuideDirectoryPage = () => {
   return (
     <section className="mx-auto max-w-4xl space-y-5 p-5">
       <h1 className="text-page font-bold">{t('nav_guides')}</h1>
-      <form className="flex flex-wrap items-end gap-2" onSubmit={event => {
+      <form key={params.toString()} className="flex flex-wrap items-end gap-2" onSubmit={event => {
         event.preventDefault();
-        const value = String(new FormData(event.currentTarget).get('q') ?? '').trim();
+        const fields = new FormData(event.currentTarget);
         setFailed(false);
-        setItems(null);
-        setRetry(count => count + 1);
         setParams(previous => {
           const next = new URLSearchParams(previous);
-          if (value) next.set('q', value);
-          else next.delete('q');
+          for (const key of ['q', 'area', 'lang', 'skill', 'date', 'hours']) {
+            const value = String(fields.get(key) ?? '').trim();
+            if (value) next.set(key, value); else next.delete(key);
+          }
           next.delete('page');
           return next;
         });
       }}>
         <Input key={query} name="q" type="search" label="Tìm hướng dẫn viên" defaultValue={query} maxLength={120} />
+        {catalogs && ([
+          { name: 'area', title: t('ui:Khu vực', { defaultValue: 'Khu vực' }), items: catalogs.areas, value: selectedArea?.code },
+          { name: 'lang', title: t('ui:Ngôn ngữ', { defaultValue: 'Ngôn ngữ' }), items: catalogs.languages, value: selectedLang?.code },
+          { name: 'skill', title: t('ui:Chuyên môn', { defaultValue: 'Chuyên môn' }), items: catalogs.skills, value: selectedSkill?.code },
+        ] as const).map(filter => <label key={filter.name} className="grid gap-1">{filter.title}
+          <select className="rounded-xl border border-line p-2" name={filter.name} defaultValue={filter.value ?? ''}>
+            <option value="">{t('common_all')}</option>
+            {filter.items.map(item => <option value={item.code} key={item.id}>{i18n.language === 'vi' ? item.name_vi : item.name_en}</option>)}
+          </select>
+        </label>)}
+        <Input name="date" type="date" label="Ngày khởi hành" defaultValue={day} />
+        <Input name="hours" type="number" label="Số giờ" min={1} max={8} defaultValue={duration} />
         <Button type="submit">{t('hero_search_btn')}</Button>
       </form>
       {failed ? <ErrorState message={t('msg_update_failed')} onRetry={() => {
@@ -72,7 +106,7 @@ export const ServerGuideDirectoryPage = () => {
         <>
           {items.length === 0 && <EmptyState title={t('msg_no_guide_matched')} />}
           {items.map(guide => (
-            <Link key={guide.id} className="block space-y-1 rounded-2xl border border-line bg-surface p-4 hover:border-primary" to={`/guides/${encodeURIComponent(guide.slug)}`}>
+            <Link key={guide.id} className="block space-y-1 rounded-2xl border border-line bg-surface p-4 hover:border-primary" to={{ pathname: '/guides/' + encodeURIComponent(guide.slug), search: new URLSearchParams({ hours: String(duration), ...(day ? { date: day } : {}) }).toString() }}>
               <h2 className="font-bold">{guide.full_name}</h2>
               <p className="text-muted">{guide.headline}</p>
               <p>{formatHourlyRate(guide.hourly_rate)}</p>
@@ -100,7 +134,9 @@ const ServerGuideBooking = ({ guide, account }: { guide: PublicGuide; account: C
   const retry = useRef<{ key: string; signature: string } | null>(null);
   const hours = Math.min(8, Math.max(1, Number.parseInt(params.get('hours') ?? '1', 10) || 1));
   const starts = availableV3Starts(guide.slots, hours);
-  const start = starts.find(value => value === params.get('start')) ?? starts[0] ?? '';
+  const day = params.get('date');
+  const preferredStart = day && starts.find(value => new Date(Date.parse(value) + 7 * 3_600_000).toISOString().slice(0, 10) === day);
+  const start = starts.find(value => value === params.get('start')) ?? (day ? preferredStart || '' : starts[0] ?? '');
   const returnTo = `${location.pathname}?${new URLSearchParams({ start, hours: String(hours) })}`;
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -133,13 +169,14 @@ const ServerGuideBooking = ({ guide, account }: { guide: PublicGuide; account: C
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="grid gap-1">Số giờ
           <select value={hours} className="rounded-xl border border-line bg-surface px-3" disabled={busy}
-            onChange={event => setParams({ hours: event.target.value }, { replace: true })}>
+            onChange={event => setParams({ hours: event.target.value, ...(day ? { date: day } : {}) }, { replace: true })}>
             {Array.from({ length: 8 }, (_, index) => <option key={index} value={index + 1}>{index + 1}</option>)}
           </select>
         </label>
         <label className="grid gap-1">Khung giờ
-          <select value={start} className="rounded-xl border border-line bg-surface px-3" disabled={!start || busy}
+          <select value={start} className="rounded-xl border border-line bg-surface px-3" disabled={!starts.length || busy}
             onChange={event => setParams({ hours: String(hours), start: event.target.value }, { replace: true })}>
+            {!start && <option value="">Không có khung giờ phù hợp.</option>}
             {starts.map(value => <option key={value} value={value}>{formatDateTime(value)}</option>)}
           </select>
         </label>

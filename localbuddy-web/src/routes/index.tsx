@@ -137,6 +137,8 @@ const ServerGuideSettingsPage = lazy(() => import('../pages/v3/ServerGuideSettin
 const ServerKycPage = lazy(() => import('../pages/v3/ServerKycPage').then(module => ({ default: module.ServerKycPage })));
 const ServerPayoutPage = lazy(() => import('../pages/v3/ServerPayoutPage').then(module => ({ default: module.ServerPayoutPage })));
 const ServerDisputesPage = lazy(() => import('../pages/v3/ServerDisputesPage').then(module => ({ default: module.ServerDisputesPage })));
+const ServerAdminTools = lazy(() => import('../pages/v3/ServerAdminTools').then(module => ({ default: module.ServerAdminTools })));
+const ServerNotificationsPage = lazy(() => import('../pages/v3/ServerNotificationsPage').then(module => ({ default: module.ServerNotificationsPage })));
 
 const RouteSkeletonFallback: React.FC = () => (
   <div className="max-w-6xl mx-auto px-4 py-8">
@@ -240,6 +242,10 @@ export const AppRoutes: React.FC = () => {
             <>
               <Route path="/tai-khoan" element={<ServerAccountPage />} />
               <Route path="/don-cua-toi" element={<ServerAccountPage />} />
+              <Route path="/don/:id" element={<ServerAccountPage />} />
+              <Route path="/thong-bao" element={<ServerNotificationsPage role="TOURIST" />} />
+              <Route path="/guide/thong-bao" element={<ServerNotificationsPage role="GUIDE" />} />
+              <Route path="/admin/thong-bao" element={<ServerNotificationsPage role="ADMIN" />} />
               <Route path="/guide/don-den" element={<ServerAccountPage />} />
               <Route path="/guide" element={<Navigate to="/guide/don-den" replace />} />
               <Route path="/guide/don-va-ca" element={<ServerAccountPage />} />
@@ -252,6 +258,9 @@ export const AppRoutes: React.FC = () => {
               <Route path="/guide/vi" element={<ServerPayoutPage />} />
               <Route path="/admin/rut-tien" element={<ServerPayoutPage />} />
               <Route path="/admin/tranh-chap" element={<ServerDisputesPage />} />
+              <Route path="/admin/tai-khoan" element={<ServerAdminTools section="accounts" />} />
+              <Route path="/admin/phi-san" element={<ServerAdminTools section="fees" />} />
+              <Route path="/admin/bao-cao" element={<ServerAdminTools section="reports" />} />
             </>
           )}
           <Route path="/how-it-works" element={<HowItWorksPage />} />
@@ -275,10 +284,10 @@ export const AppRoutes: React.FC = () => {
         >
           <Route path="/dat-lich/:guideId" element={<BookingFormPage />} />
           {!isSupabaseV3Mode && <Route path="/don-cua-toi" element={<MyBookingsPage />} />}
-          <Route path="/don/:id" element={<BookingDetailPage />} />
+          {!isSupabaseV3Mode && <Route path="/don/:id" element={<BookingDetailPage />} />}
           <Route path="/don/:id/dat-coc" element={<DepositPaymentPage />} />
           <Route path="/don/:id/thanh-toan-70" element={<BalancePaymentPage />} />
-          <Route path="/thong-bao" element={<NotificationsPage />} />
+          {!isSupabaseV3Mode && <Route path="/thong-bao" element={<NotificationsPage />} />}
           <Route path="/ho-so-ca-nhan" element={<ProfileSettingsPage />} />
         </Route>
 
@@ -297,7 +306,7 @@ export const AppRoutes: React.FC = () => {
           {!isSupabaseV3Mode && <Route path="/guide/vi" element={<WalletPage />} />}
           {!isSupabaseV3Mode && <Route path="/guide/ho-so" element={<ProfileAndPricePage />} />}
           {!isSupabaseV3Mode && <Route path="/guide/kyc" element={<KycSubmissionPage />} />}
-          <Route path="/guide/thong-bao" element={<NotificationsPage />} />
+          {!isSupabaseV3Mode && <Route path="/guide/thong-bao" element={<NotificationsPage />} />}
         </Route>
 
         {/* Admin Layout (Protected by RBAC RoleGuard) */}
@@ -312,13 +321,13 @@ export const AppRoutes: React.FC = () => {
           {!isSupabaseV3Mode && <Route path="/admin/kyc" element={<KycReviewPage />} />}
           {!isSupabaseV3Mode && <Route path="/admin/duyet-kyc" element={<KycReviewPage />} />}
           {!isSupabaseV3Mode && <Route path="/admin/tranh-chap" element={<DisputesPage />} />}
-          <Route path="/admin/tai-khoan" element={<AccountsPage />} />
+          {!isSupabaseV3Mode && <Route path="/admin/tai-khoan" element={<AccountsPage />} />}
           {!isSupabaseV3Mode && <Route path="/admin/rut-tien" element={<PayoutsPage />} />}
-          <Route path="/admin/bao-cao" element={<ReportsPage />} />
+          {!isSupabaseV3Mode && <Route path="/admin/bao-cao" element={<ReportsPage />} />}
           <Route path="/admin/doi-soat" element={<Navigate to="/admin/bao-cao?tab=reconcile" replace />} />
           <Route path="/admin/giam-sat" element={<Navigate to="/admin/bao-cao?tab=monitoring" replace />} />
-          <Route path="/admin/phi-san" element={<FeeConfigPage />} />
-          <Route path="/admin/thong-bao" element={<NotificationsPage />} />
+          {!isSupabaseV3Mode && <Route path="/admin/phi-san" element={<FeeConfigPage />} />}
+          {!isSupabaseV3Mode && <Route path="/admin/thong-bao" element={<NotificationsPage />} />}
         </Route>
 
         {/* 404 Not Found Page */}

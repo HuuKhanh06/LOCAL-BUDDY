@@ -155,7 +155,7 @@ export const Header: React.FC<{ role?: UserRole; userName?: string }> = ({ role:
         {/* Actions: Đổi ngôn ngữ + Vai trò + Thông báo + Tài khoản */}
         <div className="flex shrink-0 items-center gap-2 whitespace-nowrap xl:justify-self-end">
           <LanguagePicker />
-          {isDemoMode && <Link
+          {(isDemoMode || Boolean(serverAccount)) && <Link
             to={
               activeRole === 'guide'
                 ? '/guide/thong-bao'

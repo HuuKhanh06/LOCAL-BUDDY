@@ -11,6 +11,7 @@ const migrations = [
   '20261129000009_retry_kyc_submission.sql',
   '20261129000010_idempotent_payout_request.sql',
   '20261129000011_review_access.sql',
+  '20261207000003_search_contiguous_hours.sql',
 ];
 const tourist = '10000000-0000-4000-8000-000000000001';
 const other = '10000000-0000-4000-8000-000000000002';
@@ -54,6 +55,46 @@ describe('v3 PostgreSQL booking workflow', () => {
   });
 
   afterAll(async () => db.close());
+
+  it('requires consecutive hours on the selected Vietnam date, including when no start hour is supplied', async () => {
+    await db.exec('begin');
+    try {
+      await db.query(`
+        insert into availability_slot (guide_id, start_at, end_at)
+        select $1, s, s + interval '1 hour' from (
+          select (((now() at time zone 'Asia/Ho_Chi_Minh')::date + 10 + time '09:00') at time zone 'Asia/Ho_Chi_Minh') + n * interval '1 hour' as s
+          from unnest(array[0,2,3]) as n
+        ) slots`, [guide]);
+      await session('anon');
+      const find = (hours: number, hour: number | null) => db.query(
+        "select id from search_guides(p_date => (now() at time zone 'Asia/Ho_Chi_Minh')::date + 10, p_hours => $1, p_hour => $2)", [hours, hour]);
+      expect((await find(2, null)).rows).toEqual([{id: guide}]);
+      expect((await find(3, null)).rows).toEqual([]);
+      expect((await find(2, 9)).rows).toEqual([]);
+      expect((await find(2, 11)).rows).toEqual([{id: guide}]);
+    } finally { await db.exec('rollback'); }
+  });
+
+  it('keeps notices private and reads back server-side admin updates and reporting', async () => {
+    await db.exec('begin');
+    try {
+      const result = await db.query<{ id: number }>("insert into notification (recipient_id,type) values ($1,'ACCOUNT_STATUS') returning id", [guide]);
+      const notice = result.rows[0].id;
+      await session('authenticated', tourist);
+      await db.query('select mark_notifications_read(array[$1::bigint])', [notice]);
+      expect((await db.query('select id from notification where id=$1', [notice])).rows).toEqual([]);
+      await session('authenticated', guide);
+      expect((await db.query('select read_at from notification where id=$1', [notice])).rows).toEqual([{read_at:null}]);
+      await db.query('select mark_notifications_read(array[$1::bigint])', [notice]);
+      expect((await db.query('select id from notification where id=$1 and read_at is not null', [notice])).rows).toHaveLength(1);
+      await session('authenticated', admin);
+      await db.query('select admin_set_fee_rate(0.13)');
+      expect((await db.query('select fee_rate::float from fee_config order by id desc limit 1')).rows).toEqual([{fee_rate:0.13}]);
+      expect((await db.query("select bookings_created from admin_report(now() - interval '2 days', now(), 'day')")).rows.length).toBeGreaterThan(0);
+      await db.query("select admin_set_account_status($1,'LOCKED','Test')", [guide]);
+      expect((await db.query('select status from profiles where id=$1', [guide])).rows).toEqual([{status:'LOCKED'}]);
+    } finally { await db.exec('rollback'); }
+  });
 
   async function session(role: 'authenticated' | 'anon' | 'service_role', account = '') {
     await db.exec(`reset role; set request.jwt.claim.sub = '${account}'; set role ${role};`);

@@ -1,4 +1,4 @@
-import { isDemoMode } from '../../lib/runtimeMode';
+import { isDemoMode, isSupabaseV3Mode } from '../../lib/runtimeMode';
 import { RatingStars } from '../../components/common/RatingStars';
 // pages/public/HomePage.tsx
 // Trang chủ: bảng màu và bố cục theo ảnh tham chiếu; giữ bộ lọc hiện có.
@@ -245,10 +245,10 @@ export const HomePage: React.FC = () => {
                 <Calendar aria-hidden="true" size={20} />
                 <div>
                   <label htmlFor="hp-search-date">Ngày khởi hành</label>
-                  <select id="hp-search-date" value={selectedDate} onChange={(e) => setSelectedDate(e.target.value)}>
+                  {isSupabaseV3Mode ? <input type="date" id="hp-search-date" value={selectedDate} onChange={e => setSelectedDate(e.target.value)} /> : <select id="hp-search-date" value={selectedDate} onChange={(e) => setSelectedDate(e.target.value)}>
                     <option value="">Mọi ngày</option>
                     {availableDates.map((d) => <option key={d} value={d}>{formatDate(d)}</option>)}
-                  </select>
+                  </select>}
                 </div>
               </div>
               <div className="hero-search-field">

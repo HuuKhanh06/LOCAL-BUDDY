@@ -51,6 +51,40 @@ export async function signOutV3() {
   if (error) throw error;
 }
 
+export interface ManagedAccount { id: string; full_name: string; role: AccountRole; status: 'ACTIVE' | 'LOCKED' | 'INACTIVE' }
+export async function getManagedAccounts(page: number) {
+  const start = (page - 1) * 20;
+  const { data, error, count } = await requireV3Client().from('profiles')
+    .select('id,full_name,role,status', { count: 'exact' }).order('full_name').order('id')
+    .range(start, start + 19).returns<ManagedAccount[]>();
+  if (error) throw error;
+  return { accounts: data ?? [], count: count ?? 0 };
+}
+export async function setManagedAccountStatus(profile: string, active: boolean, reason: string) {
+  const { error } = await requireV3Client().rpc('admin_set_account_status', {p_profile: profile, p_status: active ? 'ACTIVE' : 'LOCKED', p_reason: reason.trim()});
+  if (error) throw error;
+}
+
+export async function getPlatformFee() {
+  const {data, error} = await requireV3Client().from('fee_config').select('fee_rate').lte('effective_from', new Date().toISOString())
+    .order('effective_from', {ascending:false}).order('id', {ascending:false}).limit(1).maybeSingle();
+  if (error) throw error;
+  return data ? Number(data.fee_rate) : 0.12;
+}
+export async function setPlatformFee(percent: number) {
+  const {error} = await requireV3Client().rpc('admin_set_fee_rate', {p_rate: percent / 100});
+  if (error) throw error;
+}
+export interface DailyReport { bucket_start: string; bookings_created: number; bookings_completed: number; bookings_cancelled: number; gmv_paid: number; platform_fee: number }
+export async function getDailyReport(from: string, to: string): Promise<DailyReport[]> {
+  const { data, error } = await requireV3Client().rpc('admin_report', {
+    p_from: from, p_to: to, p_bucket: 'day',
+  }).returns<DailyReport[]>();
+  if (error) throw error;
+  if (!Array.isArray(data)) throw new Error('INVALID_REPORT_RESPONSE');
+  return data;
+}
+
 export interface V3GuideSettings {
   headline: string | null;
   bio: string | null;
@@ -60,6 +94,18 @@ export interface V3GuideSettings {
   guide_khu_vuc: { khu_vuc_id: number }[];
   guide_ngon_ngu: { ngon_ngu_id: number }[];
   guide_chuyen_mon: { chuyen_mon_id: number }[];
+}
+
+export interface CatalogItem { id: number; code: string; name_vi: string; name_en: string }
+export type GuideCatalogs = { areas: CatalogItem[]; languages: CatalogItem[]; skills: CatalogItem[] };
+export async function getGuideCatalogs(): Promise<GuideCatalogs> {
+  const read = async (table: 'khu_vuc' | 'ngon_ngu' | 'chuyen_mon') => {
+    const { data, error } = await requireV3Client().from(table).select('id,code,name_vi,name_en').order('id').returns<CatalogItem[]>();
+    if (error) throw error;
+    return data ?? [];
+  };
+  const [areas, languages, skills] = await Promise.all([read('khu_vuc'),read('ngon_ngu'),read('chuyen_mon')]);
+  return { areas, languages, skills };
 }
 
 export async function getV3GuideSettings(guideId: string): Promise<V3GuideSettings> {
@@ -119,9 +165,16 @@ export interface PublicGuide extends Omit<PublicGuideSummary, 'total_count'> {
   reviews: { rating: number; comment: string | null; created_at: string; tourist_name: string }[];
 }
 
-export async function searchV3Guides(query: string, page: number): Promise<PublicGuideSummary[]> {
+export async function searchV3Guides(query: string, page: number, filters?: {
+  area?: number; language?: number; skill?: number; date?: string; hours?: number;
+}): Promise<PublicGuideSummary[]> {
   const { data, error } = await requireV3Client().rpc('search_guides', {
     p_q: query.trim().slice(0, 120) || null,
+    p_areas: filters?.area ? [filters.area] : null,
+    p_langs: filters?.language ? [filters.language] : null,
+    p_skills: filters?.skill ? [filters.skill] : null,
+    p_date: filters?.date || null,
+    p_hours: filters?.hours ?? 1,
     p_page: page,
     p_page_size: 12,
   });
@@ -196,18 +249,35 @@ const bookingViews: Record<AccountRole, string> = {
   ADMIN: 'v_admin_bookings',
 };
 
-export async function getV3Bookings(role: AccountRole, page: number): Promise<{ items: AccountBooking[]; total: number }> {
+export async function getV3Bookings(role: AccountRole, page: number, id?: string): Promise<{ items: AccountBooking[]; total: number }> {
   const start = (page - 1) * 12;
   const columns = 'id,code,status,payment_status,start_at,end_at,guide_deadline,deposit_deadline,completion_requested_at,tourist_deadline,balance_method,hours,meeting_point,notes,total_g,deposit_d,balance_b';
   const roleColumns = { TOURIST: ',has_review,has_complaint', GUIDE: ',has_complaint', ADMIN: '' };
-  const { data, count, error } = await requireV3Client().from(bookingViews[role])
-    .select(`${columns}${roleColumns[role]}`, { count: 'exact' })
-    .order('created_at', { ascending: false })
+  const query = requireV3Client().from(bookingViews[role]).select(`${columns}${roleColumns[role]}`, { count: 'exact' });
+  if (id) {
+    if (!/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id)) return { items: [], total: 0 };
+    query.eq('id', id);
+  }
+  const { data, count, error } = await query.order('created_at', { ascending: false })
     .order('id', { ascending: false })
     .range(start, start + 11)
     .returns<AccountBooking[]>();
   if (error) throw error;
   return { items: data ?? [], total: count ?? 0 };
+}
+
+export interface ServerNotice { id: number; type: string; booking_id: string | null; created_at: string; read_at: string | null }
+export async function getNotices(userId: string, page: number) {
+  const start = (page-1)*20;
+  const {data, error, count} = await requireV3Client().from('notification')
+    .select('id,type,booking_id,created_at,read_at',{count:'exact'}).eq('recipient_id',userId)
+    .order('created_at',{ascending:false}).order('id',{ascending:false}).range(start,start+19).returns<ServerNotice[]>();
+  if (error) throw error;
+  return {items:data ?? [], total:count ?? 0};
+}
+export async function readNotice(id: number) {
+  const {error} = await requireV3Client().rpc('mark_notifications_read', {p_ids:[id]});
+  if (error) throw error;
 }
 
 export async function submitV3Review(id: string, rating: number, comment: string) {
